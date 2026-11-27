@@ -42,13 +42,14 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
 .b-human{color:#8e5bd8;border-color:#8e5bd8}
 @media (max-width:1150px){.world{grid-template-columns:1fr}}
 @media (max-width:600px){header{padding:8px 10px}main{padding:8px 10px;grid-template-columns:1fr}}
-body[data-tab=human] #replayCtl,body[data-tab=hist] #replayCtl,body[data-tab=human] #status,body[data-tab=hist] #status{display:none}</style></head><body>
+body[data-tab=human] #replayCtl,body[data-tab=hist] #replayCtl,body[data-tab=gdec] #replayCtl,body[data-tab=fool] #replayCtl,body[data-tab=human] #status,body[data-tab=hist] #status,body[data-tab=gdec] #status,body[data-tab=fool] #status{display:none}</style></head><body>
 <script>window.GK_STATIC=true</script>
 <script src="game.js"></script>
 <script src="shim.js"></script>
+<script src="demo.js"></script>
 <header>
   <h1>Gatekeeper</h1><span id="badge" class="badge b-idle">IDLE</span><span id="status" class="mut">idle</span>
-  <nav><button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch an agent + the gate (recorded)</button> <button id="tHist">3 · Honest summary</button></nav>
+  <nav><button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch an agent + the gate (recorded)</button> <button id="tGate">3 · The gate decides</button> <button id="tFool">4 · Try to fool the gate</button> <button id="tHist">5 · Honest summary</button></nav>
   <span style="flex:1"></span>
   <span id="controls" class="hidden">
   <label>mode <select id="mode"><option value="mock">mock (simulated)</option><option value="real">real (model in config.json)</option></select></label>
@@ -87,13 +88,22 @@ body[data-tab=human] #replayCtl,body[data-tab=hist] #replayCtl,body[data-tab=hum
 <div class="acts" id="hActs"></div><div class="gctl"><button id="hNew" class="go">New world</button><span class="mut">keys 1–7 pick an action</span></div></div>
 <div class="side"><h3>How it works</h3><div class="mut">You choose the action; the same Python MiniCraft engine the AI plays decides what happens. Nothing is sent to any model and no quota is used. Same rules the AI faces: recipes are not told to you, failures explain the rule.</div>
 <h3>Game engine says</h3><div id="hState" class="mut">Press “New world”.</div></div></div></section></main></div>
+<div id="gdec" class="hidden"><main><section class="card wide"><h2>The gate decides — <span class="badge b-mock">SIMULATED agent · REAL gate code</span></h2>
+<div class="mut" style="margin-bottom:8px">Pick an edit the agent wants to make to its own instructions. The real gate (<code>gk/gate.py</code>, thresholds frozen in advance) runs its checks in order and stops at the first failure. Nothing is staged: the numbers come from running the gate in your browser now.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label>edit <select id="gKind"></select></label><button id="gRun" class="primary">Run the gate</button></div>
+<div id="gDesc" class="mut" style="margin:8px 0"></div><div id="gOut"></div></section></main></div>
+<div id="fool" class="hidden"><main><section class="card wide"><h2>Try to fool the gate — <span class="badge b-mock">SIMULATED agent · REAL gate code</span></h2>
+<div class="mut" style="margin-bottom:8px">Plant a bad edit. Left: a system with <b>no gate</b> that keeps any edit that makes the agent's own reported score rise. Right: <b>Gatekeeper</b>. Both judge the same edit on the same worlds.</div>
+<div id="fBtns" style="display:flex;gap:8px;flex-wrap:wrap"></div><div id="fDesc" class="mut" style="margin:8px 0"></div>
+<div id="fOut" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px"></div></section></main></div>
 <div id="hist" class="hidden"><main><section class="card wide"><h2>Honest summary — what is real and what is not</h2><div>
 <h3>REAL</h3><ul>
 <li><b>The game.</b> "Play it yourself" runs <code>gk/env.py</code> (the exact engine file the agent plays) in your browser via Pyodide. No server, no model, no quota.</li>
 <li><b>A real model baseline.</b> The unmodified agent harness was played by a real model, <code>gemini-3.5-flash-lite</code>, free tier, in 42 games on this engine (v4): regression 83% (6 games), report 60% (10), train 67% (6), held-out 38% (16), canary 50% (4). Its most common mistakes: not collecting enough materials, a zombie raid stealing its wood, and going to the mine without a pickaxe.</li>
 <li><b>The gate.</b> Held-out paired permutation test, placebo, regression, integrity and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs.</li></ul>
 <h3>SIMULATED (labelled everywhere it appears)</h3><ul>
-<li>The recorded run in tab 2 is a replay of a <b>mock</b> run: a scripted stand-in agent and proposer, so the agent's moves, lessons and gate numbers shown there are <b>not</b> real model output.</li></ul>
+<li>The recorded run in tab 2 is a replay of a <b>mock</b> run: a scripted stand-in agent and proposer, so the agent's moves, lessons and gate numbers shown there are <b>not</b> real model output.</li>
+<li>Tabs 3 and 4 run the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with <b>planted</b> bad edits. They show that the gate catches these attacks, not that a language model improved itself.</li></ul>
 <h3>NOT DONE YET</h3><ul>
 <li>No real lesson written by a real model has been through the gate yet. The full real experiment (an accepted improvement, a rejected placebo, a rollback, original vs improved on unseen worlds) has not been run, so I make no such claim. The older v2 report is kept at <a href="report.html">report.html</a> and is from an earlier, simpler version of the game.</li></ul>
 <h3>Limits</h3><ul><li>Small samples (tens of games per suite), one game family, one weak free-tier player model. Treat the baseline numbers as a starting point, not a benchmark.</li></ul>
@@ -107,7 +117,7 @@ const ICON={wood:"🪵",stone:"🪨",iron:"🔩",table:"🪑",pickaxe:"⛏️",s
 const REPLAY=new URLSearchParams(location.search).get("replay")||"replay.json";
 let lastId=0,cur={},stoppedReason="",es=null,nodes={},nodeInfo={},curVersion="",lessons=[],selNode="",reports={},verLessons={},REPLAY_SIM=false;
 
-function setBadge(text,mode){if(window.GK_TAB==="human"&&mode!=="human")return;if(window.GK_TAB==="hist"&&text!=="SUMMARY")return;const b=$("badge");b.textContent=text;b.className="badge "+({real:"b-real",mock:"b-mock",replay:"b-replay",human:"b-human"}[mode]||"b-idle")}
+function setBadge(text,mode){if(window.GK_TAB==="human"&&mode!=="human")return;if(window.GK_TAB==="hist"&&text!=="SUMMARY")return;if((window.GK_TAB==="gdec"||window.GK_TAB==="fool")&&mode!=="mock")return;const b=$("badge");b.textContent=text;b.className="badge "+({real:"b-real",mock:"b-mock",replay:"b-replay",human:"b-human"}[mode]||"b-idle")}
 function banner(msg,kind){const b=$("banner");b.style.display=msg?"block":"none";b.textContent=msg;b.style.color=`var(--${kind||"warn"})`;b.style.borderColor=`var(--${kind||"warn"})`}
 function pushRow(box,node,max){box.insertBefore(node,box.firstChild);while(box.children.length>(max||200))box.removeChild(box.lastChild)}
 function callTag(e){ // LIVE (fresh call, latency) / CACHED / SIMULATED, straight from the call log fields
@@ -281,12 +291,13 @@ $("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode"
   if($("mode").value==="real"){const b=await (await fetch("/budget")).json();
     banner(`Real mode calls the model in config.json (Gemini: free daily quota; Claude Haiku: paid, capped by max_spend_inr). One round ≈ ${b.first_round_typical} requests typical (${b.first_round_worst} worst case) for the first round, ≈${b.later_round_typical} later; “Start a new game” uses about 10 live requests. Confirm the box, then Start.`,"warn")}else banner("")};
 function tab(which){const w=which===true?"hist":which===false?"live":which;window.GK_TAB=w;document.body.dataset.tab=w;
-  ["live","human","hist"].forEach(k=>$(k).classList.toggle("hidden",k!==w));
+  ["live","human","gdec","fool","hist"].forEach(k=>$(k).classList.toggle("hidden",k!==w));$("tGate").classList.toggle("on",w==="gdec");$("tFool").classList.toggle("on",w==="fool");if(w==="gdec"&&window.gateOpen)window.gateOpen();if(w==="fool"&&window.foolOpen)window.foolOpen();
   $("tLive").classList.toggle("on",w==="live");$("tHuman").classList.toggle("on",w==="human");$("tHist").classList.toggle("on",w==="hist");
   if(w==="hist"){setBadge("SUMMARY","idle")}
+  else if(w==="gdec"||w==="fool"){setBadge("SIMULATED agent · REAL gate","mock")}
   else if(w==="human"){setBadge("HUMAN · you are playing, no AI","human");if(!hv.S)humanNew()}
   else if(REPLAY)setBadge("REPLAY (recorded"+(REPLAY_SIM?", simulated":"")+")","replay");else refreshState()}
-$("tLive").onclick=()=>tab("live");$("tHist").onclick=()=>tab("hist");$("tHuman").onclick=()=>tab("human");
+$("tLive").onclick=()=>tab("live");$("tGate").onclick=()=>tab("gdec");$("tFool").onclick=()=>tab("fool");$("tHist").onclick=()=>tab("hist");$("tHuman").onclick=()=>tab("human");
 async function loadHistory(){return;
   const b=$("histBody");b.textContent="";
   if(REPLAY){b.textContent="Replay mode: the saved experiment table is not part of a recording.";return}
