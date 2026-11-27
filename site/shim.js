@@ -1,3 +1,4 @@
+const of=window.fetch.bind(window);
 (function(){
 const PY=new URLSearchParams(location.search).get("pyodide")||"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 let ready=null;
@@ -5,12 +6,14 @@ function load(){if(ready)return ready;ready=(async()=>{
   try{window.banner&&window.banner("Loading the game engine (a few MB, first visit only)…","warn")}catch(_){}
   await new Promise((res,rej)=>{const s=document.createElement("script");s.src=PY+"pyodide.js";s.onload=res;s.onerror=()=>rej(new Error("Could not load Pyodide"));document.head.appendChild(s)});
   const py=await loadPyodide({indexURL:PY});
-  const src=await (await fetch("engine/env.py")).text();
-  py.FS.mkdir("/gk");py.FS.writeFile("/gk/env.py",src);py.FS.writeFile("/gk/__init__.py","");
+  py.FS.mkdir("/gk");
+  for(const m of ["__init__","env","env_v3","agent","harness","evaluator","gate","stats","proposers","demo"]){
+    py.FS.writeFile("/gk/"+m+".py",await (await of("engine/gk/"+m+".py")).text())}
   await py.runPythonAsync(`
 import sys, json, random
 sys.path.insert(0, "/")
 from gk.env import ACTIONS, MiniCraft
+from gk.demo import run_json
 _n = random.randrange(100000)
 _env = None
 def _task(seed): return "sword" if random.Random(seed * 31 + 5).random() < 0.5 else "pickaxe"
@@ -35,9 +38,13 @@ def h_act(a):
     return json.dumps(_state(a))
 `);
   return py})();return ready}
-const of=window.fetch.bind(window);
 window.fetch=async function(u,o){
   const url=typeof u==="string"?u:(u&&u.url)||"";
+  if(url.startsWith("/demo/")){
+    try{const py=await load();const kind=url.slice(6);
+      const out=py.runPython("run_json("+JSON.stringify(kind)+")");
+      return new Response(out,{status:200,headers:{"Content-Type":"application/json"}})}
+    catch(e){return new Response(JSON.stringify({error:"Could not run the gate in the browser: "+e.message}),{status:500,headers:{"Content-Type":"application/json"}})}}
   if(url==="/human/new"||url==="/human/act"){
     try{const py=await load();const body=o&&o.body?JSON.parse(o.body):{};
       const out=JSON.parse(url==="/human/new"?py.globals.get("h_new")(body.task||""):py.globals.get("h_act")(body.action||""));
