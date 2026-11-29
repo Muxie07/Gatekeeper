@@ -134,7 +134,9 @@ class Runner:
                     return None, (409, {"error": f"{e} (close the other run first)"})
             try:
                 stack = make_real(os.path.join(self.workdir, self.config_path), self.workdir,
-                                  CallLog(os.path.join(self.workdir, "calls.jsonl")))
+                                  CallLog(os.path.join(self.workdir, "calls.jsonl")),
+                                  player_model=body.get("player_model") or None,
+                                  proposer_model=body.get("proposer_model") or None)
             except (FileNotFoundError, ValueError, KeyError) as e:
                 return None, (400, {"error": f"cannot start real mode: {e}"})
             if not _has_key(self.config_path):
@@ -362,7 +364,7 @@ def _live_provider(stack):
     return LoggedProvider(limited, stack.calllog, "player") if stack.calllog else limited
 
 
-KEY_NAMES = {"gemini": "GEMINI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
+KEY_NAMES = {"gemini": "GEMINI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "groq": "GROQ_API_KEY"}
 
 
 def key_name(config_path: str = "config.json") -> str:
@@ -433,6 +435,12 @@ def make_handler(runner: Runner):
                 self.wfile.write(data)
             elif u.path == "/state":
                 self._json(200, runner.snapshot())
+            elif u.path == "/models":
+                from gk.setup import model_choices
+                try:
+                    self._json(200, model_choices(os.path.join(runner.workdir, runner.config_path)))
+                except (OSError, ValueError, KeyError) as e:
+                    self._json(400, {"error": str(e)})
             elif u.path == "/budget":
                 self._json(200, round_budget(REAL_SUITES))
             elif u.path == "/history":
