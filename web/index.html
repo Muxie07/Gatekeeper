@@ -49,7 +49,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
   <nav><button id="tLive" class="on">Watch the AI</button> <button id="tHuman">Play yourself</button> <button id="tHist">History (replay)</button></nav>
   <span style="flex:1"></span>
   <span id="controls">
-  <label>mode <select id="mode"><option value="mock">mock (simulated)</option><option value="real">real (model in config.json)</option></select></label>
+  <label>mode <select id="mode"><option value="mock">mock (scripted, no AI)</option><option value="real">real AI (live model calls)</option></select></label>
   <label>max rounds <input id="rounds" type="number" min="1" max="6" value="2" style="width:60px"></label>
   <span id="modelPick" class="hidden"><label>player <select id="pModel" title="The model that plays the game. Free-tier daily limits apply."></select></label> <label>proposer <select id="rModel" title="The model that analyses failures and writes lessons."></select></label></span>
   <label id="confirmWrap" class="hidden"><input id="confirm" type="checkbox"> I confirm the spending limit (Rs 0 free tier, or max_spend_inr)</label>
