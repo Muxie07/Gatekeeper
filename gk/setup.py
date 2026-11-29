@@ -64,7 +64,7 @@ class Stack:
         for m in dict.fromkeys([self.player_model] + self.proposer_models):
             lim = self.limits.get(m, {})
             used = self.ledger.today(m)
-            rows.append({"model": m, "requests": max(used["requests"], _limiter_count(self.workdir, m)),
+            rows.append({"role": ("player" if m == self.player_model else "") + (" + " if m == self.player_model and m in self.proposer_models else "") + ("proposer" if m in self.proposer_models else ""), "model": m, "requests": max(used["requests"], _limiter_count(self.workdir, m)),
                          "rpd": lim.get("rpd"), "tokens": used["tokens"], "tpd": lim.get("tpd") or None})
         out = {"mode": "real", "day": self.ledger.day(), "models": rows}
         if getattr(self, "spend", None) is not None:
@@ -86,7 +86,9 @@ class Stack:
 
 
 def _provider_of(model: str) -> str:
-    return "anthropic" if model.startswith("claude") else "openai" if model.startswith("gpt") else "gemini"
+    from .providers import GROQ_FREE
+    return ("anthropic" if model.startswith("claude") else "openai" if model.startswith("gpt")
+            else "groq" if model in GROQ_FREE else "gemini")
 
 
 def _limiter_count(workdir: str, model: str) -> int:
@@ -101,15 +103,52 @@ def _limiter_count(workdir: str, model: str) -> int:
         return 0
 
 
-def make_real(config_path: str = "config.json", workdir: str = ".", calllog: CallLog | None = None) -> Stack:
+GEMINI_LIMITS = {m["model"]: (m["rpm"], m["rpd"]) for m in DEFAULT_PROPOSERS}
+
+
+def model_choices(config_path: str = "config.json") -> dict:
+    """What the page may offer in its model pickers: only models the config's allowlist permits."""
+    with open(config_path, encoding="utf-8") as f:
+        cfg = json.load(f)
+    allowed = list(allowlist_for(cfg))
+    default_prop = ((cfg.get("proposer", {}).get("models") or [{}])[0].get("model") if cfg.get("proposer", {}).get("models")
+                    else (DEFAULT_PROPOSERS[0]["model"] if cfg.get("proposer", {}).get("provider", cfg["provider"]) == "gemini" else cfg["model"]))
+    return {"provider": cfg["provider"], "player": allowed if cfg["provider"] != "gemini" else list(GEMINI_LIMITS),
+            "proposer": list(GEMINI_LIMITS) if cfg.get("proposer", {}).get("provider", cfg["provider"]) == "gemini" else allowed,
+            "default_player": cfg["model"], "default_proposer": default_prop,
+            "per_day": {m: GEMINI_LIMITS[m][1] for m in GEMINI_LIMITS}}
+
+
+def make_real(config_path: str = "config.json", workdir: str = ".", calllog: CallLog | None = None,
+              player_model: str | None = None, proposer_model: str | None = None) -> Stack:
     cfg = json.load(open(config_path))
+    if player_model and player_model != cfg["model"]:       # the person picked a different player in the page
+        ch = model_choices(config_path)
+        if player_model not in ch["player"]:
+            raise ValueError(f"player model {player_model!r} is not allowed (choices: {ch['player']})")
+        cfg["model"] = player_model
+        if cfg["provider"] == "gemini":
+            cfg["rpm"], cfg["rpd"] = GEMINI_LIMITS[player_model]
     check_spend_cap(cfg)
     allowed = list(allowlist_for(cfg))
+    pcfg = cfg.get("proposer", {})
+    pkind = pcfg.get("provider", cfg["provider"])      # the proposer may use a different (free) provider
     ledger = Ledger(os.path.join(workdir, "usage_ledger.json"))
     paid = cfg["provider"] in PAID_PROVIDERS
     default_prop = ([{"model": cfg["model"], "rpm": cfg.get("rpm", 50), "rpd": cfg.get("rpd", 20000)}]
                     if paid else DEFAULT_PROPOSERS)
-    pmodels = cfg.get("proposer", {}).get("models") or default_prop
+    if pkind != cfg["provider"] and not pcfg.get("models"):
+        default_prop = DEFAULT_PROPOSERS if pkind == "gemini" else [{"model": cfg["model"], "rpm": cfg.get("rpm", 30), "rpd": cfg.get("rpd", 1000)}]
+    pmodels = pcfg.get("models") or default_prop
+    if proposer_model:
+        ch = model_choices(config_path)
+        if proposer_model not in ch["proposer"]:
+            raise ValueError(f"proposer model {proposer_model!r} is not allowed (choices: {ch['proposer']})")
+        first = next((m for m in pmodels if m["model"] == proposer_model), None)
+        if first is None:
+            lim = GEMINI_LIMITS.get(proposer_model, (cfg.get("rpm", 30), cfg.get("rpd", 1000)))
+            first = {"model": proposer_model, "rpm": lim[0], "rpd": lim[1]}
+        pmodels = [first] + [m for m in pmodels if m["model"] != proposer_model]
     limits = {cfg["model"]: {"rpd": cfg.get("rpd", 500), "tpd": cfg.get("tpd", 0)}}
     for m in pmodels:
         limits.setdefault(m["model"], {"rpd": m.get("rpd", 20), "tpd": m.get("tpd", 0)})
@@ -117,7 +156,8 @@ def make_real(config_path: str = "config.json", workdir: str = ".", calllog: Cal
     if paid:   # every paid model shares one cap and one spend meter
         base.update(max_spend_inr=cfg["max_spend_inr"], usd_inr=cfg.get("usd_inr", DEFAULT_USD_INR))
     player = build_provider({**base, **{k: v for k, v in cfg.items() if k != "proposer"}}, workdir, ledger)
-    proposer = FallbackProvider([build_provider({**base, **m}, workdir, ledger) for m in pmodels])
+    pbase = base if pkind == cfg["provider"] else {"provider": pkind}
+    proposer = FallbackProvider([build_provider({**pbase, **m}, workdir, ledger) for m in pmodels])
     if calllog is not None:
         player, proposer = LoggedProvider(player, calllog, "player"), LoggedProvider(proposer, calllog, "proposer")
     st = Stack("real", player, proposer, cfg["model"], [m["model"] for m in pmodels], ledger,

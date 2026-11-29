@@ -51,6 +51,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
   <span id="controls">
   <label>mode <select id="mode"><option value="mock">mock (simulated)</option><option value="real">real (model in config.json)</option></select></label>
   <label>max rounds <input id="rounds" type="number" min="1" max="6" value="2" style="width:60px"></label>
+  <span id="modelPick" class="hidden"><label>player <select id="pModel" title="The model that plays the game. Free-tier daily limits apply."></select></label> <label>proposer <select id="rModel" title="The model that analyses failures and writes lessons."></select></label></span>
   <label id="confirmWrap" class="hidden"><input id="confirm" type="checkbox"> I confirm the spending limit (Rs 0 free tier, or max_spend_inr)</label>
   <button id="start" class="go">Start</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="stop">Stop</button>
   <button id="play" title="Play ONE new game with the current harness on a fresh world; every step is a live call in real mode">Start a new game</button>
@@ -123,7 +124,7 @@ function renderQuota(q){
   if(q.note)b.appendChild(el("div","mut",q.note));
   q.models.forEach(m=>{
     const r=el("div","row");const used=m.requests,lim=m.rpd;
-    r.appendChild(el("div","",`${m.model}: ${used}${lim?" / "+lim:""} requests today`+(m.tpd?` · ${m.tokens} / ${m.tpd} tokens`:m.tokens?` · ${m.tokens} tokens`:"")));
+    r.appendChild(el("div","",`${m.model}${m.role?" ("+m.role+")":""}: ${used}${lim?" / "+lim:""} requests today`+(m.tpd?` · ${m.tokens} / ${m.tpd} tokens`:m.tokens?` · ${m.tokens} tokens`:"")));
     if(lim){const bar=el("div","bar");const i=el("i");i.style.width=Math.min(100,100*used/lim)+"%";if(used>=lim)i.className="hot";bar.appendChild(i);r.appendChild(bar);
       if(used>=lim)r.appendChild(el("div","bad","STOP: free daily quota used up"))}
     b.appendChild(r)});
@@ -259,11 +260,14 @@ function connect(){
 async function post(path,body){
   const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)banner(j.error||"request refused","bad");refreshState();return j}
-const mode=()=>({mode:$("mode").value,confirm_no_billing:$("confirm").checked});
+const mode=()=>({mode:$("mode").value,confirm_no_billing:$("confirm").checked,...($("mode").value==="real"?{player_model:$("pModel").value,proposer_model:$("rModel").value}:{})});
 $("start").onclick=()=>post("/control",{action:"start",rounds:+$("rounds").value,...mode()});
 $("play").onclick=()=>post("/play",mode());
 ["pause","resume","stop"].forEach(a=>$(a).onclick=()=>post("/control",{action:a}));
-$("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode").value!=="real");
+async function loadModels(){if($("pModel").options.length)return;try{const m=await (await fetch("/models")).json();if(m.error)return;
+  const fill=(sel,list,def)=>{list.forEach(x=>{const o=el("option","",x+(m.per_day&&m.per_day[x]?` (${m.per_day[x]}/day)`:""));o.value=x;sel.appendChild(o)});sel.value=def};
+  fill($("pModel"),m.player,m.default_player);fill($("rModel"),m.proposer,m.default_proposer)}catch(_){}}
+$("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode").value!=="real");$("modelPick").classList.toggle("hidden",$("mode").value!=="real");if($("mode").value==="real")loadModels();
   if($("mode").value==="real"){const b=await (await fetch("/budget")).json();
     banner(`Real mode calls the model in config.json (Gemini: free daily quota; Claude Haiku: paid, capped by max_spend_inr). One round ≈ ${b.first_round_typical} requests typical (${b.first_round_worst} worst case) for the first round, ≈${b.later_round_typical} later; “Start a new game” uses about 10 live requests. Confirm the box, then Start.`,"warn")}else banner("")};
 function tab(which){const w=which===true?"hist":which===false?"live":which;
