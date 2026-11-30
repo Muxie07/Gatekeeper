@@ -104,6 +104,7 @@ def _limiter_count(workdir: str, model: str) -> int:
 
 
 GEMINI_LIMITS = {m["model"]: (m["rpm"], m["rpd"]) for m in DEFAULT_PROPOSERS}
+GEMINI_LIMITS["gemma-4-31b-it"] = (28, 14000)   # AI Studio shows 30 RPM / 16K TPM / 14.4K RPD (2026-11-30); a little under, to be safe
 
 
 def model_choices(config_path: str = "config.json") -> dict:
