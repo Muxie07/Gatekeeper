@@ -1,6 +1,6 @@
 {
   "provider": "gemini",
-  "model": "gemma-4-31b-it",
+  "model": "gemma-4-26b-a4b-it",
   "rpm": 28,
   "rpd": 14000,
   "max_spend_inr": 0
