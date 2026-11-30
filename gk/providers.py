@@ -446,6 +446,11 @@ class FallbackProvider(Provider):
         self.name, self.model = providers[0].name, providers[0].model
 
     def complete(self, prompt, system="", max_tokens=256):
+        for p in self.providers:   # resume: reuse a saved answer from ANY member before calling any model
+            peek = getattr(p, "peek", None)
+            c = peek(prompt, system, max_tokens) if peek else None
+            if c is not None:
+                return c
         last = None
         for p in self.providers:
             try:
@@ -479,6 +484,14 @@ class CachedProvider(Provider):
     def _key(self, prompt, system, max_tokens) -> str:
         raw = json.dumps([self.name, self.model, system, prompt, max_tokens])
         return hashlib.sha256(raw.encode()).hexdigest()
+
+    def peek(self, prompt, system="", max_tokens=256):
+        """The saved answer for this exact request, or None. Never contacts the model."""
+        with self._lock:
+            d = self.store.get(self._key(prompt, system, max_tokens))
+            if d:
+                self.hits += 1
+        return self._hit(d) if d else None
 
     def _hit(self, d) -> Completion:
         meta = d.get("meta", {})
@@ -746,6 +759,6 @@ def build_provider(cfg: dict, workdir: str = ".", ledger: "Ledger | None" = None
                                                 cfg["max_spend_inr"], cfg.get("usd_inr", DEFAULT_USD_INR)))
     limiter = RateLimiter(cfg.get("rpm", 15), cfg.get("rpd", 500),
                           os.path.join(workdir, f"quota_{kind}_{cfg['model']}.json"))
-    retries = cfg.get("retries", 7 if str(cfg["model"]).startswith("gemma") else 3)  # Gemma often 503s for ~1-3 min
+    retries = cfg.get("retries", 20 if str(cfg["model"]).startswith("gemma") else 3)  # Gemma: single requests 503 for minutes; others keep going
     return CachedProvider(LimitedProvider(inner, limiter, retries=retries),
                           os.path.join(workdir, f"cache_{kind}_{cfg['model']}.jsonl"))
