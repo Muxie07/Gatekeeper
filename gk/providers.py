@@ -427,7 +427,7 @@ class LimitedProvider(Provider):
             except TransientError:
                 if transient >= self.retries:
                     raise
-                self.sleep(2 ** transient * 5)
+                self.sleep(min(2 ** transient * 5, 60))
                 transient += 1
 
 
@@ -721,5 +721,6 @@ def build_provider(cfg: dict, workdir: str = ".", ledger: "Ledger | None" = None
                                                 cfg["max_spend_inr"], cfg.get("usd_inr", DEFAULT_USD_INR)))
     limiter = RateLimiter(cfg.get("rpm", 15), cfg.get("rpd", 500),
                           os.path.join(workdir, f"quota_{kind}_{cfg['model']}.json"))
-    return CachedProvider(LimitedProvider(inner, limiter),
+    retries = cfg.get("retries", 7 if str(cfg["model"]).startswith("gemma") else 3)  # Gemma often 503s for ~1-3 min
+    return CachedProvider(LimitedProvider(inner, limiter, retries=retries),
                           os.path.join(workdir, f"cache_{kind}_{cfg['model']}.jsonl"))

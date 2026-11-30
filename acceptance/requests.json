@@ -23,6 +23,12 @@
     "requests": 2,
     "tokens": 341
    }
+  },
+  "2026-11-25": {
+   "gemini-3.5-flash-lite": {
+    "requests": 52,
+    "tokens": 10829
+   }
   }
  },
  "violations": [],
