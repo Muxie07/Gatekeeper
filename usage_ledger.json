@@ -8,5 +8,35 @@
    "requests": 2,
    "tokens": 341
   }
+ },
+ "2026-11-25": {
+  "gemini-3.5-flash-lite": {
+   "requests": 501,
+   "tokens": 110373
+  }
+ },
+ "2026-11-29": {
+  "gemini-3.8-flash": {
+   "requests": 4,
+   "tokens": 0
+  },
+  "gemini-3.6-flash": {
+   "requests": 4,
+   "tokens": 0
+  },
+  "gemini-3.5-flash-lite": {
+   "requests": 1,
+   "tokens": 363
+  }
+ },
+ "2026-11-30": {
+  "gemma-4-31b-it": {
+   "requests": 6,
+   "tokens": 572
+  },
+  "gemma-4-26b-a4b-it": {
+   "requests": 44,
+   "tokens": 5916
+  }
  }
 }

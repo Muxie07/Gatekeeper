@@ -1,0 +1,9 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "rpm": 25,
+  "rpd": 900,
+  "tpd": 190000,
+  "max_spend_inr": 0,
+  "proposer": {"provider": "gemini"}
+}

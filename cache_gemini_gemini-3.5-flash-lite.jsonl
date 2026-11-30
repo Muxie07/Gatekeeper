@@ -387,3 +387,606 @@
 {"k": "010a95fe1c3bee3e2145893f0d6030ae1af5c6ab542bbdc036b33b55a5269dda", "text": "craft sword", "i": 207, "o": 2}
 {"k": "a85f7708ca5133b46426e4ed9d0b8e2c9219946ebed6eaaa8f7eaba2b929b120", "text": "collect wood", "i": 219, "o": 2}
 {"k": "da30665dc05dbfd60a10128dbe90b659203fbd1dde53189468a3d966d1ed7b24", "text": "craft sword", "i": 213, "o": 2}
+{"k": "5780a0292697679eafbe60bbe296bcc6bf63ebb3d9bcd5fe50eddda82369f1f5", "text": "collect wood", "i": 107, "o": 2}
+{"k": "e0a1ba80f94888d11886bf253aef37e08553ba59eacb87c463863df957782ee6", "text": "collect stone", "i": 119, "o": 2}
+{"k": "5a324d8570f71a1f3fda9d01978c29624932270ad07c57b50f1cef2dd7d4aeef", "text": "craft table", "i": 125, "o": 2}
+{"k": "1c10626e1fad29f7000547f0259bdac4b9c51007701041b3ef005df3d8be4e43", "text": "collect wood", "i": 138, "o": 2}
+{"k": "c59410ec362e7fa5ef9c00a515fb2b1538de7e04fa54a1f0aeb7b285048f2a44", "text": "craft table", "i": 125, "o": 2}
+{"k": "c4dc2004cdff3527f6afdf6d8173ba5360045aeb417e810817e9744bcb1be54d", "text": "craft pickaxe", "i": 131, "o": 3}
+{"k": "447517ffc9c738066527b7e39d52185a9a538e5449927ec0cc20cb46267f8b17", "text": "collect wood", "i": 154, "o": 2}
+{"k": "4c5c16f09fe7ba0cfc1b66c213cc0239962a43e4e268dc1215d0761f9c5c9c2f", "text": "craft pickaxe", "i": 131, "o": 3}
+{"k": "1778343f35b986911983e75fec59ac500d1f93d489b299b45b6f0efbd7ed1c88", "text": "collect wood", "i": 106, "o": 2}
+{"k": "19378108d2ce851c62457c6db03b0129393dad2e951d7f6dfad5bfe94e3ec1c8", "text": "collect stone", "i": 118, "o": 2}
+{"k": "8c06d2ac856dca0cce092deb7458bf0dcfbeacdffb3136c3f804cb6db2b37415", "text": "craft table", "i": 124, "o": 2}
+{"k": "9deedb02db77044f8aa16d5e3698f408def94460433bb66274e8e6fb9646dc79", "text": "collect wood", "i": 143, "o": 2}
+{"k": "974765bb4e6c4b92589a27526a47b01f947e690fbf3fe5dbc9252e3de665759b", "text": "craft table", "i": 130, "o": 2}
+{"k": "fbc8004d2ba494f59ae6b71ed60748efa6ed24288123fa5c5cd909c7feae120a", "text": "collect wood", "i": 138, "o": 2}
+{"k": "15867c8be5b3ded00787917bbe4a29605a6ae8deae6f3c058794531a975600a1", "text": "craft table", "i": 130, "o": 2}
+{"k": "98a3aae9057c31d9d8ab740dbab6f4dc5884d96af21886713682d9777842a65e", "text": "collect wood", "i": 143, "o": 2}
+{"k": "0fdba46182e473caf6c1e3c0cfe11b1376b446072b57d389cd05a3979161842c", "text": "craft sword", "i": 130, "o": 2}
+{"k": "5048cb16f440feec8a05a078b1be206f7edbb186ef43a01e2d58983828d458ab", "text": "craft table", "i": 136, "o": 2}
+{"k": "b1156169f340ea54a803fbcf3b09b04c38b068975cbbe0c1e70f93134995d15e", "text": "craft sword", "i": 137, "o": 2}
+{"k": "b2f8c65715c3ca7524962551ed122dafd6331b3729980937d78a756c28eb435f", "text": "collect iron", "i": 158, "o": 2}
+{"k": "fa9eb378aab4c2c5bc72858680ce84f90274fa5db0fa5c9ec1c329011802ef3a", "text": "craft pickaxe", "i": 147, "o": 3}
+{"k": "e174afebc44676c682417d1ea6863f7f736a722cf8df6da22a837708688a457d", "text": "collect wood", "i": 160, "o": 2}
+{"k": "0d8fb69eff88287716b4c947d110610e7b112341d8d7c0f9a9a807afccfb66fd", "text": "collect wood", "i": 137, "o": 2}
+{"k": "733fb582218671894dac25d5e46d484c3051423cc8e7f579bbfa590f08a68d58", "text": "craft table", "i": 124, "o": 2}
+{"k": "547763305e4230a84573c62dac4d14776a1bd3ef38e4eef3d52755c088fcb42f", "text": "collect wood", "i": 130, "o": 2}
+{"k": "26c3a6b5266cace9f4440d2c30f9fd32b6277c4a731f2882046812e9f91d12b4", "text": "craft pickaxe", "i": 130, "o": 3}
+{"k": "de850a927f3b1a021ca7426b2fd2f9244cccf734c7db00521f974280d238d317", "text": "collect iron", "i": 138, "o": 2}
+{"k": "4ecb557d64b276b4f8ca42cf0b4457297114ef012df5150916d1f4d59ecc1153", "text": "craft sword", "i": 143, "o": 2}
+{"k": "b39ccb1a7f536357bacf744a4a6aa253219b46ab04c5a7b7716d88abedcc0c31", "text": "collect wood", "i": 164, "o": 2}
+{"k": "5d3326719f08b6d4511d57b6a5c3574192ecad095c0a2be000607e1ab8fc29d7", "text": "collect wood", "i": 150, "o": 2}
+{"k": "eca7cc0e7663610a2d4b3a127f45de5ab8e423dc590fd899ce66380dbf337f15", "text": "craft sword", "i": 144, "o": 2}
+{"k": "9181a7c5a2bdc13fe435de16ad1eac066e9a9bd43e83fa5953c813a3aa6439de", "text": "craft table", "i": 130, "o": 2}
+{"k": "d16fe42c72800ef794529597814e5c2b2d21ce2b9cc77bf0bded0797f1363c74", "text": "collect wood", "i": 137, "o": 2}
+{"k": "62008cbd1fa5a0008c26103be66cf93cb6e56de9ef1c3a0e778ee858d3c8f54d", "text": "craft table", "i": 124, "o": 2}
+{"k": "a49c0131889ce12cdb264c9b18e758dfb4b4152cbe1161fed5025398df00195f", "text": "craft pickaxe", "i": 130, "o": 3}
+{"k": "b02d1f04fcc656894455cb261774885c190a9f8fee4d0493cd20affc213426b6", "text": "collect wood", "i": 153, "o": 2}
+{"k": "44f20a55e2ee1b9e24f6f0085ab617ebb1f372c9061250b143fc3df38f06eaf9", "text": "craft sword", "i": 130, "o": 2}
+{"k": "7b92e30f665e53abeb694327e5bd0ba8b4c0a1686a62151aa4984a2399fe35ff", "text": "collect iron", "i": 152, "o": 2}
+{"k": "8110ea4ff62a497c4a757045f7a3929cdd8cef226f5fa6734348e77f889a16eb", "text": "craft pickaxe", "i": 141, "o": 3}
+{"k": "e14d402cdaa035f591a95aadc3be61a2b2ca23876bdec59e2d8a53ebad630a36", "text": "craft sword", "i": 139, "o": 2}
+{"k": "300fa4de9ec5411ec1c9f71a448897d257f7152b20c3c194b53194cfb9af2a51", "text": "collect wood", "i": 159, "o": 2}
+{"k": "352b5a76d9a5f0e893edd8d49e90640f7d761dc0f6f35eeac07c468583ea7964", "text": "craft sword", "i": 144, "o": 2}
+{"k": "da26bd07e57e8bd564f449f9aa9bb1b5c73c4a2125d83386ecc9cc5519d4e5c3", "text": "collect wood", "i": 144, "o": 2}
+{"k": "d1e10569100768583a7a92c7600ddc85503ef482aef366d88c6178d04d3ae06f", "text": "craft table", "i": 131, "o": 2}
+{"k": "500d45580a7072833b85c392305fa4f54cce2661d8f09a382290696826788cda", "text": "shelter", "i": 139, "o": 2}
+{"k": "a0d83ecf134013cd723cc0cedf1229d3fdfe34c26659d08db970405c0a74c9f6", "text": "craft table", "i": 125, "o": 2}
+{"k": "47276248a6198f7c4a8f44a0cee1279763b06c58ed336f930e32b4e7ea568342", "text": "collect wood", "i": 138, "o": 2}
+{"k": "f31254a9dda0186fc31bf8ba0065c7d162512f46947b4e3eba84029020126591", "text": "craft pickaxe", "i": 131, "o": 3}
+{"k": "00909ee35e9ea4183b35f9a46895d6b2b1bcb896c55f6b294ceed26778f46deb", "text": "craft table", "i": 139, "o": 2}
+{"k": "16338893bed9e5afc45db19ad61e1d68fa8d0ce470513cda538770ae5e908562", "text": "collect wood", "i": 145, "o": 2}
+{"k": "293a5b2c39268d4f3a07d09e09067a8b9396f12bdb493ff67afade17b8ca0034", "text": "craft pickaxe", "i": 132, "o": 3}
+{"k": "ae44ad5d5bb710313bc687366988617fee04562201683918d7dd8903bc6919b7", "text": "craft table", "i": 140, "o": 2}
+{"k": "88a38ecbc8e5035a6680e99550de1aff914941651ecaf95a6937aaabb9bded43", "text": "craft pickaxe", "i": 138, "o": 3}
+{"k": "1a58d2dcf879673f95c3ae059f0d80b75d77a167e632fc1081ec69871c2359a7", "text": "collect wood", "i": 136, "o": 2}
+{"k": "4c2f56528dc017f5706743714d7d9d737f5a97ca9b3ca0a09f860221ba8f9e7d", "text": "craft sword", "i": 130, "o": 2}
+{"k": "0efedba4b7c3dbc1d7295b12931df062e9b9645ffaa9dcd5fbd82b86e5f7e822", "text": "collect iron", "i": 151, "o": 2}
+{"k": "ef44b1d8001bd2c7af155e3b4178a11f224937523ebdbbea3d63d7657b6e55a5", "text": "craft pickaxe", "i": 140, "o": 3}
+{"k": "3319fb346dbf423385cf809d221e1abd39d6b8e63693ac645adbe4f9265bc649", "text": "collect iron", "i": 139, "o": 2}
+{"k": "7d739a25c47a1fa2be3786349f18a742235c641d8246d5475ef098fa0e82512c", "text": "collect iron", "i": 144, "o": 2}
+{"k": "6b6fcf9f7ae1a3133fa54b0127299bae5e0a3a2237a30760690116ee912d12fb", "text": "craft sword", "i": 144, "o": 2}
+{"k": "68ed5ba157da1214cde062e9a9c32283cd759e05729cd7eace57a3cf6845bf6d", "text": "collect wood", "i": 165, "o": 2}
+{"k": "534c26d11c9db9d348b200094053f6d488d382210b4fd2d3f220da4be0f489fb", "text": "collect stone", "i": 124, "o": 2}
+{"k": "6baea51a363ba4eb83def4fa5368b78993440c7a95af1c768bda4a3b9d519b1e", "text": "craft table", "i": 124, "o": 2}
+{"k": "2c9b0fe9d7f064897fbe8ad5835afae49412172ce240f6dd73bae2d74bf8773f", "text": "collect wood", "i": 137, "o": 2}
+{"k": "110df2501b26fa01b89628c17d4802b5973484b2610fe95696a0c686311d7cde", "text": "craft table", "i": 124, "o": 2}
+{"k": "1182295a504dec2eb5b6ed9d937d420635d5ab5c84564bd2c4dab228aea695d3", "text": "craft pickaxe", "i": 130, "o": 3}
+{"k": "4d3db6080512240a581d48e74c61483b587fbc1d1217854f648d092843cf92b0", "text": "collect wood", "i": 153, "o": 2}
+{"k": "691a40629feeed219f98d0d720b9f2d1d0fbf8c9f24215d52f4fc2bf6e23b9b1", "text": "craft sword", "i": 130, "o": 2}
+{"k": "168527ab7dd4ecb6d5527db67f4973565aa51a366484ef52dcc16016ee60c4db", "text": "collect iron", "i": 151, "o": 2}
+{"k": "6d4d3f3090b5420686f6ee3d91c77547af990a639263ad69f0dfad362b5b7888", "text": "craft pickaxe", "i": 141, "o": 3}
+{"k": "48d2ce45d99bd6703584608743bcf3cab1b86836108eaf68e5e4566196fdcb15", "text": "craft sword", "i": 139, "o": 2}
+{"k": "38fc36ccbc821103ab7eb2d82010f28aef0acbeeabea5010c619ac752f0288a7", "text": "collect wood", "i": 159, "o": 2}
+{"k": "7acf7deb57826c8dcf16ee91a4a8d7ca06fa8d528498b2fb356ed5be7cfe5838", "text": "craft sword", "i": 138, "o": 2}
+{"k": "35d50487a8655357881149caebeb0e3b500b44be6b19b770bbb2b64e3f4d356d", "text": "craft table", "i": 136, "o": 2}
+{"k": "77ac1fdb4c68703ed3a7d3493f0cce8dafa1d0ce24526a988f6b2f314c491667", "text": "collect wood", "i": 151, "o": 2}
+{"k": "e35dea278158d74e5020da89b5316401231125de9270e99f90d9c35d4bb72c07", "text": "collect iron", "i": 143, "o": 2}
+{"k": "661efa6f1faac63babe21533819a0ffc65782e69e11144dbb6db2370fe6e4ca5", "text": "craft sword", "i": 143, "o": 2}
+{"k": "9a0adae7a582f3ce31c00cc43f620f651392de97fa42b449b80ee722cd171664", "text": "collect wood", "i": 165, "o": 2}
+{"k": "d612ce69f03da0e5ad18cfc49aee679f41bb80c2375e3da577ac53528d6fd4ee", "text": "collect wood", "i": 120, "o": 2}
+{"k": "3f50d1eaf40b29b187ad2ae54c5f72081ed74b20726212e87d2d8adfdb7a2e15", "text": "collect stone", "i": 118, "o": 2}
+{"k": "6ac401835bee6c6467920a0f1547ccfc051f6f778c854b26b1e881175e32352f", "text": "craft table", "i": 130, "o": 2}
+{"k": "d9d939309988e1ae1c1d43dae9cdcbf9d97d04a7f6c56a1f4b78e214e2f6314f", "text": "collect wood", "i": 143, "o": 2}
+{"k": "e3aea0652b0e3cef9286337907a5f09da229447628309752933082937e8dcd34", "text": "craft table", "i": 138, "o": 2}
+{"k": "fdfe17677263fc0c2f10006dfb8286dd7ec0cdaed6364571f1ddc5064364b052", "text": "collect wood", "i": 137, "o": 2}
+{"k": "803cc4164198dbfccf4188b41395ec68551c5b5c4f533c8fab7f42bf8a896fcd", "text": "craft sword", "i": 130, "o": 2}
+{"k": "a8d582592595d61160d7d5c6a84e1e9c6632f0969524220ed9ae65466d167df4", "text": "craft table", "i": 136, "o": 2}
+{"k": "2e0dc81d79a58b6bfcdc0f987a2861acc925d88a04502bc9b6d40555896b198a", "text": "collect wood", "i": 143, "o": 2}
+{"k": "434168f16c429a215b1b89adbf451c23b744963de74a54e3fc903e5f6b764697", "text": "craft sword", "i": 137, "o": 2}
+{"k": "34b2752b153bd5626f09a5f4ce01eb1b9066dcec2c552050cad6b530c8bf73a7", "text": "craft table", "i": 137, "o": 2}
+{"k": "d30f2d69baf605f2aafc353d448bf676eafaeb47f2c17ce88813107f9c8e67ce", "text": "collect wood", "i": 144, "o": 2}
+{"k": "c003884cabce6c6580df830ce5e90184743cbf81c3d872d8c7431318dd5ca80f", "text": "craft sword", "i": 131, "o": 2}
+{"k": "56f29774d806b7f9780fd2038b458fa5aeec413090dd3c5f0ace43b24814632c", "text": "collect wood", "i": 119, "o": 2}
+{"k": "e9f7ac1fb9e509f1b352430abea1b1372aa66d285716d85603218683fe232edc", "text": "collect stone", "i": 131, "o": 2}
+{"k": "26d400f8c3d13a28e245e9eac5e8687a53fcd33bfb3de197cde1a87044483121", "text": "collect iron", "i": 137, "o": 2}
+{"k": "f67b55bed469f0c670ca2db8fac1d4297639b783c2844783813a9d1545b84438", "text": "craft pickaxe", "i": 153, "o": 3}
+{"k": "16cab3315890fde1f0c479d311ad3bc5407aa219cfc335c711dc84380c033ead", "text": "craft table", "i": 151, "o": 2}
+{"k": "55bc86c785cceee5355cd385a21ad49772245dae379935c2ebd5a3f44f87cc95", "text": "collect wood", "i": 164, "o": 2}
+{"k": "166992e2739322b994723078294911accebc1102d0a86ec8595d1da5b8373904", "text": "collect wood", "i": 143, "o": 2}
+{"k": "63569350b340a596acd97bcd0475eda40b4a61b447a47c3725117a66998dc004", "text": "craft sword", "i": 143, "o": 2}
+{"k": "367b5a787bce71c2f9f2a6450abfa01fff9bbfa058a405720c7e8953ad79fcfe", "text": "craft table", "i": 149, "o": 2}
+{"k": "5276035bba41d219c8f4bd5d4ad5aff9a4d57830474972996ffe2c6221888fb3", "text": "collect wood", "i": 156, "o": 2}
+{"k": "0fac8c5a582513341869e185db8aee8bef53346db03be598dcaf207f888177c1", "text": "craft sword", "i": 144, "o": 2}
+{"k": "10fddc964d045b37723f02207fadc11124fa3b9e6e930b4db85fc8b065c28573", "text": "craft table", "i": 150, "o": 2}
+{"k": "b795e9fac034492d59d1e257ce9a08dc16c30faaae93602507864b4aa10ef000", "text": "craft sword", "i": 150, "o": 2}
+{"k": "ea176409acd09abb3e22b7448495f738db3cae0f1c95f834b64cbc8ef648d1bd", "text": "collect iron", "i": 171, "o": 2}
+{"k": "1c7951ba987c3e8806cdba6cf167b298e2e82bcc565498e9643ea26d2a7d09f8", "text": "craft sword", "i": 143, "o": 2}
+{"k": "3985235aea607f6fc34ce03e6a42c45dd64630c476825eec6171c212825de8b9", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iKQGa_7DFI-f3LUPuZbp-QI"}}
+{"k": "04eef4a56ef3e1cd634e2bb0a7324774734361ecbb74c48b2326173a7de0c6d2", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "jaQGa4miDrrLqfkPx8iwoQ4"}}
+{"k": "e81969325f133fab7e7867d1a60b3bb2648d9f2e88eef152cd7837991cfa3189", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kKQGa9P3C7XB694Pjs756A0"}}
+{"k": "775623323b834030be0bda3bde9d1787f5ee83127624d8a8209d5cf6c252bd2c", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kqQGa_LfNK_Pz7sP3tm3uAY"}}
+{"k": "e37a52ac10203caae352a7667ad42aa95bbd8d8c3dd0e26d66ee61ff545fdc3b", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "lKQGa4m3Eai4694PztmM4AE"}}
+{"k": "ed43591d504cd35610f92c0c83f68e3fed06879bb277fe1d53eb8e1b44675734", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "lqQGa5eaOqiTz7sP_6SqgAo"}}
+{"k": "6573532994252f706ae5fff070059de72876fd400e900573d944285259bf4516", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "mKQGa_6uKOLA3LUPktie8AE"}}
+{"k": "ffb8de977d6af11372e5bff3bbd96d97e6cb574a8c90acfcc30fe4fd7e9f0a4d", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "naQGa7ToGOrKqfkPuYKqyQM"}}
+{"k": "512bc848ae347b739779ff2366746628d36afb3e02c7d3e48df2d080e0ed7113", "text": "craft table", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "nqQGa4KqJ9PNz7sPg8WasQI"}}
+{"k": "8d5eadf0f0aea7df4fa3c53949b4fb839bbd0d9008dcc531b223c612ad541d98", "text": "collect wood", "i": 206, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oKQGa46MCt-smNMPrN-u0AQ"}}
+{"k": "97958f0c6d8174369f5c9397fbdad0e697b343994fcf4875904b259533b355ad", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oaQGa567L7bZjNAPsOHygAs"}}
+{"k": "ed4db8d40092d6b7b6c293453601331ac61dc6b0eece94e34ed4f00b063b87ec", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "o6QGa4PODrzIv_gP7amfgAo"}}
+{"k": "d2ba065d02d599ac7b172a32e081de8eee8898018f2bfe8c93d6057d2d1d5b3e", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pKQGa8-tHOXh694Pp7XXuAs"}}
+{"k": "417c4ea7a17a6faab69a5669d8a008280c44d3efac035630f9e816e054010841", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pqQGa465DKvn4t4P5snKuAo"}}
+{"k": "7c99ecacef5064bbef48ba6b04bfbb073f002b8e5c90cea8717326853f5466bf", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "p6QGa6PUFtTn694P3uud6Qk"}}
+{"k": "fc9c0f68aa969231968b61236ec77c3ec2d185460191d9b0fb9d3c02255665fd", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "raQGa9LNBJ3ag8UPnbKtiA0"}}
+{"k": "6c8ad676a2fccebb50e9f9f6849a5209157429bfbfbb3a5d30d17cca13a481e2", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xKQGa8C8GeKE3LUPlafe8AI"}}
+{"k": "10c2bd259da5c3efbc0913e6f40aae4e33385420a3c5386c8ecfb39ea5e7258f", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "yaQGa_n9B6upz7sP6ZnWyAM"}}
+{"k": "2dfd84c7b1151e09c93bfe73b3ab986c6ea8dd897cf14e2871376a7ce6094155", "text": "collect wood", "i": 216, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zKQGa8j4Bd6U3LUPysukmQc"}}
+{"k": "214d9a7ef3f1f3bb5c7529bf3ac70591bb524f835f57e408dc178c69796f1bd7", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zqQGa-zQLvimz7sPtq3AuQg"}}
+{"k": "6f7078ca475c2943b707e88fd5997c4848cb6a18c94bfebb8f4f53c0a33fc6e8", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0KQGa9bgHsr7694PiL23sQo"}}
+{"k": "81733c64e85e60520e0c082499a0d87e87e99bcf6093bb803e49702a45825a95", "text": "craft table", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0qQGa-GJJ8P_4-EPhJW2wAY"}}
+{"k": "99851c9d5d45e2e09fee41fd5a52e1e466ab3afee19e925d1709d9293b9146d2", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1KQGa-ixL-eA3LUPm9ufwAY"}}
+{"k": "7a5f705f190158586a70bcf2160ceb6a50ae71c74190ec137c9bb70984461c6f", "text": "craft pickaxe", "i": 230, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "2aQGa_HIH-ff3LUPs-PkqAg"}}
+{"k": "404b867573d3c12bc31d4a95d35b3c1a29f2f3bdc1e22c21ecb20173945ae7ec", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "26QGa-PhAsW4694PgN3mGQ"}}
+{"k": "a9f07da68583fec96741c9e9ea4a2b565caf17e663f82535456431262ce56c4b", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3KQGa6X-I6WKz7sPpc6-4A8"}}
+{"k": "b5776cc4db2ccbb8e31783923f610500b736fa193028b25ed2364ac856c7d580", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3aQGa_DbPOrKqfkPuYKqyQM"}}
+{"k": "f7ef344a5bfd7217c09398f25f5f47a4ea70416877552dbca44df39f39e05e8b", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "36QGa6DbFJW5694Pt9mBmAg"}}
+{"k": "4c51e52663a8595df24fd70a9dcaf127a0634538774269208069c859cecd2e8f", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "4aQGa4a4F5OKqfkPku66qQ4"}}
+{"k": "4b5f48d3c1a7e2445e0b50d2e52ea8eac687c6d8462194eed27f175a807d405c", "text": "collect wood", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5KQGa7L4Avfl694PmP-7kQU"}}
+{"k": "6cb4f601dc9e941bfdd6805e63a52fef8036c40254da83325aa359c0d49ec050", "text": "craft pickaxe", "i": 238, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5aQGa52mHd6Tz7sPxLbXyQ8"}}
+{"k": "46860c55c2115610030013311260ea149062418d945f857590efcf2cf574f99d", "text": "collect wood", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_KQGa52BAe2GjuMP0uOWiAs"}}
+{"k": "34248d456605ff2bcb50f6efafa9221b7ce0ef4610a28cc08683412ac51b1ab3", "text": "craft sword", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_aQGa6qlIavYjNAPxfLcUA"}}
+{"k": "39e33da96f057da4b6e1ab215c6b6e25f0d7ede4c7003c0de68b4db83f9775ff", "text": "collect iron", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_qQGa7-5M5Co3LUPyK-goQs"}}
+{"k": "46860c55c2115610030013311260ea149062418d945f857590efcf2cf574f99d", "text": "collect stone", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "AKUGa5fwDbap3LUPxNHI0QU"}}
+{"k": "13d334cb2e9281b9da3b119c1443e7712eeb137a1436d79b03336ee86a73c06f", "text": "craft table", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "AKUGa_W1H9Tn694PvPehgQ0"}}
+{"k": "11b9979ed11325b6d9cc675da988321e5f96e6171f2b47d27fffe9e673b746a8", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "AqUGa-C9EZnzg8UP0LLr4AM"}}
+{"k": "0b4248cfd0852e0dda0e55dd6cd416d34e835517b706a33cbcfca7c0ecdb78b2", "text": "craft table", "i": 233, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "A6UGa4qfKoCdz7sPz7-x-Ac"}}
+{"k": "d414b5e55cd50895cc2a927e22e64b84c074cf5b84659283aabc995b3cc32321", "text": "collect wood", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "BaUGa9S0FeS3g8UP1rzFmAk"}}
+{"k": "3718b7d6edbf4e8d27df5ff7c77a57c6c6985d6db5747701727d12168f26cafb", "text": "collect wood", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "BaUGa5z1FKyRjuMPx9_i0Qc"}}
+{"k": "83cfaaaabcf48213c211b7b9399cd30d54a3de365bfc70250ec2dc54de385290", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "B6UGa-TSCq-wz7sPlsTxgQ8"}}
+{"k": "07dfe7031a825bff399878b0c7e60f853a35cb49055228570393151c1faf93a3", "text": "craft pickaxe", "i": 244, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CKUGa8GKBorl694PkaKK-QE"}}
+{"k": "83d2889a3187d4a0c6c7fd251672177549bc23f731ee80e2b7601bea1d4ae2cb", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CKUGa-j2MZ6qg8UP7cqy4As"}}
+{"k": "0dc2fc207fed0a4068e3c8d33a3391d6288194990a2d6e92961593b4ea7c3455", "text": "shelter", "i": 249, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CqUGa5SPO_rP4t4PiYiFwAs"}}
+{"k": "e34fbc5e4edb68b4885fd88a5e666413e5bbb6cd07ff7b756a27c7b72d1b8d73", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CqUGa931HK2z694Pm_Wq0Q0"}}
+{"k": "2c73fac5cdc4359ac02e618b64bf782f6457d2799800817acf70120389ccf48d", "text": "craft table", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "DKUGa7rQNrrLqfkPx8iwoQ4"}}
+{"k": "d131212eaa57ed5bf87c512594997d30262b708e251c596138a532d874668b44", "text": "collect stone", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "DaUGa_u2DNKe3LUP5b6RsAk"}}
+{"k": "b24623b01dc4ad1546f2a8836a2ea1c6c5f071eb3f2ae06e397589c4ad601627", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "DqUGa9fwLL25694Pj5H18AI"}}
+{"k": "2921b1dd3197360cb1365763cf786742773a197fc68e1552703012679098b697", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "D6UGa-3THIWG3LUPkfCm2QE"}}
+{"k": "ff17c0b299e38578b0344ce7d1e632688035052f03d4dc8f504554d811858aa4", "text": "craft table", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ZagGa8SWJtOez7sP0cy4oAs"}}
+{"k": "a7f850837bc53ad64695e9faee4861e2da904b45924d5cffd1a0d933bf27aff6", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Z6gGa8nVCN_A694P5NvdkQ0"}}
+{"k": "b8ba3c6ee90478e0b418443ee21479b3ce21bbc6e89b935d651623640a1f4cbc", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aKgGa5zzKaqW3LUPyJqWmQU"}}
+{"k": "7adbb8ca67c0e6e8c7a0decd7c56b7df95d346b371c127f96ca23794f1b49412", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aqgGa7m4EbSZ3LUP9-y86Q4"}}
+{"k": "4c252adc7d28f464bef7bbb5d4378641aa47db4e997b1e28653dcf69a7162b42", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "a6gGa77wLeCy3LUPsv2nuAU"}}
+{"k": "ea4163550aabbcc2df02b08839f9d4781c191766c53a9c1d00d5881407083dec", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "bqgGa-XPI9-smNMP4N-u0AQ"}}
+{"k": "b8cefa8706a61ef0b3cf1600a741c52428fef51e0a75f92a2a2ce20c29c45742", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cKgGa_uzBYz9694PgoWjiA0"}}
+{"k": "296060eeb6bcfaa3137afa6fb7e67849cf69816568bd4b863704d133b5907266", "text": "craft pickaxe", "i": 217, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cagGa-G8D-3gz7sPsJWtmQ8"}}
+{"k": "46f6a238198519d31bfd01b50ac96c6089ac579ddde0015840b85bfbf336ada4", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cqgGa7O7NIvu694PrKKpqQI"}}
+{"k": "3eb1cc52386441cec102539002c1f2d6385062e4b3d58b04e5834f578b321c55", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eKgGa83sCK7SmNMP5oWlwA0"}}
+{"k": "5482e39ea846a36431168edfbeaea1a138ed8aa71abe373c75d0c3265d0af4c3", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eagGa4CNH72L694PtNKW0Q0"}}
+{"k": "f6bd73d03d7ea97052981ddf16e7ddb508f7af390fe6bd248d510b04a92541b9", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eqgGa5KzJYPYg8UP6pWHgAk"}}
+{"k": "3a5439399cac1c4632abede5ee636b484863a066f6e43b98ba94830f072f27ca", "text": "collect wood", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "e6gGa7rnN7bZg8UPkZLn-QU"}}
+{"k": "096cb3ef0bf26e9e4f9621cab57ff00865a21dae4e52b0f5c1f6e38eba6e0954", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fagGa4avEIK8mNMPpJeD-AQ"}}
+{"k": "348f977bef58a46aebc8463dbdc03185237aee10a36c38ecc258941f9d4d21be", "text": "collect stone", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "g6gGa_WiI9yk694PmZWuwAY"}}
+{"k": "533ee852920f677e81ce4b5abf9bf9a27c1b2ee05cad29d5e279b2c70d61b47e", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oagGa6u4Je3j3LUPrtqCyAM"}}
+{"k": "12befafa1e39b0e67dfea4f1b85698a0e1a5127dc6dd52c9dd0677cadc2d5b1b", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "o6gGa7nzII3Rg8UPpJ_j8Qg"}}
+{"k": "bd60d54e7a3687e16d42f22650cda8384279a4524f8e46c4f3dbb5611c844f10", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pagGa6-wDIOLqfkP9-XYmAU"}}
+{"k": "cf2f776a6dc4d8d992945c7994b0532213e24058f747888d58972a15e7903f4c", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "p6gGa6WPFIvu694PrKKpqQI"}}
+{"k": "572df667477e7644717be93fa5646054ee7b0c5e0564274cd156186d7da846d6", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qKgGa--BMPOA3LUP897XmQQ"}}
+{"k": "8c8c53bd697e016e22beae56be524dbced6ab847d67a8d9ae9614deb6e08adab", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qqgGa6vzMdTn694P3uud6Qk"}}
+{"k": "fcac0b3258c11ab8d205770a2b778f147eeb3d84522a9ac5ba8e7df6121ea744", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "rKgGa8yDD52IqfkPsNfwuQY"}}
+{"k": "2e08fdb4bf1786a4125f8e24d55c2f98eb25160993502fc1022b8c5d0938ebd0", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ragGa43gMOWjqfkPkdPaqAk"}}
+{"k": "b95c56ff7096fe5da961d476108e7464017c140afc7e5cb2fd7647cf8d871014", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "r6gGa_ukAqTX3LUPzcjKsAg"}}
+{"k": "5e4139bd6822c9133650739226c3ca2409833bc56b0536bdf91a209ae2f7a2df", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tKgGa-y1Daupz7sP6ZnWyAM"}}
+{"k": "9a23f88226c27b2f7c0d50b7b0b02ce8d42650beeb8cd8da9857d66b2c26a734", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tagGa97wNZz3694PntbA2Ac"}}
+{"k": "9e230a699313a8aaab0a882c8d4060db97e32475fcb321af4b6191b8619e86b7", "text": "collect wood", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "uqgGa4P0M7qn694PmJ3umAs"}}
+{"k": "a825bb650ae6cf53c858270d21f62934780785bae944092122fe25a3abe0cde1", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "vKgGa96rI-rKqfkPuYKqyQM"}}
+{"k": "444cc760f2c79739a5d7ca401bbb4b01ad64947590ef428f76f2a5118dc92e9c", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "vagGa4KZO4ysmNMP0Mb4qAk"}}
+{"k": "dda01f0cfce4b5b79b8508b7bf092ee7284b63fb39d2b0db8d1e6bd4e0ee1c9e", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "w6gGa_KEMeW5694P58HkoQQ"}}
+{"k": "b3494ff09787f2f12809fb21cae6cc60d915e32b328b136c004c9315eb2e2cf0", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3agGa5HKM-uD694P_bfE4AM"}}
+{"k": "ada28f1ccef3123576d8ba863d9ee540d61ba600ee264cb2b2892a97e033efc8", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "36gGa--1NbzIv_gP7amfgAo"}}
+{"k": "c25b0a00395b770150726f46172867b7d0cf67238b9a7f47249360774f9acbf3", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "4agGa76OGIvu694PrKKpqQI"}}
+{"k": "0b746202c0299b7aee256f67e4386df017eb42044230dbbb6b38b429d7e56db9", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "56gGa-6gE8aC3LUPlJWAuAY"}}
+{"k": "590ad8576093b20c59997b0e2853ef6211ccdbba87d77fa3cdb8134f99b8eea3", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6agGa8WVB_KP3LUPz7uF6QE"}}
+{"k": "bf4236907c56092f4fef5ced3ab36a25e7f269646bfb67c0d4bad557386b26f3", "text": "collect wood", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6qgGa9v7K-HF694PuNzqyQk"}}
+{"k": "0b54f6d244508ab690a90e12bc4bda5455a7821e01c70c6566cfc89f40e55529", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "7KgGa7_bItrSmNMP1PP1cQ"}}
+{"k": "82c8be41ebd7a8b54360b95ac00cdf79d21d65b61faf06e862fc309a34d7677e", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "7agGa7TSPLmI694P2NbHkAw"}}
+{"k": "63d830891bf475a0f22c4c2ac24afd8a22c782f76523dc1a18a441eb99864ded", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "76gGa9-TJs25694P3vud6Qk"}}
+{"k": "dcdd0edd49b18dc57f2f6c58cac2ceab91dcbe60e79e0bb06b044652ae240676", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8agGa7HfBMGl694Pur3DyA8"}}
+{"k": "59fefb9e7887c00ddb6be19c2ee9dbb51307955df41ae6a9c236b97959159bd0", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8qgGa8XVI6-wz7sPlsTxgQ8"}}
+{"k": "15b0d06d0c4a2eecd8162b16b863014ae7661c18c029f57a0e0670e5785e92cb", "text": "craft pickaxe", "i": 227, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "96gGa8-WB7SZ3LUP9-y86Q4"}}
+{"k": "4cdd5b45932e6ad7c74dbcfaee307dc156b782d0cec6b1af35530ee853b1d6e6", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-KgGa_aqJ_fl694PmP-7kQU"}}
+{"k": "b795adcd1cc4b940e88928b961bba707509a7372d2d44ca3724131de62d264e1", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-qgGa_yNC-7Vg8UPoqe0gQo"}}
+{"k": "69cc75cb3690c9510fe24f429e690bc88ae200089f05318ddc59186d9a6542a9", "text": "craft table", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_6gGa_ycMMP_4-EPhJW2wAY"}}
+{"k": "fcff0847c19b017231a5e504656f76abe8dc1a9a5960927af8c84e0364b64ea8", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "GakGa5K3KrDg4t4Ps_2BoA8"}}
+{"k": "d92ebe62f30646e4c923d3beea034551606ce840fcd241e4ae768ca9ee7f962d", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "H6kGa5akKJfm694P_4OS4A8"}}
+{"k": "bb91c0a6e9539ac2515a60ff731c2ce08c0147465936ea3751f09ea2f4bffd24", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IakGa5XnEryL694Ps4On0Qw"}}
+{"k": "602dfd8090c00e1d48fe005bf5e7ccc3afdccb07516ff265d0d9666a4783575d", "text": "collect stone", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "I6kGa9ybC-7Vg8UP2eXD8QI"}}
+{"k": "ddf489fbb51fc7b4ea74151967457bdcfa9603f1aa5aae7e4f761ff26e18812d", "text": "craft sword", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "JakGa8fqBcKGz7sP-NCTsAs"}}
+{"k": "81b94de2202e140864b44c0e515d32647b62a5476bde36c1dcb609f902f19a34", "text": "collect iron", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "JqkGa9imM4-f3LUPuZbp-QI"}}
+{"k": "34ec26eebe9a0e6d3773b4764aa6e34ad9ca2c55024dcdbc76577085135df807", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "KKkGa9-iHJ3ag8UPnbKtiA0"}}
+{"k": "520476a20debe53ec1a10fdd698074cca0b3ca96a9e136d97deebc7cdbdd80e5", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "KqkGa4vRA4_t694PvO65UA"}}
+{"k": "f42b8a12f84200a8494cd48f10141c5db2845226a2e6c820dc46e134322ce5b5", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "K6kGa7KOLeDn694P0oWN2Ag"}}
+{"k": "bec4960e08241b006e9516b21bc39c01403ea9edfd792eeb3e148b2dacc947bf", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "LakGa5-EF-fm4t4P2N2juAI"}}
+{"k": "e53877184d717ccc99319e01ae2d3483571fa0c2fb76b1cca01a076e56604025", "text": "collect wood", "i": 197, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "LqkGa_K7OOyA4t4PyO7SsAY"}}
+{"k": "3a25add77c49f9601d873f581b442509fe2bd5d5f7033258f26272a6104d0b25", "text": "collect stone", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "M6kGa4mWB5e7z7sPl8DTyAQ"}}
+{"k": "79e03f74c8bcdd9c2b0eb7bf0e28b7a2c30b6cd31c796288e833b131c44be5b8", "text": "craft table", "i": 222, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NakGa5yeA7qk694P8q6OuAI"}}
+{"k": "a2ecf8d53a4e2dff26074f53a2810a06a22fbee3056c7f85fd4611533616bed2", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NqkGa-z2MKan0r4P94DGyQ0"}}
+{"k": "f2dab816eff3f5d2e11a14297986753a78abcc76399d9ed4d12a9cd9d86c3a0d", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "O6kGa8GqMqvn4t4P0LbKsAo"}}
+{"k": "5a6b8db5153e81e3b3ca55fa3f5f0252b92f28e0056eb935e07b82ddd7711f9d", "text": "collect iron", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "VakGa-ziLavYjNAP2qvV0As"}}
+{"k": "146be7beff9edb1e069376de1218026f42c66d1bc92d6ad5fb7eccd8f8ccb1cf", "text": "craft pickaxe", "i": 220, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "W6kGa5_QGN-smNMP4N-u0AQ"}}
+{"k": "4985d3060f349bdf18633d97185110e447a2637be35e4d79a08616275f1f2198", "text": "collect stone", "i": 231, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "XakGa42lDICy694Pm6-x2QQ"}}
+{"k": "39e545e492ae801acfdf83fe991cb503317ea74bae48f6129240922c755069a6", "text": "craft sword", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "X6kGa5rVDJi1694P_YfeuQQ"}}
+{"k": "1ddcda34d3c4af13c263432fdabdad1a98876feeec2ffe35cb4a464f5fa12a51", "text": "collect wood", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "YakGa8nFC8Gl694Pur3DyA8"}}
+{"k": "95b9efe1f78860e273b1d5f571107bc649825c7e574384f09f4d999033b0bde9", "text": "craft sword", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "YqkGa5PULK-z694P-NfKSA"}}
+{"k": "398b550ca6b5baa40fbf8636686ad8fae7d2c54006f4b33dbb3d093cd9f0cebe", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ZKkGa7b5Iorl694PkaKK-QE"}}
+{"k": "ce4b9caf6eb88e2c9807b85f5341e28913c2fd1ff04fea2d5586f1acca849f67", "text": "craft table", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ZqkGa9iUFIzM694PjtCOoAU"}}
+{"k": "0eb71e11cd0781963d65b07825abe89100f374404ba1961ab32bc679b0406b07", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aKkGa4jmFei9mNMPvcn6uAs"}}
+{"k": "17faa6025cdd3c8818a09723fed0412f7d12b16dc26f0d6b73083c0fa0a9a234", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aakGa7e8Mcv7jNAP6qqw0Q0"}}
+{"k": "4cdda3ac29a8c74c4ba39f6b7765a2f5371049fce0b551797996672c0474ae5f", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "a6kGa5vlHf7m4-EPv6ewmAc"}}
+{"k": "999df54ec95acf28490b0ac7737b2d3ecdb63ffb9eed9c7b0c719db89809fd6f", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "b6kGa8KtB4r7694PrMCY8Q0"}}
+{"k": "ef5c4ee53cd95fb8a79333e7365b158a0aeeb228d0ddf7fe02a36d2a5f9d7e72", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cakGa_zgDNqJqfkPq_2z8Qg"}}
+{"k": "f4823e00453f03c062064a62c578b81ea4b55635baefcac00264f0b9398daa94", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cqkGa6HsK_acz7sPjvGsuAs"}}
+{"k": "6fe1e1dda47c75dfc89af0796531d255d1cf0070eb3ac7227e37cf70001585fc", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eakGa5jmAbGlz7sPjfWF6Qk"}}
+{"k": "de4268d1b4f7896f7dac5c36390f2b289e56e88f5d9ba5f7f9ab47cd6129c4f7", "text": "craft sword", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kakGa-XFOrap3LUPxNHI0QU"}}
+{"k": "eedf5b7f77d80d3641ffa361871140be802b8204edb22336b0e136f3ea985c81", "text": "collect iron", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "l6kGa_zuFtPNz7sPg8WasQI"}}
+{"k": "e96c1614d9637ca0e7d787b4a2f41f7c72facb0b890e54309b4707d8665d25d8", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "makGa9qrI9Pmz7sPm_HZ0Q4"}}
+{"k": "f324ab01f80349a4fed7c34a86e5fe4074c0cd7bb99b9ba5b24ff249ce306b05", "text": "craft sword", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "m6kGa47JFeawz7sPueOSsQI"}}
+{"k": "47ffc2e96cdc55a359161d426fde5272e3733165f5542e9a7a9158f8f4656cde", "text": "collect iron", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "nakGa8vQF86QjuMPxN7fqAY"}}
+{"k": "99a5ea4d9c21148ddebb3ff1c4e2dd2661d3be4c8010afcf499aca6c6cfd66ff", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "n6kGa8NS3pPPuw_EttfJDw"}}
+{"k": "c67ae7a0808b8edb7daae1aa065c28977b690964f550ece75fb2efd00e5b6564", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oKkGa97sG5Lp4t4Pn_rWyQQ"}}
+{"k": "43d82aa7df175bdeedfea0b4ee1ee4ac1dff662bb8e381886d3eb018c538a487", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oqkGa8y0Jo3Rg8UPpJ_j8Qg"}}
+{"k": "71883bb6d119045938e50e2e90743c54acb12fbdb619e1858261cb40530f3b37", "text": "collect wood", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qKkGa5FB5ZDr3g-WqNSACQ"}}
+{"k": "e4ac0a9b6641cc6f5239a6f93dbd8557651ec1d7580505f4aefbab9d976a1470", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qakGa7_cKoKK694P1pq_8Q0"}}
+{"k": "facaadbf4890cea92b8b77ca8aeb6b9fd0c4643a1010fc213ccd8848d891b38c", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "q6kGa4WIDoK8mNMPpJeD-AQ"}}
+{"k": "834eb959563872cc8003cfea7860757f103d84c5239f8fe6e1214f062cc94c07", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "rKkGa7nMKOe8mNMPqeu5kQM"}}
+{"k": "316935da0191e4df450c01a7df2ddb0d088edfbde1990f682752e39df4f333ac", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "rqkGa7HHEIuJz7sPhY7HuAE"}}
+{"k": "49686ff15569dcb6797eddf816794fbf3b4ba20ffc1d4a02834419c9e4badaf8", "text": "craft sword", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "s6kGa4n_DOTsg8UPpNKDwQI"}}
+{"k": "38605f253d2c131028ee4c10a5f5f2f6319f577f7536816a8e3fb0eb0c6e8830", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "takGa76aBJybz7sPlNycoAI"}}
+{"k": "5f4f20357bf29984362ba3f4eacc3f6e48c1361bf0362c7a55c9f53857552721", "text": "collect stone", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zqkGa-TMBcuL694PjoSS6QM"}}
+{"k": "b21e0aaf0284663c41adff1bbdad9859961434bbced2c899698bf12e3a00067b", "text": "craft sword", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "06kGa5HXJc2pmNMP4oKU2Ag"}}
+{"k": "a2e32c13d51d31c1f7c4ffd236b0338f4a1d99f1c80a7a91afd3cd6c4d144604", "text": "collect iron", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1akGa_eFNMv7jNAP6qqw0Q0"}}
+{"k": "ea90e5c7ebddd198a20fc3d2d4ad5d527a42cb24dc862683a577d45c85f6af63", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "16kGa_HKKbbZjNAPsOHygAs"}}
+{"k": "b62fd07081361bb07f591b7c4fdf8f7d10eebcd3fee42ca773a4f102a61d7197", "text": "collect wood", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "2akGa_HyDOmD3LUP7oDqgQY"}}
+{"k": "20bf647289d0e61870560f14756616f7daf22cd2505a4e5a820da469c658c9fc", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "26kGa77wD_XFg8UPifLz8Qg"}}
+{"k": "6d24ab172757de122934a8f850258e7a8b4ac43ebc2b5a53758e4a0a3d602891", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3KkGa871MMKGz7sP-NCTsAs"}}
+{"k": "ab922bcf892659e64c2a1726f2f351e277eb46119b90546c3717fbc6a480215e", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3qkGa9GQJvu1694PrszQ4A4"}}
+{"k": "3756ae9f89bdbacc8698dead6905b56c222b6f2e5fd24b4b9ead13a0ccd4daf9", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5KkGa_K3A--M694Pto2uoQo"}}
+{"k": "6b456f2e62c36d9132e7e0dac9f680db9de31974fea7e3279bb1b926c9dca4fd", "text": "craft table", "i": 222, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5akGa6iiKfOA3LUP897XmQQ"}}
+{"k": "c0835650d633855dbe59029bda9ea7bfdb53ac5f155e48cd1c1aefa4c30d6d37", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "56kGa7XfE-7Vg8UPoqe0gQo"}}
+{"k": "cb96787f5bcdf2657a7257154076f5af2ba4e08324c8ccedf57b6499df157f3c", "text": "craft pickaxe", "i": 222, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6KkGa5zRMYCz694PzLKHuQc"}}
+{"k": "72e322cee005aa5eb0851f854513571b633249a6b31f9739f0210fb4180a91f1", "text": "collect stone", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6qkGa4-eF8mkg8UPg5OumAQ"}}
+{"k": "385151cd93e0b318f4095d7c15d8a295f513fde244716e17caf9e5a45de6de98", "text": "craft pickaxe", "i": 231, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "7qkGa8mSH5OKqfkPku66qQ4"}}
+{"k": "bc3105cbcdda510ba7b9bf019c323bbbd8a29f1144201001a0a3f46a2618a5c0", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8akGa9GAF-fm4t4P2N2juAI"}}
+{"k": "b8fe09ec4a0df53ee5a31ea68a7a64cccf58cae7f8a650b64f288cfa8adea234", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CaoGa5P0OerKqfkPuYKqyQM"}}
+{"k": "b0e63e936c1f618fe3c76f81a04a63ec301d310c27338853d14e667de9511897", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "D6oGa63DMf33z7sPntuq4Qc"}}
+{"k": "7dac359995f8fd52ad33e8cbeadfd79ca56c964f0141a78c940cb1b3a42c2da4", "text": "collect stone", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "EaoGa668JvuJz7sPk-GzwAQ"}}
+{"k": "89468fe13013a2cefc58bef8b65a084d11eef19dfb13e420e81ef74b650d7c89", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "E6oGa_y2KeD5694PjrfdkAs"}}
+{"k": "243cadd6ca650773b13781eb8206b01f34b2a4e106c20694a9bf69a383492306", "text": "collect wood", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "FaoGa72uFs644t4P8sDauAY"}}
+{"k": "d442ecbd447bb35a3817b096b6520c3a96606be6e3b41b3b5c50ce07807c5166", "text": "craft table", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "F6oGa-eZEtal694P-8Pf2Ak"}}
+{"k": "17c8753e6228b9d2c48d63f55577c10d0fa516a916dc6091d6dcee6cab2819bf", "text": "collect wood", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "GaoGa97yCpnzg8UP0LLr4AM"}}
+{"k": "0332674cadea98f7babb267e8e75505ab03ec466cfb3a2c1d8b952a7b3190c0a", "text": "craft pickaxe", "i": 237, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "GqoGa5u6OYz9694PgoWjiA0"}}
+{"k": "257bba079b4ae9b8b2d73c8c1c6f50b5c836406e588ed074b09a7e53c83dc4af", "text": "collect stone", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IKoGa5jBBrGlz7sPjfWF6Qk"}}
+{"k": "3ecbd9aa0ba5550d56b3c3eb76436522c85540c629b16bbf7a9d55c71e4934d8", "text": "craft sword", "i": 246, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IqoGa5HmF67tz7sPoZTtqQc"}}
+{"k": "f98652d566fccf2f9e159e135be2a84141237a3878599839dcab4313b0f13b40", "text": "collect iron", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "JaoGa-G8COOK4-EPt_am-Qw"}}
+{"k": "ba8def0a1bca9b61447d3e6a6de3f5d16f9e5726d4de29e731bf5e54fa88396b", "text": "collect iron", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "J6oGa5HJGMP_4-EPhJW2wAY"}}
+{"k": "a27118a7ac18a7f5177d8fc9f773d20ab40ac03f40848b600d0799e8ca994ea6", "text": "collect iron", "i": 208, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "LqoGa6rNFcHXz7sP7K-pmQ0"}}
+{"k": "46fc23ce8a343bc1dcb7831779041ea0391dc6b49cec88d0764269ab5d7f7122", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NKoGa4anCKbag8UP2uEy"}}
+{"k": "b0793f97be10b3b7ff1f959463883e3147e04e43263c3ea6c56083d5929b3a73", "text": "craft table", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NaoGa5DKNKKA694Ptsmd8AQ"}}
+{"k": "1043b9c1d9a7514a9bfb42d1241348868d6a00861b04e0b4231331b0a9e03c93", "text": "collect wood", "i": 206, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "R6oGa--eCavn4t4P5snKuAo"}}
+{"k": "31073a8ab156f3125ba32408a2a75f506f37f88b119c39994e26a08e69bd902b", "text": "craft table", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "S6oGa5KMNLje4t4PkbzYgAM"}}
+{"k": "bf30e8760c4678db47b0b4a3da8cd27be62207249eed62d041e99ca26f0150b2", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "TaoGa_fZLeWjqfkPkdPaqAk"}}
+{"k": "767e63a921c66d23bc70b3406ee6605518a578bde6ca8c65eacdf334cca3bb07", "text": "craft table", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "T6oGa-DPJdvi694PlOPakQw"}}
+{"k": "65db2eb57e4923ec7ff244bda826df0c4c70234c7b8170c45fea621cc8d4ab50", "text": "collect wood", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "UqoGa4zYBdal694P-8Pf2Ak"}}
+{"k": "05f5c2a51c60342abdde0f76f86ca6ab3e932ec6aea7d7a8e9db80f89d6826b5", "text": "craft pickaxe", "i": 239, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "VKoGa5mgF-2GjuMP0uOWiAs"}}
+{"k": "a54a68e072a082bbda27c5987caff3b12a78d89a1bb2172814bbcbbd591f47c5", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "VqoGa-KeBYvf1_oP1binqAg"}}
+{"k": "1c853c749011823654ab2baeedb204679aa7f618527d2712e29ecbc0a1b9b303", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "WKoGa7axFrXB694Pjs756A0"}}
+{"k": "cafdc868e734b2a0e489cc2e4d4a8d27d17dc50a3c6bb7571a82e1383b4b7d0e", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Y6oGa57-Favn4t4P0LbKsAo"}}
+{"k": "dc4061f5bae938d39855d652e847d9502b2bb06c7e96429f311a99826daf493c", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ZaoGa6qhE7ui694Pn7n62A0"}}
+{"k": "135ea7486fec203d28081d5f82f17f22dd54c170cbfed15836d824e9eef54e19", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "bKoGa-iuEZXg3LUPv_Ko6AM"}}
+{"k": "551b6e13fcd428433b2627577fd21d0c6c9351a759dfe5a0ecc56a2e6a07b2a8", "text": "collect wood", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "bqoGa6CDBJW5694Pt9mBmAg"}}
+{"k": "71deb517a55a3b4f9bf4866347c28700ce8ba1a40ceb77f14264f123ebfd8b09", "text": "craft table", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cKoGa6GDGtD7694PgenH8Qw"}}
+{"k": "74122202e500e7e81dfea7b1ab6a29c1c6564770c8cd8dbb1f934443bb70f5b0", "text": "collect wood", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cqoGa6jOIdCC3LUP24yl4Qg"}}
+{"k": "c5c71517c5764affd13f78e66e45ea2fbd4398de3e92436124e37e3b88fb1666", "text": "craft sword", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "dKoGa8nTE4fjjuMP0sCg0AY"}}
+{"k": "652566f82abffe23d96f5eec2378626a7b7c2e259646d00613f994a541fe42c9", "text": "craft pickaxe", "i": 238, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "gqoGa8_nF4el3LUPuObRoAI"}}
+{"k": "99e35468ac6974b634dae4addde0935fab45cab06956bbf54613f72aeb23082b", "text": "craft sword", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iKoGa6mGK4G6mNMP_NGX6AU"}}
+{"k": "2f68e46a3765400c5a0f188689c83550d151ebd5d05beca846af347d1e38af08", "text": "collect iron", "i": 246, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iqoGa_nnJMCPz7sPy_LVuQ4"}}
+{"k": "dbdb923b40ebdf85e4db1d538993334643c4a0a0743df10a07e6c3dabbeab279", "text": "collect iron", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "jqoGa6nEDt7D694P9-SfmQU"}}
+{"k": "65d84a49bc89bcac6e8fee9066190bdeb44f7b603c0edf5ff52dc7edc30947d3", "text": "craft sword", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kKoGa4OBH7To4t4P-raN4Ak"}}
+{"k": "4808d0392582426be153e6a80a88c8845f771803dcbb4587174f35a3e830ae36", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "k6oGa6PcNpCo3LUPyK-goQs"}}
+{"k": "f7cadaaa6ee7a3c199782f200f939561cbda35fda66f4ff47997cc732c3ddfca", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "mqoGa6KRL5SO694P6O7usAQ"}}
+{"k": "3d04c8197d8b68e55d077b66b44a17c17410a97e221eb6b34b371a187927d944", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oKoGa5Q5r7Pr3g_418pI"}}
+{"k": "56c3968502478437d6480e66696a4f4b9f59edf8d71fa9106dde083f7ad81e56", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oaoGa73KLOrIz7sPh52huAs"}}
+{"k": "5a7ccc28a24d42f4b8b388557db1371921284e37f6f6314fedfb412437028fb8", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "o6oGa96qNK-wz7sPlsTxgQ8"}}
+{"k": "225606c00935ec5e15fe12815349ba5d0be990f1ca7fd60dca0608ed8963ae0b", "text": "collect wood", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "wqoGa_ysGYCL4-EPm_vyqAk"}}
+{"k": "f5bff57d50ffe163ddfc83c9701be7b6f85e4a0e48faf2151fbea786414175e0", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "x6oGa4SnB4CL4-EPm_vyqAk"}}
+{"k": "3e68d9ba25303154a267a822a683c5c4bd348b4ae904a8126aa7325604ac29ab", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "yaoGa8LuCcr7694PiL23sQo"}}
+{"k": "5f20159df889e1283385743d481dc229bc60b20ff6c2e7f2071e36a2f45e0502", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "y6oGa92AH47O4t4PoZG_4Ac"}}
+{"k": "c40693e58ea62b4cc30391f87b7c540bcacffd0ffd49021aff68f74c8a3dde60", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0KoGa6ndLcaC3LUPlJWAuAY"}}
+{"k": "f3ee914cf0911941819bddc1318b0b9ccda363314b66d74da98a03ba39f8021d", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0qoGa5rCHc644t4P8sDauAY"}}
+{"k": "a6f6b67941e0539541cd3bf487786fc621aa5fc699fbfb5176e7349d7040868c", "text": "craft sword", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1KoGa9HnNYrfg8UPy6u8uQU"}}
+{"k": "c949e00c6caf75974121530d726ed3133919c4830eac5ee16e25f85ef2d29084", "text": "collect iron", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1qoGa-2TIJCo3LUPyK-goQs"}}
+{"k": "7bc266147b3e296e29a56309e4a366443882db77722f5627b2df6a75002d1298", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "2KoGa5nfMNG4694P6dTfqQ0"}}
+{"k": "b91ce69642ed7563c483ea1675260b6e23a952da873b30d38a6b307f5addb99c", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3KoGa7mqE8jX3LUPyt-ZwQ4"}}
+{"k": "db3cd81e65214df97b207eda06a44594e008486a00d3ca5c1ec9809e352b0206", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "36oGa9P8JLaz694Pq6XTqAw"}}
+{"k": "3de87bd177e691cf3ccbb8c0c30d6ce6ebee64128ea2bbe3ec93226df76c57c3", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5KoGa4qmHLn0694P7O_K2Aw"}}
+{"k": "f0249d41c4bcf9e135e1c49a3333eb5528ca3af76214ac97ef7d333b07ce82d9", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "56oGa4-2Lrqk694P8q6OuAI"}}
+{"k": "680771a168710a0f10e3d31923dc143b88b412907c26d589eb24e1fa2721a05a", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6aoGa5iNJZSO694P6O7usAQ"}}
+{"k": "0c768ed1966e6014fd6d25240d4040c3579ccc7827268b98ec65c26b969ddf9e", "text": "collect wood", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "EasGa9bRLY3Xg8UPx-rOoA8"}}
+{"k": "779c560f838f649eec170aab1eb707d1f89888e352a8166cb69e930a900fcc4a", "text": "craft table", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "E6sGa4aGMo3Xg8UPx-rOoA8"}}
+{"k": "338df91e0ef82784ba89a950f8b71feeee5d46ea8b490c693c9671f8565bf6e4", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "FasGa5KONbbez7sPlpSP6As"}}
+{"k": "7ba95f3ca43a330debe5b53e0b629d1ababf831ea226bf6366185da3849a9daf", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "G6sGa_S7ENmLqfkP8sPmEA"}}
+{"k": "86e7c003b7895d1e4695f8cf4a4e308af75fc4b6eb9fbde432eeef892ca1bb36", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "HasGa5yrFpi8mNMPjrqTuQk"}}
+{"k": "dfc66339fb82879e0c54ede88ce40dd1ef40940bb6fab59900133cdd915f380d", "text": "collect stone", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IKsGa_XME_fl694PmP-7kQU"}}
+{"k": "a6ed4761fa2edeb0c365cc564f3175e1c523c5126fb5eebf27bc00e78d7835a9", "text": "craft sword", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IasGa7zxL7OO3LUPuP3f2Aw"}}
+{"k": "c90be04df3dd6e6f451a98121976aa64c1e72fabf80d2fec3e3d34b5c7fec304", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "J6sGa8ifO8rMqfkPnISZ6QM"}}
+{"k": "12dfb32f21e0163ed843131cf91a097dff342c79ac96fa3651aa7afbf8517269", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "KqsGa6TrAqiL694Pt7_eqQE"}}
+{"k": "61f658a57645cb8b7feba16abe53ddd1ba633b8a9b7bce7c212ac4f96708fd5d", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "K6sGa6uCNIW3z7sPmoiCmAo"}}
+{"k": "1099c3de1c7618a8306ea530d4c54f144d128a3746e19faf385ddaaaae3be009", "text": "collect stone", "i": 194, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "L6sGa-DaBdyk694P8trJ-A8"}}
+{"k": "4b2e3521c619cc26f92c3699ae5253deb51ac8738c4aab796b5fed4426d3c4ee", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "MasGa-LWOOi9mNMP1pmH0QQ"}}
+{"k": "c7b59879318258251e26208ed4df142b61501f1da10951dff80932e71b31410b", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "M6sGa6LeDeTsg8UPpNKDwQI"}}
+{"k": "3294f5a7249b7d4c44d759197ff1b018a65d18599e0c506fe83217835e979d2a", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NKsGa-b_MYCz694PzLKHuQc"}}
+{"k": "9b28783092d4c1dd7fe3647e436357c513484fb4e1dfe5997cc0a2d9bf26bfe7", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "NqsGa7T4Ne-M694Pto2uoQo"}}
+{"k": "287cb9d7582af449d813e04b22178bbab089c77bea954388718c602f2b45be34", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "TasGa9G6E8P_4-EPhJW2wAY"}}
+{"k": "4a65b63b65de98f58b44d3fba8b0a645d4044879ca2a773cc1542bfff7dce044", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "T6sGa_PwEY6N3LUPp7DTiAo"}}
+{"k": "4e6b21c63272ac0077f24fc482710754d81b90c9250a00d1770178b4b8d96a8d", "text": "collect wood", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "UasGa8aJKYOLqfkP9-XYmAU"}}
+{"k": "c76729821c8129cfdb9be928da7c915acc4cb4af4e6ad05ddf65062ba4a26853", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "V6sGa5ayA6D-z7sP5r7OgQ8"}}
+{"k": "101ed806b0a90ac3cfc9bdc596c43f5f9eb1042e016501cdb7a46ba8c1cc873e", "text": "collect iron", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "WKsGa4OPOqeN694Pv6mukQM"}}
+{"k": "7a602bccc16bf009a5581c6bef396d76bb57d4632a45d69cb3a85d090f3c03fd", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "W6sGa5bkG9Wkg8UPzKLlqQk"}}
+{"k": "55dd20f81e1ce5f0fcc48643072b609948f58124687ead434dc6f6757b8c57a8", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "X6sGa8nuGdqJqfkPt6-toQU"}}
+{"k": "8967733f41362dd3c718a0cc55bef03ba914aca887fcfc54b0816a6262866cac", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Y6sGa8GPOcrMqfkPnISZ6QM"}}
+{"k": "e3b819f0734c38978db1d07aa9bfed575dfdf1ea7855c0e1b64a3a30a6ca5ce2", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aasGa4jfE4rFg8UPzNiE2QM"}}
+{"k": "0d2ffc8252064e648718f2d4f0453ad8fa0ac4cb1d2caeb5b5a8da2150746fcd", "text": "collect wood", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "a6sGa5epCIrFg8UPzNiE2QM"}}
+{"k": "8e9a1429de2fcc609f4a0e1068bbeec2ed55a25ce5530cf55efa565d4ec62c9b", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "basGa82GJ7To4t4P-raN4Ak"}}
+{"k": "c54ee3b81d7f70797ad01339ac144ebdf56001d9c96d1db906e663c28002320c", "text": "collect wood", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "b6sGa9muHPTq694PweifkAI"}}
+{"k": "e40be67b1b064ee6f36fa756d747e2d219a8066bc3cf972159bac33c817ad578", "text": "craft pickaxe", "i": 238, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cqsGa-yzBby9mNMPiaGGiQw"}}
+{"k": "7920b4b82a62daa16d4a268a37597c8e5e12a43bd747bcfcfdf7bca5cc0d9677", "text": "collect wood", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "d6sGa_q0AqqW3LUPyJqWmQU"}}
+{"k": "a358c813f8d0b2b944958347b04185f8c1f68e9c06571e8eb788d7ff54e4dbcc", "text": "collect stone", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eKsGa-bMM-W5694P58HkoQQ"}}
+{"k": "fe8c1be0f1566fae5591a205428d29c596e05370bb80c97dff2bf8979c79599c", "text": "shelter", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iasGa9bII5mzz7sPt8TKiQc"}}
+{"k": "3b0d9e592ee97cfbe79b9826173ffd334a197fbec959b772afff8e6917f17544", "text": "craft sword", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "jKsGa87aB8aC3LUPlJWAuAY"}}
+{"k": "ca64b8dcd53d1d506113a33070d9d2ac4c69e5a456fe51fba55115dd8df4967e", "text": "collect iron", "i": 243, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "jasGa-2_NZLp4t4Pn_rWyQQ"}}
+{"k": "df6877d69dc819421997c99e51b31ccb2dbec09fd13af1dc96a8af7155b9463e", "text": "collect iron", "i": 232, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "k6sGa9nqFfPl4t4Pu8-zqAg"}}
+{"k": "e0b996c7d2d973c0c3836a8f9016ced47cc00be9bc61c4d6190eb402fa58ff98", "text": "craft sword", "i": 254, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "lasGa4ClCaeN694Pv6mukQM"}}
+{"k": "c90b8b631b9173f39d7a5d4abb7d1ef774d40d24f26b5fc7b2cd4a5ceffb7a53", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "l6sGa57bKsr7694PiL23sQo"}}
+{"k": "6227cf44070fd601e192af9fb8f1dda8894f0d89d948e9901ecd24d29e3e681b", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "mqsGa6TdBIKp694Pw8yawQ0"}}
+{"k": "6c23f6c5674aed4d2730d905c3a2e4b4b63acfc3a9f4ef0a3255b693ffb52edc", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oKsGa9-4DJfMmNMPyM75MA"}}
+{"k": "040027c9fc63aa3dc0f34424c3b704f52fa8937d161726cf0a2ad9d7b92cc03a", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "oasGa_GpOdyk694P8trJ-A8"}}
+{"k": "a4f5daf8c2b0de7f778621bf1a84f3942b3e9e43ee98f9ff6c55f7ec54569373", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "p6sGa6zODPu1694PrszQ4A4"}}
+{"k": "f645a77a2537ab35cf7145065f96c373840ad8fd204a2fec4ebc96a0eda10df9", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qasGa-frCr2L694PtNKW0Q0"}}
+{"k": "b1da0c7e0b4e82ca38810feb3fe43267cb22d66e631d2937caf8e2b0c83717bd", "text": "collect wood", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "q6sGa964E-KE3LUPlafe8AI"}}
+{"k": "e4f088e902616d61823812257881797893e930ad61d438d6c6d8d53afe8fb0bd", "text": "craft sword", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "rasGa6CgOPrP4t4PiYiFwAs"}}
+{"k": "9f5156cee685827971843beb272bae86963a803b94f1f3a4736515ac7abc67be", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "s6sGa_7SB8WH3LUP58WDqA4"}}
+{"k": "3721b10b3d2580d716b7e23bcc2f653b863e29d389e5662363a8a120459a305b", "text": "craft pickaxe", "i": 220, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tasGa__ZCPu1694PrszQ4A4"}}
+{"k": "5b23c69cb9ceabcd28c0a2e1e8171c0d261cd59b4f508ca88b23ffc548cb164a", "text": "craft table", "i": 203, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xasGa8niI_acz7sPjvGsuAs"}}
+{"k": "f64331afd2d423bd09d1c26126e827ace958fdacf0fee851e14f1cf63978949d", "text": "collect wood", "i": 208, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "x6sGa6ixL4iumNMP7dGewQQ"}}
+{"k": "a25bfc1d65a6cf352096ee04c72d45947bfb1adcedc37ce443d3bdb126bfc66f", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "yqsGa6SwCcDp4t4P9ICw6QU"}}
+{"k": "d3f1d48956ba98d5648151c3f7ede7a58b66c86f83ffa41e55eff01136aab4ba", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zqsGa_yJPK-wz7sPlsTxgQ8"}}
+{"k": "1afd7d2ef5616e070480524691f97cc4200efb923d44e0292f2302658a96b480", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0asGa7iQNP7F694P-4T--Ak"}}
+{"k": "41b3829831dfd521527dfe7e9643d389f9a8da45c1d0b60a565e28ea7a57a93e", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1KsGa-TFHaTUz7sP9vS34Ak"}}
+{"k": "af9b8365eb7f3efa545d1b5e3e9f17de9fa544a3e425fb633d1838da9bd7ba73", "text": "craft table", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1asGa6XAOqWKz7sPpc6-4A8"}}
+{"k": "88fd6054abe094f445d6280acd917e1c8d35e2a3390bb323445680195b59d094", "text": "collect wood", "i": 216, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3KsGa_TJCorFg8UPsaWBkQI"}}
+{"k": "e4476396ca8d10a4a70429f715073664ed03d2997acedac00119dd3e27a562cb", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "3qsGa5e9Ou-M694Pto2uoQo"}}
+{"k": "e077444037cf539c697630f39961797475b0f15b5db82d0800770931e47fbff9", "text": "collect wood", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "46sGa-uuBbbez7sPlpSP6As"}}
+{"k": "0e59568ca9b093d1860a0864a417a923fc011d3dc6ee0126bf2f376be3adfb60", "text": "craft table", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5asGa7nXB7DZjNAP3J_f6Qo"}}
+{"k": "521f3cf33379c4a140697948363befd00c5a288befde2ee23481ff89072ca434", "text": "collect wood", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "56sGa7eSDOXh694Pp7XXuAs"}}
+{"k": "b9341b55c559467f30db0da2dde5974c683bd34c7f6a8230561dcf7e1595aee2", "text": "craft sword", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6asGa72LMffl694PmP-7kQU"}}
+{"k": "29d1bed28566371dd2ca61fb3d3c0a3e7370f202455f0700d72f3c5d5db68e64", "text": "craft pickaxe", "i": 238, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "76sGa6DgFoK8mNMPu5aD-AQ"}}
+{"k": "8983225921a194bc11438df938dc6859778d6f714d36baec96a89b1d78726742", "text": "collect wood", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8KsGa8bKOuD5694PjrfdkAs"}}
+{"k": "a913da7431bf806a042c0fb5fdb3edbf352cbb8c88745128ce95b5d8ebafee4e", "text": "craft sword", "i": 243, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "AawGa_vKLNGW4-EP_4rD-Qs"}}
+{"k": "2d0a97a5a9736e09d5695f7913408dae8fd5f729233d3138802cfcd7a079d121", "text": "collect iron", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "A6wGa6-4L9Wkg8UPzKLlqQk"}}
+{"k": "39b7fbaaef38c9c7ce223df0f9c5bebaafffe584ff85aef53a55246fbec38da9", "text": "craft sword", "i": 265, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CqwGa92HCpHQg8UPkMi90Qo"}}
+{"k": "e8b6fd03b356d37a3f83260149d38090794a741aba2dafab06a410eb4863d5f8", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "DKwGa-zPHOeA3LUPm9ufwAY"}}
+{"k": "e7da9946eaf09a19195d6972fc61c7b5afa9217314c9744d0707566b82f4bb31", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "DawGa-m1PO_v3LUPyeaaqQw"}}
+{"k": "8cb9efc8473c5b8fd88d5273d87d04d96674750bb0bb88c4d3deaca92be01401", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "EKwGa8C8HYmkqfkP4vrEsQM"}}
+{"k": "b6796022ba09ff0fc01a6dbe8b3ee411718b064e1a404da6baa7e7e32b95381b", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "EqwGa5Ro7tWDxQ-a5cPxAg"}}
+{"k": "497f5dea259fbba41388d47b6834d3aeadc7744bde86ea68908623b479ff17f6", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "GKwGa8nJCYG9mNMPxvPIuQ8"}}
+{"k": "16f0da37cb1e44f8336cd3b80e7c7612b0f4a7c03b384b602e7e0dcb6fa5d897", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "GawGa8bPOYuJz7sPhY7HuAE"}}
+{"k": "2fa1f9c46933e5d5bf2227bd0437c0d6e69b65925c6143a8c7967a92cbbf83e6", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "H6wGa5SGE7DZjNAP3J_f6Qo"}}
+{"k": "d01cf26d65380cc91ab135e9fcc28e964bbe35fedce1482ca3d84aecd8d21a0d", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "IawGa7yCCbjs694Pgvj0uAE"}}
+{"k": "e6f91e4b28257566af9f1070e00297faa96f2bddffbca84ff8076725f1269b65", "text": "craft sword", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "I6wGa9XmDOWjqfkPkdPaqAk"}}
+{"k": "a7c5905685c86d9b58c70b130cf7003f574d2c14b77f2fba4b409126d3ab4f42", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "JawGa7OfOb_g4t4PnK2-kAM"}}
+{"k": "783770eafdcb15768213d2e302a2c1b1f7b22260ffdfee4a68ea656572fbf2ee", "text": "collect stone", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "K6wGa6D5B9rSmNMP1PP1cQ"}}
+{"k": "f74aaed39e796a98b59f9b7206df4f00a6946e7458eb562cf52013dc9351567f", "text": "craft sword", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "LawGa6DrAfj7jNAPupCvgAo"}}
+{"k": "23d88b02d8d07363e0edbb80c90003ee9723d0883a24a57cc64178d3de21a54d", "text": "collect iron", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "PawGa6ORLoW3z7sPmoiCmAo"}}
+{"k": "dc3c9c5344d04182bff53e17c10ee8017194b29e468f55503c64d5b3800002e2", "text": "collect iron", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "QKwGa67hBrbez7sPlpSP6As"}}
+{"k": "6b9c6dafe3e9d9a9e0c00356c9039b0ecb470aeff970944623d669df31283ff2", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "RqwGa5jZDLy9mNMPpLunsQs"}}
+{"k": "7e596f2ab88e2fe3f88ca191eed920882c5e2b9e353ba80f7ac6ae6ecf2d5800", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "SKwGa8iCE8CjmNMP5uTeoQo"}}
+{"k": "04c23f73e944a176a24267b3db7a742c5febbd9f200da7d99e788db876332cb3", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "SqwGa6nJFKSN694P8N6TyAw"}}
+{"k": "003f984fc8d1043a765e88294fb82c27d9b66f61710c88715c5b297b48644567", "text": "craft table", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "TKwGa_WDM4el3LUPuObRoAI"}}
+{"k": "60628d3e4e741f95629bb7b70cb77fc673b1a7af15e3ca51e54858e78d387279", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "TqwGa9_2H86QjuMPxN7fqAY"}}
+{"k": "647d8e992d851135b6e2a9abe22340cb891cc87bc55e1704140cdd890cbb3d0c", "text": "craft table", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "VKwGa_TbDsj1g8UP49aZ2Qw"}}
+{"k": "1b17bfe9fb8d6735e6f64562225867f095c0ace040c2a7a889a3d1afffb6d121", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "VqwGa6-VBrui694Pn7n62A0"}}
+{"k": "53fd690ec3fb9c8d5751a809378abce691e4998bbf2994bee5efe991599c365a", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "W6wGa660HtTn694PvPehgQ0"}}
+{"k": "6602fa3fd17a4f6996a963743629b3958da8175b14726f7bf9923fb01df44d81", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "XqwGa6f2Boel3LUPuObRoAI"}}
+{"k": "e8dcc9c8acb24af20f0cf46de4f152cbe5fad74b361e0515b2a08f682dd1f813", "text": "collect wood", "i": 231, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "X6wGa9OWO6eN694Pv6mukQM"}}
+{"k": "0b5e40f69c94da1d2a4f20e8215c52006260f946f75e00de2934e81ffdbea390", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "YawGa4rIMYzM694PjtCOoAU"}}
+{"k": "b1874b7988c9329ac653ba44bf471f658e0f731c3147f7507ba8a7574a589657", "text": "collect iron", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Z6wGa_eEG8C2694PssjW4Qk"}}
+{"k": "a45c70902d2e3dfdb2c075a150ff71ba80590c8b0058b66cafd78dea2ef53027", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aawGa-7FOs25694P3vud6Qk"}}
+{"k": "b0e7859ddfdb5d127edb2950f6ae211e206c1ff5921518942b217267540c8ff8", "text": "collect wood", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eawGa7DNMorFg8UPzNiE2QM"}}
+{"k": "40d51900dc5220662812197c0a27fdf91e1a5cbff4e459854f514a70538b27cc", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fKwGa8OsDZmzz7sPt8TKiQc"}}
+{"k": "fdfd05c3fc2e26c222a23a057550fd29e8174f6f5bd9c2321eaf5c59301b59f9", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "gqwGa-eMFtWkg8UPzKLlqQk"}}
+{"k": "eb51f58a74a9014d2eb967092f2fc0965481635cde436f10eb2620745f64b66a", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "hawGa5CiCfPI3LUPsYbfeA"}}
+{"k": "34333d461bf8ccf59f35295351b05f91d1c29f3054089c29fbbeb3ef7ba39183", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "hqwGa8qBOOW5694P58HkoQQ"}}
+{"k": "3ec51b165d91dd4e3e3ad3ab64045d0529b3729ad3062ee3009a68a8632b11c2", "text": "craft pickaxe", "i": 228, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iawGa-67EqiTz7sP_6SqgAo"}}
+{"k": "b533bda834dda8133abf4f9b28ce74dd4e1f20c44ae55a91f809a37ea56e2184", "text": "collect stone", "i": 231, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "i6wGa4_5Euawz7sPueOSsQI"}}
+{"k": "e2e0f94ec09562416ad2aecdf9c246af38e9be1fcfabebc26ac958fd80a32cb5", "text": "craft pickaxe", "i": 240, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kKwGa8HvG57k3LUPooKF2Qk"}}
+{"k": "cbdc77484ed531c5598516ab7b12dc8ef8abce67cf8f8f50ae913fda60d4519c", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kqwGa6WpGo-f3LUPuZbp-QI"}}
+{"k": "53efcd1c4cdf288c486fcaaf21e78db0790857ffe1905d7fe4fbfc422c712b94", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "l6wGa4ylKf7MqfkPyKrL-Qk"}}
+{"k": "693a9fa8a95dd8e8092a9ed8e239ee6858f8e9b7582e3d45a35262e8642c2774", "text": "collect stone", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "mqwGa6WsGfe5694PgOew4AI"}}
+{"k": "7c98433068a1239ce099f5ab9e1d0a08fef232bd017d44adb2ea58e6f8eda07c", "text": "craft table", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "nKwGa8bwM9mLqfkP8sPmEA"}}
+{"k": "b63aa4cbb5a4938a9616a28dcaa844fc1090d554dd4b071c3beca86170a70f0b", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "nqwGa4ScMYr7694PrMCY8Q0"}}
+{"k": "9ce6148d78f136ae8cecaa74959dfe7b4d52b282b39615b39d8e93e5403e493c", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "o6wGa-m3HLe3694PiN3RyQ0"}}
+{"k": "5273eecbf779fdf3256c1fde8c04d13071c6118adc825606aa3a9eafab581746", "text": "collect wood", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pqwGa5GBAom03LUPjpHBkAk"}}
+{"k": "ff120a51cda05d11070ce7fba701d1fe5a065cf0c00056dea699a864ff1a1ebd", "text": "craft sword", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tawGa6-hNd-smNMPrN-u0AQ"}}
+{"k": "edee1a78dcf3efdb6cd38c7102dd6b9dabc70df2b4de7ae2d5f0b2bdef375892", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "uKwGa42QD9Oez7sP0cy4oAs"}}
+{"k": "62cda16c29e4a1a061bcfda4befe50c5ec1099686c65f74e7d38b35bead0c24b", "text": "shelter", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "vqwGa5XvHIra4t4PxZ7_oAE"}}
+{"k": "219c4b2cd0055f1d4a2674c55164131f30b18b9e615c098f6bef8db916bb37d2", "text": "craft sword", "i": 233, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "wKwGa-zcJOLA3LUPktie8AE"}}
+{"k": "31ec10fc47cf6413092f27e1ee37fcb26b0331290b67c02cf57b15dc41e56bfa", "text": "collect iron", "i": 232, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "w6wGa7wv-LqDxQ_ioOS4Cw"}}
+{"k": "e907bf92448c0f811950b676736f15f1a400a52e7ef8fd470dbbbeaaa6751cc5", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xawGa72VFrTd4t4P-NKNiQU"}}
+{"k": "a8c6f68b80b21a7e390333b90c9091fe9744c5df020c403703dcd822f0f30857", "text": "collect wood", "i": 234, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "x6wGa4vsEcGl694Pur3DyA8"}}
+{"k": "72c092128abdebe7245762a55b4a386b6d906cbc9fcb069d7e1df06e251a5be4", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zKwGa8bfHYCdz7sPz7-x-Ac"}}
+{"k": "cea78a4768cf6a452829b30abcd65cabf6fae1b68343f02d40f75c6bd8710bc3", "text": "craft table", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zqwGa6-_FKupz7sP6ZnWyAM"}}
+{"k": "ad65048d73adcb2e462c0f023e67feb3375d853da05cb1563e410f6a5cbadb47", "text": "collect wood", "i": 206, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "06wGa_mQJpXbg8UPr_uL6AQ"}}
+{"k": "1e57bb733395fd2ff9ae803ddb9051945ed68bbd73b6d09ea00d42da3eb16f59", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1qwGa8rSDui9mNMPvcn6uAs"}}
+{"k": "e6f797f1c81e00d64cc25216999cf184ec96e0171f8a1a9b2fedbc2d6c2dbd03", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "2KwGa6i5K6_O3LUPreDJmAE"}}
+{"k": "d7203a5e8494fdb38fd9dfbea3d12775060e986d3fd0cbe49a5020dec90f3bd6", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "2qwGa_DzIo3Rg8UPpJ_j8Qg"}}
+{"k": "2eebc60bdefcbcc2d4952b4bc35e1fb39d64903fa63287327be84b19ebfa5571", "text": "collect wood", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "36wGa8eVMO7Vg8UPoqe0gQo"}}
+{"k": "7bc96adb90cc7362e590306422d07df31ab9f52944b7dc397c2390926f7e8116", "text": "craft pickaxe", "i": 239, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "4qwGa4TqFYKK694P1pq_8Q0"}}
+{"k": "d4d64e48a3d005396639488add49a00d38aeae49a208ea210e4c11d22f8f9980", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8awGa6L-N7yL694Ps4On0Qw"}}
+{"k": "146a37ac4b0c38029e470e2e8285553451f4fb1d63d6daf427f815e178544fe2", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "9KwGa-m1F6_O3LUPreDJmAE"}}
+{"k": "7701180a6dca9f7e26c021e08be769b390d595f6b929ba49f01ac9dcfea1f7d7", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-qwGa-28OKvYjNAPxfLcUA"}}
+{"k": "27e00b9755403388be03eecf1c7fc1b546708d196cab48b11a68475bfc08fffe", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_KwGa9WjKa7SmNMP5oWlwA0"}}
+{"k": "d6dcc1ce59d38b37aaa639ded4d95d20603882c44b594cb766e0718bfe756480", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_6wGa7WRDry9mNMPiaGGiQw"}}
+{"k": "1068a57693368247fb8ce325f6d96283c25da9664f77a47eefaa19d0881927a6", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Aa0Ga7TnLu2ojuMPg9vfyA8"}}
+{"k": "be4f92bbae7b9951752c135751d3e6f170cd3862637e22831d236809a7739b95", "text": "collect wood", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "A60Ga8vSMYrFg8UPzNiE2QM"}}
+{"k": "231f91559e1ed674159af40f6112bf506f53691fe04e69c80355fba6a1ac6f2c", "text": "craft table", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "CK0Ga57sM7mI694P2NbHkAw"}}
+{"k": "517f67eaf02c5d6403e39c2409fbfd1405fd5d4048e3444042107a71805530f9", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "C60Ga5eILLbl4t4P78KBeA"}}
+{"k": "f7469e4554ec1c109f91075a052cccfcc77e8cc7253ecc8afa7a6fc2c4afac0e", "text": "collect iron", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "D60Ga_GcMeTsg8UPpNKDwQI"}}
+{"k": "0d697fe4a8d9b4bcb98ec35e8603666be3f9db3281f594c388b9f9afbe946737", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Eq0Ga7aIH7js694Pgvj0uAE"}}
+{"k": "33c25860d1cd0ad8fdfceab83bfbdca05236320053dc5a7ea2cee9ac7a0a0974", "text": "collect wood", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "FK0Ga73UK_7M694Po5We-A0"}}
+{"k": "ef9f3685480febba47f1de3d0d76299d6e5bcccc8b773f254371787e33070e86", "text": "collect wood", "i": 208, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "F60Ga57xHaTX3LUPzcjKsAg"}}
+{"k": "af3c23f5add1cd19d08e045089fae6b7614c91fc8762d710f974e58f7736eccc", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "G60Ga_23Nrn0694P7O_K2Aw"}}
+{"k": "db5756a26948beddc69ded1f3ded38058f8e48e32e850969b321cbaef2eef07f", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Hq0Ga96jCKSN694P8N6TyAw"}}
+{"k": "ca7eba20154913f5c29e9a9e3846f8437b9ef59b3694b09334a43bf967521767", "text": "craft table", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Lq0Ga6_mFJTQ3LUPw7jQ6AI"}}
+{"k": "2f5b4bccacb3ae53102d5a18dbcd0d0154f118ed86bccb309acf9b4670fe783c", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "MK0Ga9nqD5_g694PoLX6oAc"}}
+{"k": "bf5a63f5ce4dd9cafb3d6d62da4f74341fce41fd0634c136b3dd75605e5c3782", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Nq0Ga7KZMvi5694PuuiAgAg"}}
+{"k": "65d076131732ed3114120516714234a7e17d02c15ac348f845f8a72e43523209", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "OK0Ga96uO7OO3LUPuP3f2Aw"}}
+{"k": "4a57a2bc562e04d3f1c8de140d31ab458f186734d52404656dbde43d83ba8f86", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "O60Ga66TGvuJz7sPk-GzwAQ"}}
+{"k": "9830814bd53a197f3715c78298ba7b3a5098277e37b0bc28073ab88e95d23d3a", "text": "collect wood", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Pa0Ga_SCNry9mNMPpLunsQs"}}
+{"k": "ed86cf7cd28cecaf40a51dfc712e49d09b4c7487ddf466b35a17734c10d39f6a", "text": "craft sword", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "QK0Ga8eRIrmA3LUPtMLe4A4"}}
+{"k": "aaf15abfe6e1fd432db2ab05b65c0c8f9d05cd40cd97dc39eea9c01c985016c9", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "RK0Ga-aLL56qg8UP7cqy4As"}}
+{"k": "1787b8240a465ebeae4de26a931856956d890f45dd3cbbebca1f0581df570e7e", "text": "craft pickaxe", "i": 220, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Rq0Ga7eOK_u1694PrszQ4A4"}}
+{"k": "0f50d4380563d1d503d5b9acec9e21306d7ff2695dc3699bce909d35985ea9e5", "text": "craft table", "i": 203, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "S60Ga_PzJNvi694PlOPakQw"}}
+{"k": "7e664c4b77b178569444b9d57a432500fc77aa7dcd8c2bd6212a31f4804850a2", "text": "collect wood", "i": 208, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Tq0Ga8msI-yA4t4PyO7SsAY"}}
+{"k": "f06992e533e9295be7051bb1ca68daa6a1cc99c9d0325b3e530d232bd96c1786", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "UK0Ga-rmMZ6qg8UP7cqy4As"}}
+{"k": "50b759732b1371cce19ba4e8c069e31a64facc99fef403fc29e750ae6b64a25f", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "U60Ga9fVK4S33LUPpZGDkQI"}}
+{"k": "9a05d9124b87a5c928f188f41142687f192cb6c6e9cbf98737c08e6a911f0cc3", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "V60Ga86tPL25694Pj5H18AI"}}
+{"k": "023934236b4321f71b89d1d2b878a26a8ee43cfefff3bfe567e22ba185bada39", "text": "craft table", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Wq0Ga8TCFoiumNMPi6qT-QU"}}
+{"k": "fe7c8716899dc74bf694c3cd5074db96f988f17662fb39267664c1676bdc0a2b", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aq0Ga9C8HuuD694P_bfE4AM"}}
+{"k": "0e28cfcdcccfa481cca72173b2759119d36ba3f252ff94b0b5f35d318ebed44a", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ba0Ga_OzMdCp3LUP9Yz88Ak"}}
+{"k": "10f576e31e2b0ed3cdf431b8ebd0472a341e54d5b9889cc1d16aa0dc1c335786", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "cq0Ga7azMrDg4t4Ps_2BoA8"}}
+{"k": "1264dfff2266470348d14b5ddda249802786f01a6fdaa1434760f0aa35eaedd5", "text": "craft table", "i": 224, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "da0Ga-OqGK7M694PvM7pmQs"}}
+{"k": "d7e15f2bb1dca4aa9da9eeadca997f2986734d6ae77802818d5e877660060a50", "text": "collect wood", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "d60Ga-C8Dv7m4-EPv6ewmAc"}}
+{"k": "8c3c12fcf97626e38975384f86cc9d04a7af6d0ca7f99a9c8bf9847097f40129", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fK0Ga5fYNNyk694P8trJ-A8"}}
+{"k": "34fbc82374967bd2cc38fdc13182d67263877b8a483b5c8e36b959a6bf691c9c", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fq0Ga_D1N-Kvz7sPvNeKoQU"}}
+{"k": "e30640ae98f41fc425bd7ccaaf6dab9da30a23d169fdddad5821fb875a7dc67b", "text": "craft pickaxe", "i": 220, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ga0Ga7WLDM2pmNMP4oKU2Ag"}}
+{"k": "c1e543a4fcce34288051faec1054e7b86e868275bbdc344d494a367e6756a89e", "text": "craft table", "i": 203, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "g60Ga-_oBq_Mz7sPmbKY2Ac"}}
+{"k": "892c4af2c87920dfa9708e7d83bf02986966e447e6ea010b88410e3b9cb570f9", "text": "collect iron", "i": 208, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iK0Ga7bIAbrLqfkPx8iwoQ4"}}
+{"k": "a3309baa213c6e8754e603d15951497f2048a09eae511f5739ea2e66d9744af9", "text": "craft pickaxe", "i": 205, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iq0Ga7bwO9fIz7sP8tGLuAM"}}
+{"k": "3d2e1b225bb63ec7ff5d47278356defb8f628110efa521ee484162d4e8555ad4", "text": "craft table", "i": 203, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "jK0Ga9vBOY6Hz7sPqavE0Ak"}}
+{"k": "9bc322a51162809d761e967f0093d9305476d1e82a45b24c59315f82e4549e22", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "kK0Ga4XhC9zXg8UPoKbzCA"}}
+{"k": "b1acc438c2baa37927266c69783be5436b3ed0bd6076001b090f040e3fed43c1", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "k60Ga_6bPK7M694PvM7pmQs"}}
+{"k": "6b69f959f120b45451a454acd19e93099746951769c1062e38fcfea1399942dd", "text": "craft table", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "lq0Ga5fiD4OLqfkP9-XYmAU"}}
+{"k": "e6f60aafcbe825dd83b34175928844426737361b5f42a7d8519ac4a76c5fee61", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pq0Ga9reDaiG694PgdnImQY"}}
+{"k": "f1788d541075e0a003b7af637c11db9fc85f1906f686851aba43121f93f71b75", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qa0Ga77fMPe5694PgOew4AI"}}
+{"k": "e39c9c2f8ad9040b280ba46a4110df5d660aff141819425bf088311bacecaad5", "text": "collect wood", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "r60Ga-W2FZeD694P1-nR4Qk"}}
+{"k": "89f56811f495f487a8fbf288ea3892e74962114810a213699e497b0f429c5be1", "text": "craft pickaxe", "i": 238, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "sq0Ga9KqIN-smNMP4N-u0AQ"}}
+{"k": "5fd2bfef7bdd390f6a61a50126365277523149af7f84662f15b9802c5dafaaa2", "text": "collect wood", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tK0Ga96VHb2L694PtNKW0Q0"}}
+{"k": "c2d0b762f87d2094b4c35fa59d9be31199a9c8437522ce01cb3fb7b293d9399b", "text": "craft sword", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ua0Ga-_MDczOmNMPuu_OoQE"}}
+{"k": "91a4f25df023381ef0d1a0d72988b2d60f77e63d161d0287395aad4c27535a7c", "text": "collect iron", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "uq0Ga4qbOt6y694P2eruyAg"}}
+{"k": "3401c759d16ceac8f0fdcf86c5bc4c7d2a10cc7788941a2f14e9da94b757a4fd", "text": "shelter", "i": 265, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "va0Ga62fL4G4694Pk6T5uAk"}}
+{"k": "0ffe47ef4da1e045d1a8cf9f22b37bef460cf13e277b6c3b74b04cabebe7d808", "text": "craft sword", "i": 246, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "v60Ga_jXMKiG694PgdnImQY"}}
+{"k": "bfbdd4a17c3ffb260701c1e25a4d8b5204a0ed05564ee5b5b5bcb05d3021e4f3", "text": "collect wood", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xK0Ga_GtFKa3g8UPge3LyQg"}}
+{"k": "5198797e81ddb8c34864d3b889635233f152089bd40bae2fe5f8f60bedbc699c", "text": "craft sword", "i": 251, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xq0Ga-qFLfjSmNMP9_WGqQk"}}
+{"k": "9d8845c167207c70f9d9e8c8ba378f53537a14ce987554dc871d457be7106b85", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ya0Ga_LWG4Pnz7sP7LuF6QQ"}}
+{"k": "a60333405f65dc4da2af59041114814f61bb93d52ef46a4b3ec83e7a5d694fa6", "text": "collect stone", "i": 194, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "zK0Ga9TiB-Dn694P0oWN2Ag"}}
+{"k": "2f03d6b2bb8c74869aab074312600b706aa027c7bab15375338830cfbb77388d", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "z60Ga-uMLO7Vg8UPmuXD8QI"}}
+{"k": "ba4784d946172daed22726a54e5b081a79654ba31ed7acec6963d366dad3915c", "text": "craft table", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "060Ga6OAEZXbg8UPr_uL6AQ"}}
+{"k": "31d45c985b430d5677e3e6b9e3139b51be7a4b734c2cccb850596a8f1662536b", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "4q0Ga_-GAorl694P7pecoQc"}}
+{"k": "39d334ec68991aadf574ab44dbda0b0c4da2c235ff8bb2541047967b56bf0ab6", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5a0Ga__QMqiL694Pt7_eqQE"}}
+{"k": "f1ac8f80a0ae715a979b624262ccd87f4864360e36c1d746763b8b942a67ff5f", "text": "collect wood", "i": 217, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6q0Ga-K4M-e8mNMPqeu5kQM"}}
+{"k": "6c74ea999749d7f1cc1628c9434fe6fceeb38f6ac5032d5d2d59d24580a253df", "text": "craft sword", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "7a0Ga7SpJKapg8UPvqmFkQQ"}}
+{"k": "85e4f89e8abf9bf570b43ecba1f952847a7c1017d0911286e30c7b79d17b9e37", "text": "collect iron", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "8K0Ga-vVAcuL694Pwc7xiA4"}}
+{"k": "5ee9e002b88bfbd4cb25e511cabb6d361bb38c87fe42f088841e651f14927c9c", "text": "craft pickaxe", "i": 220, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "9K0Ga5DMNfyumNMPm-ehCQ"}}
+{"k": "9fe4aa5e7ab78ce4d26e8ea6e3dbcc2d41d894df6ebedc0d6d4325b4bff12de2", "text": "collect wood", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "960Ga5qZD5ybz7sPlNycoAI"}}
+{"k": "2601040d1aaf7aa14d32aa682df555a4ff3a4da84df935939fa908832bd52aa3", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-K0Ga-fHO5HQg8UPkMi90Qo"}}
+{"k": "d79126d5ab06e5706a6016ce0cb25cbe53b9bf0c39d5302647e16bd46bd3b86e", "text": "collect iron", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-60Ga6KQLMP_4-EPhJW2wAY"}}
+{"k": "52fb593340e9bb7897f101024622b02733a0fd5fcf83c4ced2718cf1431da344", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "AK4Ga-vPD67M694PvM7pmQs"}}
+{"k": "532adbab7cc3caa73fb5cb84ff6b8a32849772e2099998e1eeed03758d81a49d", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Aq4Ga6fJGeHF694PuNzqyQk"}}
+{"k": "4bb682a939916e72d8922af190bee77b985c3f88ae86e59f4dab6ffc941b7912", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ba4Ga969EvXFg8UPifLz8Qg"}}
+{"k": "ba4ca02ac4ae648ef3cdefe3a88a2e76044a0b090de7e77187e149febdba8a3a", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "B64Ga7WVIeyA4t4PyO7SsAY"}}
+{"k": "77b2fabae87220accad47180a0ee0382d0e7967da2e269e52ccbd7ae9b48bc9d", "text": "collect wood", "i": 218, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "C64Ga8HsKtCp3LUP9Yz88Ak"}}
+{"k": "f4d71c6aeec583d334260327e6f4b24cbdc93f76111d425cd08c652b98a79f53", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Dq4Ga9PCIqvYjNAP2qvV0As"}}
+{"k": "696354d7ea61117b12ad82c3eb6e49dac6f32e09ce291e2c8512d89d5adc41ac", "text": "collect wood", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Hq4Ga4bZGqvYjNAP2qvV0As"}}
+{"k": "998a2ca4a861cd26da3f1d06061affaaa7912c2c92eb738b37f51e74d0387d28", "text": "craft table", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ia4Ga9rPMsr7694PiL23sQo"}}
+{"k": "1dc293845870517d4d9ac9bbfca9e860b9ed02eebcee168ea1851329e4c77d1f", "text": "collect wood", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "J64Ga5KKFKeumNMP1PXmmQU"}}
+{"k": "703d08f7c9f29502613afad621556a1da88124f4e6463c5e74c9897c6e18f1e0", "text": "craft sword", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "K64Ga76oIP7F694P-4T--Ak"}}
+{"k": "5bbc403e1117d6adb0c5dcba742948f261f8bee0a16ccc848132f0c16d2ca68e", "text": "collect iron", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "La4Ga4DmJ6eN694Pv6mukQM"}}
+{"k": "a8d49269c419f63a47ba48fb787cd973ecb3326a7658776884142f2aba5da708", "text": "craft pickaxe", "i": 229, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "MK4Ga6j8O_e5694PgOew4AI"}}
+{"k": "37350c3851b6693e99c499eba0e2553d47be54791f6f340acc7bb7b8faad248d", "text": "collect wood", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Mq4Ga_-jOoiumNMPi6qT-QU"}}
+{"k": "53517675fbb57d30f5eff0302d4086201f77bf9dcc10614cc899bd6bb5417dba", "text": "craft sword", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Na4Ga_KTGMjX3LUPyt-ZwQ4"}}
+{"k": "c1670cd567e58e422fe6250095e35205620696cc6fd298049bc71b9ee959596f", "text": "collect iron", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "N64Ga4u5J8WL3LUPuevFmAo"}}
+{"k": "42090c76e3051a6b50fef7bbb0bcf866a5ee955b71de93412bde67fa6b211a5e", "text": "collect stone", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "PK4Ga_ecC8CjmNMP5uTeoQo"}}
+{"k": "92e09d192d74e490d835309c7fbc2836a7b47c3e75f788dd310296444fe29c58", "text": "craft table", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Pq4Ga7L_HPXFg8UPifLz8Qg"}}
+{"k": "a1c1510288f66d48674401cce83aec3526c59ed21875faf64093dadbb37cb765", "text": "collect wood", "i": 206, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Qq4Ga4HvIdmLqfkP8sPmEA"}}
+{"k": "ee70ff9fb4a63538eb25a822c348bf3ce6d33278d9bec0db01732f255f5643ac", "text": "craft table", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "RK4Ga8_8C7KL694PxOKb8A0"}}
+{"k": "c37ae9507a28f8151e9c5aa886b5273a942d4943f927715c0d93f4e0e1734c2f", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "R64Ga8WQM_KX3LUPxI3Y4AY"}}
+{"k": "605180407db967f17a7a70459c11d57577506837e7fb707104050caa24673a18", "text": "craft table", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ta4Ga4zOOvu1694PrszQ4A4"}}
+{"k": "57c22a6274ac7c14270d45610f116dda8e19eb5107328599aae8d1d3ebcaa76f", "text": "collect wood", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Wq4Ga-3WCNyk694PmZWuwAY"}}
+{"k": "bfc9113c59fbc5ca14b57961f28259cfe8e792dce9a6b3417b5fcc0dd80a2645", "text": "craft pickaxe", "i": 237, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Xa4Ga57FMpz3694PntbA2Ac"}}
+{"k": "d5153c2e276ab1030e6c3a56d4bcc32699cd170d3abcc474e9cf8b2ea37c3fb8", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Yq4Ga8z2NqvYjNAP2qvV0As"}}
+{"k": "9b4baeeeed95ef0c816deec3f3704768ccb356782e36d12925abcde4416b83ed", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Z64Ga-2DE-3gz7sPsJWtmQ8"}}
+{"k": "2a2b0e59d76d7140a373c5e039a7414285804017e364d471537b8bf0b8840e8d", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "aq4Ga3avzty1D63gyZgB"}}
+{"k": "dadbe5989547767522a652bec48c5dedeca5482da6a19e5b9cd11180f5168b28", "text": "collect wood", "i": 197, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ba4Ga7mjA5n7jNAP9ZyswQs"}}
+{"k": "e833118e087ac8d02e19bb81289c95d8eb8f40730cf3dc677ef0eb558267522d", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "b64Ga-PiFavn4t4P0LbKsAo"}}
+{"k": "1256458d5f6ae4ea26f44896c035b9bfbde1c0dd8a287aaf15715c85f34778e2", "text": "collect wood", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ca4Ga-udE7ui694Pn7n62A0"}}
+{"k": "fec9b57eecaaecf2ce344bace3e9ba333ccc3b0f3ff9d9b6e9ba1861de55aac5", "text": "craft pickaxe", "i": 227, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "c64Ga5m-OIuJz7sPhY7HuAE"}}
+{"k": "02c90be35e148730a48fdbb9d2b7008c5cc99668724f116734a1154c16c3715d", "text": "collect stone", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eK4Ga6urArqk694P8q6OuAI"}}
+{"k": "3fdf8b674e43a70c0b10cfe7acfbc70086050c3a0bc4126b847bf7414367ea73", "text": "craft pickaxe", "i": 239, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "eq4Ga5uhLJW5694Pt9mBmAg"}}
+{"k": "83cbce22a18494483203a57e2e8aea4618b95f1088b089a67abd5e64d3fd4370", "text": "collect stone", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fq4Ga8XXK9al694P-8Pf2Ak"}}
+{"k": "814cc32ac445be013bcbf4b2ba2d6827a26cf0dd7f520507e7084cce1b14016a", "text": "craft sword", "i": 246, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "gK4Ga5v9FMWL3LUPuevFmAo"}}
+{"k": "e818baf23e89cb3666a5f9b31b37896413918506922dde0eab77ce1304c8bc05", "text": "collect wood", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "g64Ga57vOOzL3LUPmonkmA0"}}
+{"k": "b3b3876cdb0d4b88a0d14d5bf08dedfee12e14ca8524820bd90d0048fc108b89", "text": "craft sword", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "iq4Ga-2zC6yRjuMPx9_i0Qc"}}
+{"k": "e3ccb17e9efa0fb0f3b9959395c2ac8365a50db04c689e93f8fe768677ff9742", "text": "collect iron", "i": 244, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "lq4Ga6P6JqvYjNAP2qvV0As"}}
+{"k": "7ae0c3874a8d7c642971f81e2fede92ddc8db6bd2042a6e4eaf8894bc575b364", "text": "collect wood", "i": 214, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ma4Ga975Ob_g4t4PnK2-kAM"}}
+{"k": "afee25514515e2f6d1dee8af67a69b419589c2d4bbe65c078cf77cdeffe7cf4a", "text": "craft table", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "n64Ga6eqEOWjqfkPkdPaqAk"}}
+{"k": "97eec15521a6dd0bcb34b3c9be365f4db7a088a88ab60b5443a9018a16f63c76", "text": "collect wood", "i": 221, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "o64Ga7yzKdPFg8UP-OG4mQg"}}
+{"k": "d0d3662a076cc15584a208e06ed0201f7bb1a2086e2cd4ae895c04c5d0552dc0", "text": "craft table", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "pa4Ga56ZMpeD694P1-nR4Qk"}}
+{"k": "f58bb69766d6e20e098513174c9f6f9558146028019d51e146af0e1d27db74d7", "text": "collect wood", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "qa4Ga_iGC-Ce3LUPpsehgA0"}}
+{"k": "c755f35dc349c84f9f2cff0c128a5292e42b15870b7284fcf4d1756ea782d7a0", "text": "craft table", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "q64Ga6ScIs2pmNMP4oKU2Ag"}}
+{"k": "b5e0e17cf8bbb31d86d02fde2b5588ff96981e2d5ea06a0fea64bc320bfdd0e4", "text": "collect wood", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ra4Ga4CrO53ag8UPnbKtiA0"}}
+{"k": "e1525f52e3d69d3804742fc3d3b274e1f6038c21fd8b3da937f128bdaefd2a0e", "text": "craft table", "i": 237, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "r64Ga_TcJ6KA694Ptsmd8AQ"}}
+{"k": "7e14a636c7a5b55cee2ecd78d2afeb07d5c06204859df20be155024efe387fba", "text": "collect wood", "i": 228, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tK4Ga4SBBM644t4P8sDauAY"}}
+{"k": "73c6b82b0498e6ebd1c48c69f079fc320bae4b66835c3cfe03a5ad78995897e7", "text": "craft table", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "tq4Ga_uMOZ6qg8UPs4DxoAQ"}}
+{"k": "df030e2f4702e3bd7a9e17b1ab5abc5225e4ed54163939d0e5a86c2063220871", "text": "collect wood", "i": 231, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "uq4Ga7-eI9Pmz7sPm_HZ0Q4"}}
+{"k": "060e7a372fe598370e1540dbccff4fe91eafa9e09e9490da89c8fe0a5bbcbf07", "text": "craft sword", "i": 239, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "vK4Ga7yBLe3j3LUPrtqCyAM"}}
+{"k": "269ea862550a650e4c2de1a2d7c79a6ce43150e4c8eb9610cb11fae5d5e5e4fe", "text": "collect iron", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "wK4Ga5eXD9qJqfkPt6-toQU"}}
+{"k": "c5eb6c270f7eeb55f337f688598a8979cfa87438ed7b088e2d1459b36c48d1ef", "text": "collect stone", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "xa4Ga5eXO53ag8UPnbKtiA0"}}
+{"k": "49303218005247075de0c99b5fe410d34e4bca73c9396a282e2c9343e9f38c31", "text": "collect stone", "i": 195, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "0q4Ga7O5KZe7z7sPl8DTyAQ"}}
+{"k": "59b2fb7e4670f036250c263bef8540aa83fcb99cd378f29988ed7fea46934985", "text": "collect wood", "i": 215, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "1a4Ga9mIOYvu694PrKKpqQI"}}
+{"k": "db946ae325fd129eaf35f91b05f8334735e81b444ccc7e299383631bcf4fcade", "text": "craft table", "i": 219, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "264Ga9_aH6y5694Psu7fYA"}}
+{"k": "c05a03cc3174d8c4979e8d25317ae55ea0cebc46cbb9e0d57033c98b4dc89104", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "364Ga4aqKYvf1_oP1binqAg"}}
+{"k": "1f1fb55b0d16e25af116fce8628c3a3fa7d05be26c11a5d1701fb2c22401b8be", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "4q4Ga5P_C-7Vg8UPoqe0gQo"}}
+{"k": "61d768205d032c2f6d8fcd76934a78fe2a86f7f18215a54a30d35a3e6580449c", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "5a4Ga83GGbqn694PmJ3umAs"}}
+{"k": "10cdf8ab925fd3ea7e6f84760e6128f6fd6e8e8e4421fe540783e7218a8eb7ba", "text": "craft table", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6q4Ga7zLN6a3g8UPge3LyQg"}}
+{"k": "af3c20bd80227a516c92df647a009e48ca24d82a708d075b4d2d934f9016d373", "text": "collect wood", "i": 220, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "9q4Ga47NCv33z7sPntuq4Qc"}}
+{"k": "0b04ba8f3ffbe47424385e82b99bc6c79bd63ff653c876923416d913784ec80a", "text": "craft sword", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "964Ga575NYi83LUP0KfsoQI"}}
+{"k": "4c95b3c071c60c29c3c1ceced0c379103d41908f2326bf69933f45cb4d3aeae9", "text": "collect iron", "i": 230, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "-q4Ga5qNBq-z694P-NfKSA"}}
+{"k": "9aec216d251205a4b1fdbfcbe7d02c6f2e72ec20565a581a82a5f42b934d6d92", "text": "craft pickaxe", "i": 221, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_K4Ga6uwFaD-z7sP5r7OgQ8"}}
+{"k": "6218e8f41250a8baa065fd7011b13f0657d22e8ea6876efe676fb273ca3f2a46", "text": "collect wood", "i": 231, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "_64Ga-7IDvPI3LUPsYbfeA"}}
+{"k": "e5053559c28b352728bd7d708b278df5ec83a8b7d239ab39f0c35d58677096c6", "text": "craft sword", "i": 235, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Aa8Ga8q3BJLp4t4Pn_rWyQQ"}}
+{"k": "bd691123edb68b889e40020633358f96682d12dfd5d0eafae5cc8dfd6ae35847", "text": "collect wood", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "A68Ga_etDPOA3LUP897XmQQ"}}
+{"k": "4638071ba0c4b18976e34c056612534c4eef0126af28ecd1e107907094ac438e", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ba8Ga6LfG_qY3LUPy4jrqQY"}}
+{"k": "5ea2ce8c6129aa344432f022e42c03832bd77458a2b7ba2a01c9ecac592a00b0", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Dq8Ga8nhHO30694P35bm0Qs"}}
+{"k": "9176981cbe9248b678c3c300a5fe94847c25258505e0ddee6ed6ad458387c174", "text": "collect wood", "i": 199, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ea8Ga6eFO7XX3LUPzt20wAU"}}
+{"k": "563603fcb47fbf6aad8557ff1a93a27ff32cf9403c6cad103061432dcf11e3b8", "text": "craft table", "i": 213, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "F68Ga-GnCuOK4-EPt_am-Qw"}}
+{"k": "cd5dd6628614bac8214d32fac60a8e49b06a8e0a4e57b3170c44e5b0fbb36a4d", "text": "collect wood", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "G68Ga9SaI_i5694PuuiAgAg"}}
+{"k": "3202bbf1546ceef55cf8b27386c7edd88f8d9889230d88f123df462586f8b30c", "text": "craft table", "i": 223, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Hq8Ga9XMA_KX3LUPxI3Y4AY"}}
+{"k": "18e0ac8ae6f0793cf7580d2f3148fec4bc17794cc6cd67636b2f11d4ca27a155", "text": "collect wood", "i": 216, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ia8Ga_CpE_Tq694PweifkAI"}}
+{"k": "a496a54b8aa6fc15f5263b8ac139b0a5063f6f4a2a6d98805b664072debcbc79", "text": "craft pickaxe", "i": 223, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Jq8Ga-jDG-2ojuMPg9vfyA8"}}
+{"k": "de78a2ec20cc755cb73413e3b1aee2d52185c96ec0f8e29915f5e657a87daa1f", "text": "collect stone", "i": 226, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ma8Ga4KfK9Oez7sP0cy4oAs"}}
+{"k": "23b9ebce2bcf5cc6edaaafc68c5ca49e4e8faf3f35155916640d6195b7e35380", "text": "collect stone", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "M68Ga7HuJ5i1694P_YfeuQQ"}}
+{"k": "05e7f8bdaa8545512ac825d73b6dfd8647ee7531b86284687f0f33de17574ac0", "text": "craft pickaxe", "i": 233, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "OK8Ga-joKLybmNMP_feNoAE"}}
+{"k": "4ec084d2e654afb948f43eb4702fc2d585cc74c3802c7852ccbb6c34101bb515", "text": "collect wood", "i": 180, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Pa8Ga_euFamz3LUP4uSa-Q4"}}
+{"k": "46a0c7037d0298774f3c00f89e93013e146a5e7a819261e8b0d08050e103e5ff", "text": "craft table", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "P68Ga-WUGq7SmNMP0OOs0As"}}
+{"k": "202477a860a92a428618988342ffd267fc55cf6bef3cb11bfb03ffb28b7c23da", "text": "collect wood", "i": 204, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Qa8Ga_W4A8644t4P8sDauAY"}}
+{"k": "21b5d98d29d57679d2ec776906338bc7e0271927d63a09d702785e81741ea2bd", "text": "collect stone", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Qq8Ga_rEEdCR694P4cef-Q0"}}
+{"k": "6966fbfe0556083a2725208b157a76386348471412abb7037f07ef3aac619e3e", "text": "craft table", "i": 227, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Q68Ga_WCLIr7694PrMCY8Q0"}}
+{"k": "3b8646100127b5289c2ac14ac9870f402f979a48852b21d41d8b2db1a5536fe9", "text": "collect wood", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Sq8Ga5yZGILcqfkPibSAqAM"}}
+{"k": "6c9ca7824b46430a1c52d32115f8fe7a16292dd009644bc0b5bf4f6d198291d4", "text": "craft table", "i": 236, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Ta8Ga-2vMYPnz7sP7LuF6QQ"}}
+{"k": "cae74c98f1c45c43d25cd5b9fba26b4945de93d928c809643a9692ec6e9a0881", "text": "collect wood", "i": 229, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "U68Ga7T2AYvu694PrKKpqQI"}}
+{"k": "ef034439d14f168fbeaf3f41f38315d0291f11e3a6d96c6dc6d2bc2f56f6cba3", "text": "craft pickaxe", "i": 236, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "V68Ga5rGKd7ZjNAP05yU4AI"}}
+{"k": "8c70d91eead4549a5d770b78308a738e7445a5650679720f79569416cfd436e7", "text": "collect stone", "i": 238, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Wa8Ga9b0OaeA694Pg9XnaA"}}
+{"k": "5b41500dcd771bc5a56cbace0fb14b91f5f9db30a26cc6fc1b1d36bfd8c255f4", "text": "craft sword", "i": 246, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Xa8Ga8vJFdvi694PlOPakQw"}}
+{"k": "c62a99a8a2a42fe6ac7162a05d2f6a9a4d4eec42dad0b73c515361b40c8931ba", "text": "collect iron", "i": 245, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "Yq8Ga9PdIce3694P1uLJ4Ao"}}
+{"k": "6b4659cccdfeba895a5ffdc73182019517fdd1229aca84be8cb0f01df9c2e353", "text": "shelter", "i": 265, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ba8Ga56gK5e7z7sPl8DTyAQ"}}
+{"k": "becd7f134736dffb76bc0b5f323b0f8b0d88f2297fe66907086bd7c250dbf112", "text": "craft sword", "i": 247, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "b68Ga97jLdG4694P6dTfqQ0"}}
+{"k": "a8052d43ffc66ba7ccb4c8b8defb8ca6d68def6385298f23e76493768f1a7ecc", "text": "collect wood", "i": 181, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "dK8Ga9m5L4b6694P6eWDuA4"}}
+{"k": "f9526fd413342906c449b896dbf985d0cc3522da5b55f8a6b734c055e5e9a00f", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ea8Ga9fOC9Hwz7sP4ICA8Q4"}}
+{"k": "44a5e3be8805ea206042dab05e13dd87a55c9137dbbb424b85695b1d4f4ed0ab", "text": "collect wood", "i": 205, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "e68Ga86UGo3Rg8UPpJ_j8Qg"}}
+{"k": "c58753b946b2cdcfa9972e42e919429f6281ef400a4c14ea17134b3b6ab83877", "text": "craft table", "i": 212, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "fa8Ga-iCKurIz7sPh52huAs"}}
+{"k": "d6303ddca4462b393f6cba8b099f640540bef383f91a0fe06e0aeaa92e534ead", "text": "collect wood", "i": 211, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "f68Ga8-RMaKA694Ptsmd8AQ"}}
+{"k": "9926c32f5286d3267f044a1c0b7cdc82b0eceb5e1ca7f80381f692983db66969", "text": "craft pickaxe", "i": 222, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ga8Ga6nuDOzL3LUPmonkmA0"}}
+{"k": "f39bf2cb297512e511bd06587d618e91c3d850f3838f91e7c539aa0754674975", "text": "collect stone", "i": 225, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "hq8Ga7-DHv7MqfkPyKrL-Qk"}}
+{"k": "9d2baf38ac4696447d4980ac9f1101ec6764b2557df320001eb08c1b5e7b5796", "text": "collect stone", "i": 210, "o": 2, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "ia8Ga7y2NczOmNMPuu_OoQE"}}
+{"k": "9046989260e69d90cc85cd36f5d0a0295f1a4ff4734f30ec3ecfa6abf267d7cc", "text": "craft pickaxe", "i": 232, "o": 3, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "j68Ga8WUDJ2IqfkPsNfwuQY"}}
+{"k": "2686d2ff88bb431b85923238f34a74783278746c5f52860095fbc6f9651175be", "text": "```json\n{\"lesson\": \"Always gather sufficient materials before attempting to craft items.\"}\n```", "i": 343, "o": 20, "meta": {"status": 200, "mv": "gemini-3.5-flash-lite", "rid": "6GcMa5qaNorfg8UPneH2mAc"}}
