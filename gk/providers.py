@@ -134,7 +134,7 @@ class GeminiProvider(Provider):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             raise TransientError(f"network problem: {e}") from e
         parts = data["candidates"][0]["content"].get("parts", [])
-        text = "".join(p.get("text", "") for p in parts)
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))   # Gemma/Gemini may return thinking parts: never play them
         u = data.get("usageMetadata", {})
         return Completion(text, u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0),
                           latency_ms=int((time.time() - t0) * 1000),
@@ -246,6 +246,73 @@ class OpenAIProvider(Provider):
                        for c in item.get("content", []) if c.get("type") == "output_text")
         u = data.get("usage", {})
         return Completion(text, u.get("input_tokens", 0), u.get("output_tokens", 0),   # output includes any reasoning
+                          latency_ms=int((time.time() - t0) * 1000),
+                          http_status=status if isinstance(status, int) else 200,
+                          model_version=str(data.get("model", "")), response_id=str(data.get("id", "")))
+
+
+class GroqProvider(Provider):
+    """Groq chat-completions API (OpenAI-compatible) over plain HTTPS, FREE tier only (no card needed).
+    gpt-oss models think before answering: reasoning is set to "low" and the output budget is raised so
+    the thinking cannot eat the whole answer."""
+    name = "groq"
+    URL = "https://api.groq.com/openai/v1/chat/completions"
+
+    def __init__(self, model: str, api_key: str | None = None, timeout: int = 60,
+                 opener=urllib.request.urlopen):
+        self.model, self.timeout, self.opener = model, timeout, opener
+        load_dotenv()
+        self.api_key = api_key or os.environ.get("GROQ_API_KEY", "")
+        self.last_headers: dict = {}
+
+    def complete(self, prompt, system="", max_tokens=256):
+        if not self.api_key:
+            raise RuntimeError("No Groq API key found. Paste it into the .env file after "
+                               "GROQ_API_KEY= (never commit that file).")
+        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        body = {"model": self.model, "messages": msgs, "temperature": 0}
+        if "gpt-oss" in self.model:
+            body.update(reasoning_effort="low", max_completion_tokens=max(512, max_tokens))
+        else:
+            body["max_tokens"] = max(16, max_tokens)
+        req = urllib.request.Request(
+            self.URL, data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}",
+                     "User-Agent": "gatekeeper/1.0"})
+        t0 = time.time()
+        try:
+            with self.opener(req, timeout=self.timeout) as r:
+                status = getattr(r, "status", None)
+                hdrs = getattr(r, "headers", None)
+                data = json.load(r)
+            if hdrs is not None:
+                self.last_headers = {k.lower(): v for k, v in hdrs.items() if k.lower().startswith("x-ratelimit")}
+        except urllib.error.HTTPError as e:
+            try:
+                detail = e.read().decode("utf-8", "replace")[:400]
+            except Exception:
+                detail = ""
+            if e.code == 429:
+                import re as _re
+                low = detail.lower()
+                if "per day" in low or "(tpd)" in low or "(rpd)" in low:
+                    raise QuotaExhausted(f"Groq free DAILY limit used up ({detail[:160]}); try again tomorrow") from e
+                ra = e.headers.get("retry-after") if e.headers else None
+                try:
+                    wait = float(ra)
+                except (TypeError, ValueError):
+                    m = _re.search(r"try again in ([\d.]+)s", low)
+                    wait = float(m.group(1)) if m else 30.0
+                raise RateLimitError(f"Groq per-minute limit: {detail[:160]}", retry_after=wait, per_minute=True) from e
+            if e.code in (500, 502, 503, 504):
+                raise TransientError(f"HTTP {e.code} from Groq (temporary)") from e
+            raise RuntimeError(f"Groq API HTTP {e.code}: {detail}") from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            raise TransientError(f"network problem: {e}") from e
+        ch = (data.get("choices") or [{}])[0]
+        text = (ch.get("message") or {}).get("content") or ""
+        u = data.get("usage", {})
+        return Completion(text, u.get("prompt_tokens", 0), u.get("completion_tokens", 0),
                           latency_ms=int((time.time() - t0) * 1000),
                           http_status=status if isinstance(status, int) else 200,
                           model_version=str(data.get("model", "")), response_id=str(data.get("id", "")))
@@ -557,13 +624,16 @@ class SpendProvider(Provider):
 
 
 # Free-tier models only (AI Studio table). Anything else is refused: no accidental paid model.
-DEFAULT_ALLOWED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash")
+DEFAULT_ALLOWED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemma-4-31b-it")
 
 
 MAX_SPEND_INR = 0          # free providers (Gemini): the cap is Rs 0, always
 PAID_PROVIDERS = {"anthropic": ("claude-haiku-5-5",), "openai": ("gpt-6-luna",)}   # approved paid models
 PAID_CEILING_INR = 300     # the user's limit; going above it needs a code change AND explicit permission
 DEFAULT_USD_INR = 95.0     # approx. mid-market rate on 2026-11-24; config "usd_inr" can update it
+
+
+GROQ_FREE = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant")
 
 
 def check_spend_cap(cfg: dict) -> None:
@@ -591,6 +661,12 @@ def allowlist_for(cfg: dict) -> tuple:
         if extra:
             raise ValueError(f"allowed_models {extra} are not approved for {kind} {list(base)}; refusing.")
         return tuple(req) if req else base
+    if kind == "groq":
+        req = cfg.get("allowed_models")
+        extra = [m for m in (req or []) if m not in GROQ_FREE]
+        if extra:
+            raise ValueError(f"allowed_models {extra} are not on the Groq free-tier list {list(GROQ_FREE)}; refusing.")
+        return tuple(req) if req else GROQ_FREE
     return free_tier_allowlist(cfg.get("allowed_models"))
 
 
@@ -617,6 +693,12 @@ def build_provider(cfg: dict, workdir: str = ".", ledger: "Ledger | None" = None
             raise ValueError(f"model {cfg['model']!r} is not on the free-tier allowlist {list(allowed)}; "
                              "refusing to call it (could bill).")
         inner: Provider = GeminiProvider(cfg["model"])
+    elif kind == "groq":
+        check_spend_cap(cfg)
+        allowed = allowlist_for(cfg)
+        if cfg["model"] not in allowed:
+            raise ValueError(f"model {cfg['model']!r} is not on the Groq free-tier list {list(allowed)}; refusing.")
+        inner = GroqProvider(cfg["model"])
     elif kind in PAID_PROVIDERS:
         check_spend_cap(cfg)
         allowed = allowlist_for(cfg)
