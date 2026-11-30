@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from collections import Counter
 
 from .agent import LLMAgent
 from .env import MiniCraft
-from .evaluator import Episode, Evaluator
+from .evaluator import Aborted, Episode, Evaluator
 from .harness import Harness, add_lessons
 from .proposers import Candidate
 
@@ -39,6 +40,11 @@ class RealEvaluator(Evaluator):
         self.checkpoint = lambda: None       # pause/stop hook, called before every model call
         self.label = ""                      # who is playing (parent / child / placebo ...)
         self.calllog = None                  # optional CallLog: gives each call its world/step
+        self._elock = threading.Lock()       # parallel games emit one event at a time
+
+    def _say(self, *a, **k) -> None:
+        with self._elock:
+            self.emit(*a, **k)
 
     def episode(self, h: Harness, seed: int, task: str, **opts) -> Episode:
         env, agent = MiniCraft(seed, task, **opts), LLMAgent(h, self.provider)
@@ -48,8 +54,10 @@ class RealEvaluator(Evaluator):
                 "seed": seed, "task": task, "hazard": env.hazard, "max_steps": env.max_steps,
                 "model": getattr(self.provider, "model", "")}   # which model is playing (shown in the UI)
         episode_id = f"{suite}:{h.version}:{seed}"
-        self.emit("episode_start", **info, episode=episode_id, static=env.static(), world=env.snapshot())
+        self._say("episode_start", **info, episode=episode_id, static=env.static(), world=env.snapshot())
         while not env.done():
+            if self._abort.is_set():         # another parallel game failed: stop, nothing more is sent
+                raise Aborted()
             self.checkpoint()
             if self.calllog:
                 self.calllog.set_context(world=seed, suite=suite, version=h.version,
@@ -57,7 +65,7 @@ class RealEvaluator(Evaluator):
             a = agent.act(env)
             env.step(a)
             trace.append(f"{a} -> {env.last}")
-            self.emit("step", **info, episode=episode_id, step=env.steps, prompt=agent.last_prompt,
+            self._say("step", **info, episode=episode_id, step=env.steps, prompt=agent.last_prompt,
                       raw=agent.last_raw, action=a, outcome=env.last, inventory=dict(env.inv),
                       sheltered=env.sheltered, cue=env.cue(), cached=agent.last_cached,
                       call_id=agent.last_call_id, latency_ms=agent.last_latency_ms,
@@ -67,7 +75,7 @@ class RealEvaluator(Evaluator):
         ok = env.success()
         ep = Episode(seed, task, ok, ok, env.steps, agent.tokens, list(env.events), trace,
                      list(agent.call_ids))
-        self.emit("episode_end", **info, episode=episode_id, success=ok, steps=env.steps,
+        self._say("episode_end", **info, episode=episode_id, success=ok, steps=env.steps,
                   mistakes=list(env.events))
         return ep
 

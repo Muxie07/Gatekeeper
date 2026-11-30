@@ -55,6 +55,8 @@ def main():
                     help="I accept the request budget and the spending limit (Rs 0 free tier, or max_spend_inr)")
     ap.add_argument("--mock", action="store_true", help="SIMULATED dry run (no network)")
     ap.add_argument("--honest-rounds", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=4,
+                    help="games played at the same time in a REAL run (1-5, default 4); requests/minute stay capped")
     args = ap.parse_args()
 
     b = acceptance_budget()
@@ -101,6 +103,10 @@ def main():
         if used_up:
             sys.exit(f"STOP: free quota used up ({used_up}). {resume_hint()}")
     lab = stack.make_lab(log_path=log, emit=printer)
+    if not args.mock:
+        from gk.evaluator import enable_parallel
+        print(f"Playing {enable_parallel(lab.ev, args.workers)} game(s) at a time; the shared limiter "
+              "keeps requests within the free-tier limit.")
     phases = {p: "not reached" for p in ("baseline",) + PHASES + ("final",)}
     final, stopped = None, ""
 

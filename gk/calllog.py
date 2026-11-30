@@ -24,7 +24,8 @@ class CallLog:
     def __init__(self, path: str, simulated: bool = False):
         self.path, self.simulated = path, simulated
         self.lock = threading.Lock()
-        self.context: dict = {}       # world / suite / version / episode / step, set by the evaluator
+        self._tl = threading.local()  # world / suite / version / episode / step, set by the evaluator;
+                                      # one per worker thread, so parallel games never mix labels
         self.n = self._existing()
         self.stamp = int(time.time())
 
@@ -35,11 +36,19 @@ class CallLog:
         except FileNotFoundError:
             return 0
 
+    @property
+    def context(self) -> dict:
+        return getattr(self._tl, "ctx", {})
+
+    @context.setter
+    def context(self, value: dict) -> None:
+        self._tl.ctx = dict(value)
+
     def set_context(self, **ctx) -> None:
-        self.context = ctx
+        self._tl.ctx = ctx
 
     def clear_context(self) -> None:
-        self.context = {}
+        self._tl.ctx = {}
 
     def mark(self) -> int:
         return self.n
