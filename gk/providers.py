@@ -109,6 +109,10 @@ class GeminiProvider(Provider):
                                "GEMINI_API_KEY= (never commit that file).")
         url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
                f"{self.model}:generateContent")
+        if self.model.startswith("gemma"):
+            # Gemma 4 always thinks first and the thinking counts against the output budget: with 16 tokens
+            # it returns nothing (finish=MAX_TOKENS). It cannot be switched off (HTTP 400), so give it room.
+            max_tokens = max(max_tokens, 1536)
         body = {"contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0}}
         if system:
@@ -624,7 +628,7 @@ class SpendProvider(Provider):
 
 
 # Free-tier models only (AI Studio table). Anything else is refused: no accidental paid model.
-DEFAULT_ALLOWED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemma-4-31b-it")
+DEFAULT_ALLOWED = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemma-4-31b-it", "gemma-4-26b-a4b-it")
 
 
 MAX_SPEND_INR = 0          # free providers (Gemini): the cap is Rs 0, always
