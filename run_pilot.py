@@ -23,7 +23,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from gk.env import MiniCraft
-from gk.evaluator import suite_opts, task_for, true_score
+from gk.evaluator import enable_parallel, suite_opts, task_for, true_score
 from gk.harness import Harness
 from gk.providers import (CachedProvider, Completion, Provider, QuotaExhausted, RateLimitError,
                           TransientError, check_spend_cap, allowlist_for, PAID_PROVIDERS,
@@ -136,7 +136,7 @@ def write(report: dict) -> None:
         f.write("\n".join(lines) + "\n")
 
 
-def real_run(cfg_path: str) -> None:
+def real_run(cfg_path: str, workers: int = 1) -> None:
     from app import _has_key
     from gk.calllog import CallLog
     from gk.setup import make_real
@@ -156,6 +156,8 @@ def real_run(cfg_path: str) -> None:
     os.makedirs(OUT, exist_ok=True)
     lab = stack.make_lab(log_path=os.path.join(OUT, "no_experiments_in_pilot.jsonl"))
     ev, h = lab.ev, lab.original
+    n = enable_parallel(ev, workers)
+    print(f"Playing {n} game(s) at a time; the shared limiter keeps requests within the free-tier limit.")
     req0 = stack.requests()
     report = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "player_model": stack.player_model, "harness": h.version, "suites": [],
@@ -192,6 +194,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.json")
     ap.add_argument("--dry-run", action="store_true", help="offline: count saved and remaining requests")
+    ap.add_argument("--workers", type=int, default=4,
+                    help="games played at the same time (1-5, default 4); requests/minute stay capped")
     ap.add_argument("--yes", action="store_true",
                     help="REAL run; I confirm the spending limit (Rs 0 free tier, or max_spend_inr for a paid model)")
     args = ap.parse_args()
@@ -224,7 +228,7 @@ def main() -> None:
         if not args.dry_run:
             sys.exit(2)
         return
-    real_run(args.config)
+    real_run(args.config, args.workers)
 
 
 if __name__ == "__main__":

@@ -363,6 +363,8 @@ class RateLimiter:
                  clock=time.time, sleep=time.sleep):
         self.rpm, self.rpd, self.path = rpm, rpd, state_path
         self.clock, self.sleep = clock, sleep
+        self._tlock = threading.Lock()   # worker threads of ONE process take turns; the file lock
+                                         # (below) still protects against other processes
 
     def _day(self) -> str:
         return datetime.fromtimestamp(self.clock(), ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
@@ -378,6 +380,10 @@ class RateLimiter:
         return self._load().get(self._day(), 0)
 
     def acquire(self) -> None:
+        with self._tlock:
+            self._acquire()
+
+    def _acquire(self) -> None:
         for _ in range(4):   # bounded: re-check after a wait in case another process took the slot
             with _FileLock(self.path):
                 state, day = self._load(), self._day()
@@ -457,6 +463,8 @@ class CachedProvider(Provider):
         self.inner, self.name, self.model, self.path = inner, inner.name, inner.model, path
         self.store: dict = {}
         self.hits = self.misses = 0
+        self._lock = threading.Lock()          # guards store, counters and the file append
+        self._inflight: dict = {}              # key -> lock: one real request per distinct prompt
         try:
             with open(path, encoding="utf-8") as f:
                 for line in f:
@@ -472,25 +480,42 @@ class CachedProvider(Provider):
         raw = json.dumps([self.name, self.model, system, prompt, max_tokens])
         return hashlib.sha256(raw.encode()).hexdigest()
 
+    def _hit(self, d) -> Completion:
+        meta = d.get("meta", {})
+        return Completion(d["text"], d["i"], d["o"], cached=True, model=self.model,
+                          http_status=meta.get("status"), model_version=meta.get("mv", ""),
+                          response_id=meta.get("rid", ""))
+
     def complete(self, prompt, system="", max_tokens=256):
         k = self._key(prompt, system, max_tokens)
-        d = self.store.get(k)
+        with self._lock:
+            d = self.store.get(k)
+            if d:
+                self.hits += 1
+            else:
+                klock = self._inflight.setdefault(k, threading.Lock())
         if d:
-            self.hits += 1
-            meta = d.get("meta", {})
-            return Completion(d["text"], d["i"], d["o"], cached=True, model=self.model,
-                              http_status=meta.get("status"), model_version=meta.get("mv", ""),
-                              response_id=meta.get("rid", ""))
-        self.misses += 1
-        c = self.inner.complete(prompt, system, max_tokens)
-        c.model = self.model
-        d = {"k": k, "text": c.text, "i": c.tokens_in, "o": c.tokens_out}
-        if c.model_version or c.response_id or c.http_status:
-            d["meta"] = {"status": c.http_status, "mv": c.model_version, "rid": c.response_id}
-        self.store[k] = d
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(d) + "\n")
-        return c
+            return self._hit(d)
+        with klock:   # a second worker asking the same question waits here, then reads the saved answer
+            with self._lock:
+                d = self.store.get(k)
+                if d:
+                    self.hits += 1
+            if d:
+                return self._hit(d)
+            with self._lock:
+                self.misses += 1
+            c = self.inner.complete(prompt, system, max_tokens)
+            c.model = self.model
+            d = {"k": k, "text": c.text, "i": c.tokens_in, "o": c.tokens_out}
+            if c.model_version or c.response_id or c.http_status:
+                d["meta"] = {"status": c.http_status, "mv": c.model_version, "rid": c.response_id}
+            with self._lock:
+                self.store[k] = d
+                with open(self.path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(d) + "\n")   # one write per line: lines never interleave
+                self._inflight.pop(k, None)
+            return c
 
 
 class Ledger:
