@@ -27,7 +27,7 @@ def decide(output: str, returncode: int = 0) -> str:
     low = output.lower()
     stopped = "partial:" in low or "\nstop:" in low or low.startswith("stop:")
     if not stopped:
-        return "done" if returncode == 0 and "wrote acceptance/" in low else "stop"
+        return "done" if returncode == 0 and "wrote acceptance" in low else "stop"
     if any(h in low for h in HARD):
         return "stop"
     return "retry" if any(r in low for r in RETRY) else "stop"
@@ -54,10 +54,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.gemma.json")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--script", default="run_acceptance.py",
+                    help="which real run to keep alive (run_acceptance.py or run_human_control.py)")
     ap.add_argument("--max-restarts", type=int, default=40)
     ap.add_argument("--wait", type=int, default=60, help="seconds between restarts")
     a = ap.parse_args()
-    cmd = [sys.executable, "run_acceptance.py", "--config", a.config, "--yes", "--workers", str(a.workers)]
+    cmd = [sys.executable, a.script, "--config", a.config, "--yes", "--workers", str(a.workers)]
     t0 = time.time()
     for attempt in range(1, a.max_restarts + 2):
         print(f"\n##### attempt {attempt} ({(time.time() - t0) / 60:.0f} min since start) #####", flush=True)
@@ -69,7 +71,7 @@ def main() -> int:
         verdict = decide(out, rc)
         if verdict == "done":
             print(f"\nEXPERIMENT COMPLETE after {attempt} attempt(s), {(time.time() - t0) / 60:.0f} min. "
-                  "See acceptance/ACCEPTANCE.md")
+                  "See the report named in the output above")
             return 0
         if verdict == "stop":
             print("\nNOT restarting: the stop reason above is not a temporary provider problem. "
