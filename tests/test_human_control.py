@@ -35,6 +35,27 @@ class HumanControl(unittest.TestCase):
             finally:
                 os.chdir(cwd)
 
+    def test_v2_is_short_names_both_recipes_and_runs_offline(self):
+        o = Harness.initial()
+        h, note = rhc.candidate_v2(o)
+        self.assertEqual([k for k in h.files if h.files[k] != o.files.get(k)], ["memory.json"])
+        self.assertLessEqual(len(note.split()), 32)
+        self.assertIn("Pickaxe:", note); self.assertIn("Sword:", note)
+        self.assertNotIn("4 wood", note)                    # the part that slowed the pickaxe tasks
+        with tempfile.TemporaryDirectory() as d:
+            cwd = os.getcwd(); os.chdir(d)
+            try:
+                lab = make_mock().make_lab(log_path=os.path.join(d, "exp.jsonl"))
+                res = rhc.run_control_v2(lab)
+                self.assertEqual(res["iteration"], 2)
+                rhc.write_report(res, "completed", "mock", "_v2")
+                md = open(os.path.join(d, rhc.OUT, "HUMAN_CONTROL_V2.md"), encoding="utf-8").read()
+                self.assertIn("iteration 2", md); self.assertIn("AFTER iteration 1", md)
+                kinds = [json.loads(l)["kind"] for l in open(os.path.join(d, "exp.jsonl"))]
+                self.assertIn("human_v2", kinds)
+            finally:
+                os.chdir(cwd)
+
     def test_thresholds_are_the_frozen_ones(self):
         c = GateConfig()
         self.assertEqual((c.alpha_held, c.min_gain, c.regression_tol, c.max_cost_growth, c.relaxed_cost_growth),

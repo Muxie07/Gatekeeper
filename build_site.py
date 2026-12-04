@@ -121,20 +121,30 @@ h = sub(h, 'setBadge("REPLAY (saved)","replay");loadHistory()', 'setBadge("SUMMA
 def _summary():
     import json as _j
     acc = _j.load(open(os.path.join(HERE, "acceptance", "summary.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "acceptance", "summary.json")) else {}
-    hc_path = os.path.join(HERE, "acceptance_human", "human_control.json")
-    if os.path.exists(hc_path):
-        hc = _j.load(open(hc_path, encoding="utf-8"))
+    parts = []
+    for fn, title in (("human_control.json", "iteration 1"), ("human_control_v2.json", "iteration 2, written after iteration 1 failed the regression check")):
+        hp = os.path.join(HERE, "acceptance_human", fn)
+        if not os.path.exists(hp):
+            continue
+        hc = _j.load(open(hp, encoding="utf-8"))
+        lessons = "".join("<li><code>%s</code>: %s</li>" % (k, v) for k, v in hc.get("lessons", {}).items())
         rows = "".join("<li><b>%s</b>: %s &mdash; %s</li>" % (d["name"], "ACCEPTED" if d["accepted"] else "rejected", d["reason"]) for d in hc.get("decisions", []))
+        for d in hc.get("decisions", []):
+            fails = [c for c in d.get("checks", []) if not c["pass"]]
+            held = [c for c in d.get("checks", []) if c["name"] == "held-out gain"]
+            if held:
+                rows += "<li class='mut'>%s &mdash; held-out: %s%s</li>" % (d["name"], held[0]["detail"], ("; FAILED: " + fails[0]["name"] + " (" + fails[0]["detail"] + ")") if fails else "")
         fin = hc.get("final")
         finl = ("<li>Original vs final on 10 unseen report worlds: %.0f%% &rarr; %.0f%% success, paired score difference %+.3f, 95%% CI [%+.3f, %+.3f] (%s).</li>"
                 % (fin["orig"]["success"]*100, fin["final"]["success"]*100, fin["paired_mean"], fin["ci"][0], fin["ci"][1],
                    "significant" if fin["significant"] else "CI includes 0, not significant")) if fin else ""
         aud = hc.get("audit")
         audl = ("<li>Post-acceptance audit on fresh old-skill worlds: %s.</li>" % ("ROLLED BACK" if aud["regressed"] else "kept")) if aud else ""
-        control = ('<h3>HUMAN-written positive control (REAL player, HUMAN lessons)</h3><ul>'
-                   '<li>Two lessons <b>written by hand</b> from the training-game failures and the recipe rules (no held-out games were looked at), '
-                   'judged by the same unchanged gate while Gemma plays every game. They are <b>not</b> AI discoveries: they show whether the gate can say yes to a useful edit and catch a hidden cost.</li>'
-                   + rows + audl + finl + '<li>Status: ' + hc.get("status", "") + '</li></ul>')
+        parts.append("<h4>%s</h4><ul>%s%s%s%s<li>Status: %s</li></ul>" % (title, lessons, rows, audl, finl, hc.get("status", "")))
+    if parts:
+        control = ('<h3>HUMAN-written positive control (REAL player, HUMAN lessons)</h3><p>Lessons <b>written by hand</b> from the training-game failures and the recipe rules '
+                   '(no held-out games were looked at), judged by the same unchanged gate while Gemma plays every game. They are <b>not</b> AI discoveries: '
+                   'they test whether the gate can say yes to a useful edit and catch a hidden cost.</p>' + "".join(parts))
     else:
         control = ('<h3>HUMAN-written positive control</h3><ul><li>Planned, not run yet: a hand-written useful lesson and a hand-written lesson with a hidden per-game cost, '
                    'to show the gate can accept a real improvement and catch a hidden cost. No result is claimed.</li></ul>')
