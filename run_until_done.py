@@ -56,10 +56,11 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--script", default="run_acceptance.py",
                     help="which real run to keep alive (run_acceptance.py or run_human_control.py)")
+    ap.add_argument("--script-args", default="", help="extra arguments for the script, e.g. \"--v2\"")
     ap.add_argument("--max-restarts", type=int, default=40)
     ap.add_argument("--wait", type=int, default=60, help="seconds between restarts")
     a = ap.parse_args()
-    cmd = [sys.executable, a.script, "--config", a.config, "--yes", "--workers", str(a.workers)]
+    cmd = [sys.executable, a.script, "--config", a.config, "--yes", "--workers", str(a.workers)] + a.script_args.split()
     t0 = time.time()
     for attempt in range(1, a.max_restarts + 2):
         print(f"\n##### attempt {attempt} ({(time.time() - t0) / 60:.0f} min since start) #####", flush=True)
