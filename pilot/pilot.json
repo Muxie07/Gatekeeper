@@ -1,11 +1,92 @@
 {
- "generated": "2026-11-30T09:58:18+00:00",
+ "generated": "2026-11-30T10:15:01+00:00",
  "player_model": "gemma-4-26b-a4b-it",
  "harness": "a329b87591",
- "suites": [],
- "status": "STOP: provider unavailable (HTTP 503 from provider (temporary)). Safe to resume; work is cached.",
+ "suites": [
+  {
+   "suite": "regression",
+   "n": 6,
+   "success": 1.0,
+   "mean_steps": 7.666666666666667,
+   "mean_score": 0.6166666666666667,
+   "score_sd": 0.06871842709362763,
+   "hazard_worlds": 0,
+   "hazard_success": null,
+   "mistakes": {
+    "slip": 3,
+    "bad_action": 3
+   },
+   "per_world": [
+    {
+     "seed": 300,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 9,
+     "score": 0.55,
+     "mistakes": [
+      "slip",
+      "slip",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 301,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 7,
+     "score": 0.65,
+     "mistakes": []
+    },
+    {
+     "seed": 302,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 9,
+     "score": 0.55,
+     "mistakes": [
+      "bad_action",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 303,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 6,
+     "score": 0.7,
+     "mistakes": []
+    },
+    {
+     "seed": 304,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 9,
+     "score": 0.55,
+     "mistakes": [
+      "slip"
+     ]
+    },
+    {
+     "seed": 305,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 6,
+     "score": 0.7,
+     "mistakes": []
+    }
+   ]
+  }
+ ],
+ "status": "STOP: provider unavailable (network problem: <urlopen error [Errno 11001] getaddrinfo failed>). Safe to resume; work is cached.",
  "SIMULATED": false,
+ "floor_check": "OK: original scores 0.617 (floor 0.2)",
  "calls": {
-  "real_requests_this_run": 44
+  "real_requests_this_run": 95
  }
 }

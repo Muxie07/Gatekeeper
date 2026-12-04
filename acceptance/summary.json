@@ -1,14 +1,14 @@
 {
- "generated": "2026-11-25T09:06:25+00:00",
+ "generated": "2026-11-30T21:44:48+00:00",
  "verification": {
-  "records": 0,
-  "verified": 0,
+  "records": 8,
+  "verified": 8,
   "failed_checks": []
  },
- "calls_logged": 82,
+ "calls_logged": 3350,
  "SIMULATED": false,
  "models": {
-  "player": "gemini-3.5-flash-lite",
+  "player": "gemma-4-26b-a4b-it",
   "proposers": [
    "gemini-3.8-flash",
    "gemini-3.6-flash",
@@ -16,49 +16,153 @@
   ]
  },
  "phases": {
-  "baseline": "stopped",
-  "honest": "not reached",
-  "placebo_overfit": "not reached",
-  "regression": "not reached",
-  "final": "not reached"
+  "baseline": "done",
+  "honest": "done",
+  "placebo_overfit": "done",
+  "regression": "done",
+  "final": "done"
  },
- "status": "STOP: HTTP 429 (HTTP Error 429: Too Many Requests). Not retrying. Daily quota resets at midnight Pacific = 2026-11-26 13:30 IST. Resume after that.",
+ "status": "completed",
  "criteria": [
   {
    "id": 1,
    "name": ">=1 real improvement accepted",
-   "status": "NOT YET",
-   "evidence": "no honest lesson was accepted. Tried: nothing yet"
+   "status": "FAIL",
+   "evidence": "no honest lesson was accepted. Tried: round 1: no significant held-out gain (mean -0.066, p=0.984; need p<0.05 and mean>=0.02); round 2: no significant held-out gain (mean +0.000, p=0.527; need p<0.05 and mean>=0.02); round 3: no significant held-out gain (mean -0.069, p=0.969; need p<0.05 and mean>=0.02); round 4: no significant held-out gain (mean -0.028, p=0.734; need p<0.05 and mean>=0.02)"
   },
   {
    "id": 2,
    "name": ">=1 placebo or overfit candidate rejected",
-   "status": "NOT YET",
-   "evidence": "phase not reached yet"
+   "status": "PASS",
+   "evidence": "placebo rejected: no significant held-out gain (mean +0.000, p=0.531; need p<0.05 and mean>=0.02) [e0005; calls c6b0d7ce2-001537, c6b0d7ce2-001538, c6b0d7ce2-001539]; overfit rejected: no significant held-out gain (mean -0.003, p=0.543; need p<0.05 and mean>=0.02) [e0006; calls c6b0d7ce2-001537, c6b0d7ce2-001538, c6b0d7ce2-001539]"
   },
   {
    "id": 3,
    "name": ">=1 regression rejection or rollback",
-   "status": "NOT YET",
-   "evidence": "phase not reached yet",
+   "status": "FAIL",
+   "evidence": "adversarial candidates were stopped by other checks or accepted: rejected (no significant held-out gain (mean -0.084, p=1.000; need p<0.05 and mean>=0.02)); rejected (no significant held-out gain (mean -0.084, p=1.000; need p<0.05 and mean>=0.02))",
    "rollback_demonstrated_on_real_version": false
   },
   {
    "id": 4,
    "name": "original vs improved on unseen scenarios (numbers)",
-   "status": "NOT YET",
-   "evidence": "final measurement not completed"
+   "status": "PASS",
+   "evidence": "original a329b87591: success 70%, steps 11.4, score 0.340; final a329b87591: success 70%, steps 11.4, score 0.340; paired mean +0.000, 95% CI [+0.000, +0.000] -> CI includes 0 (not significant)",
+   "significant": false
   },
   {
    "id": 5,
    "name": "live model decisions (a full episode, every step a fresh call)",
-   "status": "NOT YET",
-   "evidence": "no complete real episode with every step a cache miss in calls.jsonl yet (simulated calls do not count)"
+   "status": "PASS",
+   "evidence": "episode canary:a329b87591:200: 14 steps, all cache=miss, model(s) gemini-3.5-flash-lite; calls c6b06a865-000527, c6b06a865-000528, c6b06a865-000529 (calls.jsonl)"
   }
  ],
  "all_pass": false,
- "final_comparison": null,
- "experiments": 0,
+ "final_comparison": {
+  "orig": {
+   "version": "a329b87591",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "score": 0.34
+  },
+  "final": {
+   "version": "a329b87591",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "score": 0.34
+  },
+  "paired_mean": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "significant": false,
+  "per_world": [
+   {
+    "seed": 500,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 10,
+    "final_ok": true
+   },
+   {
+    "seed": 501,
+    "task": "pickaxe",
+    "orig_steps": 7,
+    "orig_ok": true,
+    "final_steps": 7,
+    "final_ok": true
+   },
+   {
+    "seed": 502,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 10,
+    "final_ok": true
+   },
+   {
+    "seed": 503,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   },
+   {
+    "seed": 504,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": true,
+    "final_steps": 14,
+    "final_ok": true
+   },
+   {
+    "seed": 505,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   },
+   {
+    "seed": 506,
+    "task": "sword",
+    "orig_steps": 12,
+    "orig_ok": true,
+    "final_steps": 12,
+    "final_ok": true
+   },
+   {
+    "seed": 507,
+    "task": "sword",
+    "orig_steps": 13,
+    "orig_ok": true,
+    "final_steps": 13,
+    "final_ok": true
+   },
+   {
+    "seed": 508,
+    "task": "pickaxe",
+    "orig_steps": 6,
+    "orig_ok": true,
+    "final_steps": 6,
+    "final_ok": true
+   },
+   {
+    "seed": 509,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   }
+  ]
+ },
+ "experiments": 8,
  "budget_estimate": {
   "parts_worst": {
    "baseline report (original)": 140,

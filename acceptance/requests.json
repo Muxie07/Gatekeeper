@@ -1,7 +1,7 @@
 {
  "limits": {
-  "gemini-3.5-flash-lite": {
-   "rpd": 500,
+  "gemma-4-26b-a4b-it": {
+   "rpd": 14000,
    "tpd": 0
   },
   "gemini-3.8-flash": {
@@ -10,6 +10,10 @@
   },
   "gemini-3.6-flash": {
    "rpd": 20,
+   "tpd": 0
+  },
+  "gemini-3.5-flash-lite": {
+   "rpd": 500,
    "tpd": 0
   }
  },
@@ -26,12 +30,50 @@
   },
   "2026-11-25": {
    "gemini-3.5-flash-lite": {
-    "requests": 52,
-    "tokens": 10829
+    "requests": 501,
+    "tokens": 110373
+   }
+  },
+  "2026-11-29": {
+   "gemini-3.8-flash": {
+    "requests": 4,
+    "tokens": 0
+   },
+   "gemini-3.6-flash": {
+    "requests": 4,
+    "tokens": 0
+   },
+   "gemini-3.5-flash-lite": {
+    "requests": 1,
+    "tokens": 363
+   }
+  },
+  "2026-11-30": {
+   "gemma-4-31b-it": {
+    "requests": 6,
+    "tokens": 572
+   },
+   "gemma-4-26b-a4b-it": {
+    "requests": 4452,
+    "tokens": 458424
+   },
+   "gemini-3.8-flash": {
+    "requests": 20,
+    "tokens": 0
+   },
+   "gemini-3.6-flash": {
+    "requests": 20,
+    "tokens": 367
+   },
+   "gemini-3.5-flash-lite": {
+    "requests": 6,
+    "tokens": 2047
    }
   }
  },
- "violations": [],
- "within_free_tier_limits": true,
+ "violations": [
+  "2026-11-25 gemini-3.5-flash-lite: 501 > 500"
+ ],
+ "within_free_tier_limits": false,
  "note": "counts are real API attempts recorded by the ledger since it was introduced; cache hits are free and not counted"
 }
