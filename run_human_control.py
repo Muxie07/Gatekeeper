@@ -157,7 +157,7 @@ def main() -> None:
     if not a.yes and a.v2:
         print("Plan (nothing sent): judge the revised HUMAN lesson v2 with the real gate, Gemma playing.\n"
               f"  {GOOD_V2}\n  about 400-600 model calls (held-out, placebo, regression, canary, audit, report). Finished work is cached.\n"
-              f"To run for real:\n    python run_until_done.py --config {a.config} --script run_human_control.py --script-args \"--v2\"")
+              f"To run for real:\n    python run_until_done.py --config {a.config} --script run_human_control.py --v2")
         sys.exit(2)
     if not a.yes:
         g, b, gn, bn = candidates(Harness.initial())
