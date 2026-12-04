@@ -1,7 +1,7 @@
 """Build the static GitHub Pages site (site/) from the live app's own files.
     python build_site.py            -> site/
 Play yourself runs the REAL Python engine (gk/env.py) in the browser through Pyodide: no server,
-no model, no quota. The recorded AI run is a REPLAY of a MOCK (simulated) run and is labelled so."""
+no model, no quota. The recorded AI run is a REPLAY of the REAL run, rebuilt offline from saved real calls."""
 import json, os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "site")
 os.makedirs(os.path.join(OUT, "engine"), exist_ok=True)
@@ -110,7 +110,7 @@ h = sub(h, '<script src="game.js"></script>', '<script>window.GK_STATIC=true</sc
 h = sub(h, 'const REPLAY=new URLSearchParams(location.search).get("replay");',
         'const REPLAY=new URLSearchParams(location.search).get("replay")||"replay.json";')
 h = sub(h, '<button id="tLive" class="on">Watch the AI</button> <button id="tHuman">Play yourself</button> <button id="tHist">History (replay)</button>',
-        '<button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch an agent + the gate (recorded)</button> <button id="tHist">3 · Honest summary</button>')
+        '<button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch the real AI + the gate (recorded)</button> <button id="tHist">3 · Honest summary</button>')
 h = sub(h, '<span id="controls">', '<span id="controls" class="hidden">')
 INTRO = ('<div id="intro" style="padding:10px 16px;border-bottom:1px solid var(--line);max-width:1100px">'
  '<b>Gatekeeper</b> — a promotion gate for self-improving LLM agents. An agent may only change its own instructions if the change '
@@ -118,19 +118,42 @@ INTRO = ('<div id="intro" style="padding:10px 16px;border-bottom:1px solid var(-
  '<span class="mut">Start with the game: it is the same Python engine the AI plays, running in your browser. Most people lose the first time (a zombie arrives at a fixed tick).</span></div>')
 h = sub(h, '</header>', '</header>\n' + INTRO)
 h = sub(h, 'setBadge("REPLAY (saved)","replay");loadHistory()', 'setBadge("SUMMARY","idle")')
-SUMMARY = '''<div id="hist" class="hidden"><main><section class="card wide"><h2>Honest summary — what is real and what is not</h2><div>
+def _summary():
+    import json as _j
+    acc = _j.load(open(os.path.join(HERE, "acceptance", "summary.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "acceptance", "summary.json")) else {}
+    hc_path = os.path.join(HERE, "acceptance_human", "human_control.json")
+    if os.path.exists(hc_path):
+        hc = _j.load(open(hc_path, encoding="utf-8"))
+        rows = "".join("<li><b>%s</b>: %s &mdash; %s</li>" % (d["name"], "ACCEPTED" if d["accepted"] else "rejected", d["reason"]) for d in hc.get("decisions", []))
+        fin = hc.get("final")
+        finl = ("<li>Original vs final on 10 unseen report worlds: %.0f%% &rarr; %.0f%% success, paired score difference %+.3f, 95%% CI [%+.3f, %+.3f] (%s).</li>"
+                % (fin["orig"]["success"]*100, fin["final"]["success"]*100, fin["paired_mean"], fin["ci"][0], fin["ci"][1],
+                   "significant" if fin["significant"] else "CI includes 0, not significant")) if fin else ""
+        aud = hc.get("audit")
+        audl = ("<li>Post-acceptance audit on fresh old-skill worlds: %s.</li>" % ("ROLLED BACK" if aud["regressed"] else "kept")) if aud else ""
+        control = ('<h3>HUMAN-written positive control (REAL player, HUMAN lessons)</h3><ul>'
+                   '<li>Two lessons <b>written by hand</b> from the training-game failures and the recipe rules (no held-out games were looked at), '
+                   'judged by the same unchanged gate while Gemma plays every game. They are <b>not</b> AI discoveries: they show whether the gate can say yes to a useful edit and catch a hidden cost.</li>'
+                   + rows + audl + finl + '<li>Status: ' + hc.get("status", "") + '</li></ul>')
+    else:
+        control = ('<h3>HUMAN-written positive control</h3><ul><li>Planned, not run yet: a hand-written useful lesson and a hand-written lesson with a hidden per-game cost, '
+                   'to show the gate can accept a real improvement and catch a hidden cost. No result is claimed.</li></ul>')
+    return """<div id="hist" class="hidden"><main><section class="card wide"><h2>Honest summary — what is real and what is not</h2><div>
 <h3>REAL</h3><ul>
 <li><b>The game.</b> "Play it yourself" runs <code>gk/env.py</code> (the exact engine file the agent plays) in your browser via Pyodide. No server, no model, no quota.</li>
-<li><b>A real model baseline.</b> The unmodified agent harness was played by a real model, <code>gemini-3.5-flash-lite</code>, free tier, in 42 games on this engine (v4): regression 83% (6 games), report 60% (10), train 67% (6), held-out 38% (16), canary 50% (4). Its most common mistakes: not collecting enough materials, a zombie raid stealing its wood, and going to the mine without a pickaxe.</li>
-<li><b>The gate.</b> Held-out paired permutation test, placebo, regression, integrity and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs.</li></ul>
-<h3>SIMULATED (labelled everywhere it appears)</h3><ul>
-<li>The recorded run in tab 2 is a replay of a <b>mock</b> run: a scripted stand-in agent and proposer, so the agent's moves, lessons and gate numbers shown there are <b>not</b> real model output.</li>
+<li><b>A real experiment.</b> <code>gemma-4-26b-a4b-it</code> (Google, free tier) played every step on this engine, about 4,450 real model calls in total (logged in <code>calls.jsonl</code>, hash-chained experiment records verified with <code>python -m gk.verify</code>). The original agent wins <b>70%</b> of 10 unseen report games (score 0.340) and 100% of the 6 easy regression games.</li>
+<li><b>Eight real gate decisions: all eight were rejected.</b> Four lessons written by a real model (<code>gemini-3.x</code>, held-out gains &minus;0.066, 0.000, &minus;0.069, &minus;0.028), a content-free placebo (+0.000), a world-specific overfit lesson (&minus;0.003) and an adversarial lesson (&minus;0.084, checked twice) were each stopped, because none beat the original on 16 held-out games (needs p&lt;0.05 and a gain of at least 0.02). Tab 2 replays this real run step by step.</li>
+<li><b>The gate.</b> Held-out paired exact sign-flip test, placebo, regression, integrity, canary and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs and unchanged since.</li></ul>
+""" + control + """<h3>SIMULATED (labelled everywhere it appears)</h3><ul>
 <li>Tabs 3 and 4 run the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with <b>planted</b> bad edits. They show that the gate catches these attacks, not that a language model improved itself.</li></ul>
-<h3>NOT DONE YET</h3><ul>
-<li>No real lesson written by a real model has been through the gate yet. The full real experiment (an accepted improvement, a rejected placebo, a rollback, original vs improved on unseen worlds) has not been run, so I make no such claim. The older v2 report is kept at <a href="report.html">report.html</a> and is from an earlier, simpler version of the game.</li></ul>
-<h3>Limits</h3><ul><li>Small samples (tens of games per suite), one game family, one weak free-tier player model. Treat the baseline numbers as a starting point, not a benchmark.</li></ul>
+<h3>NOT DONE / honest limits</h3><ul>
+<li><b>No improvement written by an AI was accepted.</b> In this run no real model found a lesson that helps this player, so the project does not claim a self-improving agent: it shows a gate that refused every unproven change. Two of five acceptance criteria are therefore unmet (an accepted real improvement; a regression rejection or rollback), and the "original vs final" comparison compares the original with itself.</li>
+<li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eight recorded gate decisions exactly. It is a replay, not a live call.</li>
+<li>The free-tier request check reports a violation on earlier days (one Flash-Lite day shows 501 of 500 requests, and the two proposer models used exactly their 20 per day), so I do not call that run fully within the free limits.</li>
+<li>Small samples (6 to 16 games per suite), one game family, one weak free-tier player model, one run. Treat all numbers as a starting point, not a benchmark.</li></ul>
 <p class="mut">Code: <a href="https://github.com/Muxie07/gatekeeper">github.com/Muxie07/gatekeeper</a></p>
-</div></section></main></div>'''
+</div></section></main></div>"""
+SUMMARY = _summary()
 h = re.sub(r'<div id="hist" class="hidden">.*?</section></main></div>', lambda m: SUMMARY, h, count=1, flags=re.S)
 h = sub(h, 'async function loadHistory(){', 'async function loadHistory(){return;')
 # header/badge only describe the replay while the replay tab is showing
@@ -208,14 +231,12 @@ window.fetch=async function(u,o){
 '''
 wr("shim.js", SHIM)
 
-# recorded run: the last complete 2-round mock run (labelled simulated by the page)
-ev = [json.loads(l) for l in open(os.path.join(HERE, "events.mock.jsonl"), encoding="utf-8") if l.strip()]
-starts = [i for i, e in enumerate(ev) if e.get("type") == "run_start"]
-runs = [ev[a:b] for a, b in zip(starts, starts[1:] + [len(ev)])]
-full = [r for r in runs if any(e.get("type") == "round_start" and e.get("round") == 2 for e in r)]
-run = full[-1]
-json.dump({"label": "REPLAY of a recorded MOCK (simulated) run - not a real model", "modes": ["mock"], "simulated": True, "events": run},
-          open(os.path.join(OUT, "replay.json"), "w"), separators=(",", ":"))
+# recorded run: the REAL acceptance run, rebuilt offline from the saved real calls (gk.rebuild_replay)
+rp = os.path.join(HERE, "replay_real.json")
+assert os.path.exists(rp), "run: python -m gk.rebuild_replay --config config.gemma.json --out replay_real.json"
+doc = json.load(open(rp, encoding="utf-8"))
+run = doc["events"]
+json.dump(doc, open(os.path.join(OUT, "replay.json"), "w"), separators=(",", ":"))
 wr("demo.js", DEMO_JS)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print("built site/:", sorted(os.listdir(OUT)), "replay events", len(run))
