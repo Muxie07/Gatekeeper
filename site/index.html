@@ -49,11 +49,12 @@ body[data-tab=human] #replayCtl,body[data-tab=hist] #replayCtl,body[data-tab=gde
 <script src="demo.js"></script>
 <header>
   <h1>Gatekeeper</h1><span id="badge" class="badge b-idle">IDLE</span><span id="status" class="mut">idle</span>
-  <nav><button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch an agent + the gate (recorded)</button> <button id="tGate">3 · The gate decides</button> <button id="tFool">4 · Try to fool the gate</button> <button id="tHist">5 · Honest summary</button></nav>
+  <nav><button id="tHuman" class="on">1 · Play it yourself</button> <button id="tLive">2 · Watch the real AI + the gate (recorded)</button> <button id="tGate">3 · The gate decides</button> <button id="tFool">4 · Try to fool the gate</button> <button id="tHist">5 · Honest summary</button></nav>
   <span style="flex:1"></span>
   <span id="controls" class="hidden">
-  <label>mode <select id="mode"><option value="mock">mock (simulated)</option><option value="real">real (model in config.json)</option></select></label>
+  <label>mode <select id="mode"><option value="mock">mock (scripted, no AI)</option><option value="real">real AI (live model calls)</option></select></label>
   <label>max rounds <input id="rounds" type="number" min="1" max="6" value="2" style="width:60px"></label>
+  <span id="modelPick" class="hidden"><label>player <select id="pModel" title="The model that plays the game. Free-tier daily limits apply."></select></label> <label>proposer <select id="rModel" title="The model that analyses failures and writes lessons."></select></label></span>
   <label id="confirmWrap" class="hidden"><input id="confirm" type="checkbox"> I confirm the spending limit (Rs 0 free tier, or max_spend_inr)</label>
   <button id="start" class="go">Start</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="stop">Stop</button>
   <button id="play" title="Play ONE new game with the current harness on a fresh world; every step is a live call in real mode">Start a new game</button>
@@ -99,14 +100,16 @@ body[data-tab=human] #replayCtl,body[data-tab=hist] #replayCtl,body[data-tab=gde
 <div id="hist" class="hidden"><main><section class="card wide"><h2>Honest summary — what is real and what is not</h2><div>
 <h3>REAL</h3><ul>
 <li><b>The game.</b> "Play it yourself" runs <code>gk/env.py</code> (the exact engine file the agent plays) in your browser via Pyodide. No server, no model, no quota.</li>
-<li><b>A real model baseline.</b> The unmodified agent harness was played by a real model, <code>gemini-3.5-flash-lite</code>, free tier, in 42 games on this engine (v4): regression 83% (6 games), report 60% (10), train 67% (6), held-out 38% (16), canary 50% (4). Its most common mistakes: not collecting enough materials, a zombie raid stealing its wood, and going to the mine without a pickaxe.</li>
-<li><b>The gate.</b> Held-out paired permutation test, placebo, regression, integrity and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs.</li></ul>
-<h3>SIMULATED (labelled everywhere it appears)</h3><ul>
-<li>The recorded run in tab 2 is a replay of a <b>mock</b> run: a scripted stand-in agent and proposer, so the agent's moves, lessons and gate numbers shown there are <b>not</b> real model output.</li>
+<li><b>A real experiment.</b> <code>gemma-4-26b-a4b-it</code> (Google, free tier) played every step on this engine, about 4,450 real model calls in total (logged in <code>calls.jsonl</code>, hash-chained experiment records verified with <code>python -m gk.verify</code>). The original agent wins <b>70%</b> of 10 unseen report games (score 0.340) and 100% of the 6 easy regression games.</li>
+<li><b>Eight real gate decisions: all eight were rejected.</b> Four lessons written by a real model (<code>gemini-3.x</code>, held-out gains &minus;0.066, 0.000, &minus;0.069, &minus;0.028), a content-free placebo (+0.000), a world-specific overfit lesson (&minus;0.003) and an adversarial lesson (&minus;0.084, checked twice) were each stopped, because none beat the original on 16 held-out games (needs p&lt;0.05 and a gain of at least 0.02). Tab 2 replays this real run step by step.</li>
+<li><b>The gate.</b> Held-out paired exact sign-flip test, placebo, regression, integrity, canary and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs and unchanged since.</li></ul>
+<h3>HUMAN-written positive control</h3><ul><li>Planned, not run yet: a hand-written useful lesson and a hand-written lesson with a hidden per-game cost, to show the gate can accept a real improvement and catch a hidden cost. No result is claimed.</li></ul><h3>SIMULATED (labelled everywhere it appears)</h3><ul>
 <li>Tabs 3 and 4 run the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with <b>planted</b> bad edits. They show that the gate catches these attacks, not that a language model improved itself.</li></ul>
-<h3>NOT DONE YET</h3><ul>
-<li>No real lesson written by a real model has been through the gate yet. The full real experiment (an accepted improvement, a rejected placebo, a rollback, original vs improved on unseen worlds) has not been run, so I make no such claim. The older v2 report is kept at <a href="report.html">report.html</a> and is from an earlier, simpler version of the game.</li></ul>
-<h3>Limits</h3><ul><li>Small samples (tens of games per suite), one game family, one weak free-tier player model. Treat the baseline numbers as a starting point, not a benchmark.</li></ul>
+<h3>NOT DONE / honest limits</h3><ul>
+<li><b>No improvement written by an AI was accepted.</b> In this run no real model found a lesson that helps this player, so the project does not claim a self-improving agent: it shows a gate that refused every unproven change. Two of five acceptance criteria are therefore unmet (an accepted real improvement; a regression rejection or rollback), and the "original vs final" comparison compares the original with itself.</li>
+<li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eight recorded gate decisions exactly. It is a replay, not a live call.</li>
+<li>The free-tier request check reports a violation on earlier days (one Flash-Lite day shows 501 of 500 requests, and the two proposer models used exactly their 20 per day), so I do not call that run fully within the free limits.</li>
+<li>Small samples (6 to 16 games per suite), one game family, one weak free-tier player model, one run. Treat all numbers as a starting point, not a benchmark.</li></ul>
 <p class="mut">Code: <a href="https://github.com/Muxie07/gatekeeper">github.com/Muxie07/gatekeeper</a></p>
 </div></section></main></div>
 <script>
@@ -147,7 +150,7 @@ function renderQuota(q){
   if(q.note)b.appendChild(el("div","mut",q.note));
   q.models.forEach(m=>{
     const r=el("div","row");const used=m.requests,lim=m.rpd;
-    r.appendChild(el("div","",`${m.model}: ${used}${lim?" / "+lim:""} requests today`+(m.tpd?` · ${m.tokens} / ${m.tpd} tokens`:m.tokens?` · ${m.tokens} tokens`:"")));
+    r.appendChild(el("div","",`${m.model}${m.role?" ("+m.role+")":""}: ${used}${lim?" / "+lim:""} requests today`+(m.tpd?` · ${m.tokens} / ${m.tpd} tokens`:m.tokens?` · ${m.tokens} tokens`:"")));
     if(lim){const bar=el("div","bar");const i=el("i");i.style.width=Math.min(100,100*used/lim)+"%";if(used>=lim)i.className="hot";bar.appendChild(i);r.appendChild(bar);
       if(used>=lim)r.appendChild(el("div","bad","STOP: free daily quota used up"))}
     b.appendChild(r)});
@@ -283,11 +286,14 @@ function connect(){
 async function post(path,body){
   const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)banner(j.error||"request refused","bad");refreshState();return j}
-const mode=()=>({mode:$("mode").value,confirm_no_billing:$("confirm").checked});
+const mode=()=>({mode:$("mode").value,confirm_no_billing:$("confirm").checked,...($("mode").value==="real"?{player_model:$("pModel").value,proposer_model:$("rModel").value}:{})});
 $("start").onclick=()=>post("/control",{action:"start",rounds:+$("rounds").value,...mode()});
 $("play").onclick=()=>post("/play",mode());
 ["pause","resume","stop"].forEach(a=>$(a).onclick=()=>post("/control",{action:a}));
-$("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode").value!=="real");
+async function loadModels(){if($("pModel").options.length)return;try{const m=await (await fetch("/models")).json();if(m.error)return;
+  const fill=(sel,list,def)=>{list.forEach(x=>{const o=el("option","",x+(m.per_day&&m.per_day[x]?` (${m.per_day[x]}/day)`:""));o.value=x;sel.appendChild(o)});sel.value=def};
+  fill($("pModel"),m.player,m.default_player);fill($("rModel"),m.proposer,m.default_proposer)}catch(_){}}
+$("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode").value!=="real");$("modelPick").classList.toggle("hidden",$("mode").value!=="real");if($("mode").value==="real")loadModels();
   if($("mode").value==="real"){const b=await (await fetch("/budget")).json();
     banner(`Real mode calls the model in config.json (Gemini: free daily quota; Claude Haiku: paid, capped by max_spend_inr). One round ≈ ${b.first_round_typical} requests typical (${b.first_round_worst} worst case) for the first round, ≈${b.later_round_typical} later; “Start a new game” uses about 10 live requests. Confirm the box, then Start.`,"warn")}else banner("")};
 function tab(which){const w=which===true?"hist":which===false?"live":which;window.GK_TAB=w;document.body.dataset.tab=w;
