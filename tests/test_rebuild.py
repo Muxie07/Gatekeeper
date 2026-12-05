@@ -14,8 +14,12 @@ class Rebuild(unittest.TestCase):
         try:
             events, rows = rr.rebuild("config.gemma.json")
             self.assertEqual(rr.compare_with_real(rows, "experiments.jsonl"), [])
-            self.assertEqual(len(rows), 8)
-            self.assertTrue(all(r["decision"] == "rejected" for r in rows))
+            human = [r for r in rows if r["phase"] == "human_control"]
+            ai = [r for r in rows if r["phase"] != "human_control"]
+            self.assertEqual(len(ai), 8)
+            self.assertTrue(all(r["decision"] == "rejected" for r in ai))      # every AI-written candidate was rejected
+            self.assertEqual([r["kind"] for r in human], ["human", "human_v2", "audit"])
+            self.assertEqual([r["decision"] for r in human], ["rejected", "accepted", "kept"])
             self.assertIn("step", {e["type"] for e in events})
         finally:
             os.chdir(cwd)

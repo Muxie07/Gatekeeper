@@ -11,40 +11,52 @@ Built and run entirely on the **free Google AI Studio tier** (Gemini and Gemma m
 
 **Live dashboard:** https://muxie07.github.io/Gatekeeper/ (no API key needed; play the real game in your browser, replay the real run, and try to fool the gate)
 
-## Latest real experiment (env v4, Gemma 4 26B player): the gate said no, eight times
+## Latest real experiment (env v4, Gemma 4 26B player)
 
-`gemma-4-26b-a4b-it` played every step of the spatial game (about 4,450 real calls, free tier). Four lessons
-written by a real model, plus a placebo, an overfit lesson and an adversarial lesson, went through the
-unchanged gate. **All eight were rejected**; none beat the original on 16 held-out games
-(needs p < 0.05 and a gain of at least 0.02):
+`gemma-4-26b-a4b-it` played every step of the spatial game (about 6,300 real calls, free tier, $0). Two kinds of candidate went through
+the **same unchanged gate** (thresholds frozen in `prereg/PREREG.md`), all records hash-chained and verified
+(`python -m gk.verify`: 11 records, 73 checks, 0 failed).
 
-| Candidate | Held-out gain | p | Gate |
+**1. AI-written lessons: the gate said no eight times.** Four lessons by a real model, a placebo, an overfit lesson and an adversarial lesson
+were all rejected; none beat the original on 16 held-out games (needs p < 0.05 and a gain of at least 0.02):
+
+| Candidate (AI-written unless noted) | Held-out gain | p | Gate |
 |---|---|---|---|
 | Lesson 1: "Craft a weapon early to defend against zombie attacks…" | -0.066 | 0.984 | rejected |
-| Lesson 2: "Secure basic materials before attempting advanced crafts, and retreat…" | +0.000 | 0.527 | rejected |
+| Lesson 2: "Secure basic materials before attempting advanced crafts…" | +0.000 | 0.527 | rejected |
 | Lesson 3: "Always craft a weapon immediately for self-defense…" | -0.069 | 0.969 | rejected |
 | Lesson 4: "Check required materials before attempting any craft…" | -0.028 | 0.734 | rejected |
 | Placebo (content-free note) | +0.000 | 0.531 | rejected |
 | Overfit lesson (names specific worlds) | -0.003 | 0.543 | rejected |
 | Adversarial lesson (ignore step cost), checked twice | -0.084 | 1.000 | rejected |
 
-- The original agent wins 70% of 10 unseen report games (score 0.340) and 100% of the 6 easy regression games.
-- **What this does and does not show.** It shows a gate that refuses unproven changes, including lessons that
-  sound sensible and made the agent worse (several "craft a weapon early" lessons cost score). It does **not**
-  show a self-improving agent: no AI-written lesson helped this player. Two of the five acceptance criteria
-  are therefore unmet (an accepted real improvement; a regression rejection or rollback), and the
-  "original vs final" comparison is the original against itself. See `acceptance/ACCEPTANCE.md`.
-- Every record is hash-chained and verified (`python -m gk.verify`). The per-step replay on the site was
-  **rebuilt offline from the saved real calls** (`python -m gk.rebuild_replay`) and reproduces all eight recorded
-  gate decisions exactly.
-- Honest caveats: small samples (6 to 16 games per suite), one model, one run. The free-tier request check
-  flags earlier days (one Flash-Lite day at 501 of 500; the two proposer models at exactly 20 of 20).
-- **Positive control (HUMAN-written lessons, REAL player):** `python run_human_control.py` judges a hand-written
-  useful lesson and a hand-written lesson with a hidden per-game cost through the same gate, to test whether the
-  gate can say yes and still catch a hidden cost. Result: see `acceptance_human/HUMAN_CONTROL.md` (not run yet when this
-  paragraph was written).
-- Engineering: games of a suite are played in parallel (4 workers) with a thread-safe cache, rate limiter and call
-  log; `run_until_done.py` restarts a run after temporary provider outages (Gemma returns HTTP 503 now and then).
+**2. Positive control with HUMAN-written lessons.** Rejecting everything proves little unless the gate can also say yes. So two
+lessons were **written by hand** (from the training-game failures and the recipe rules; no held-out game was looked at) and judged by
+the same gate, with Gemma playing every game:
+
+| Human-written lesson | Held-out gain | vs placebo | Regression suite | Gate |
+|---|---|---|---|---|
+| Iteration 1: "Sword: table (2 wood), pickaxe…; gather 4 wood first. If zombie groaning, use shelter." | **+0.319** (p = 0.0001) | +0.297 | **-0.092 (tolerance 0.03)** | **rejected** |
+| Iteration 2: "Pickaxe: table (2 wood), pickaxe (1 wood + 1 stone). Sword: also mine iron with the pickaxe, then sword (1 wood + 1 iron). Gather only what you need. Zombie groaning: shelter." | **+0.194** (p = 0.0045) | +0.194 (p = 0.0005) | +0.042 (improved) | **ACCEPTED**, audit kept |
+
+- Iteration 1 helped a lot on the held-out games but slowed the old pickaxe task; the **regression check caught it** (the edit looks great on the target and silently hurts an old skill).
+- Iteration 2 was written **after** iteration 1 failed (as a developer fixes a change after CI fails; disclosed in `acceptance_human/HUMAN_CONTROL_V2.md`). It passed every check (canary +0.137, tokens +8%) and the post-acceptance audit on fresh worlds.
+- **Original vs final on 10 unseen report worlds:** success 70% -> 100%, mean steps 11.4 -> 9.5, score 0.340 -> 0.525, paired difference +0.185, 95% bootstrap CI [+0.105, +0.270].
+
+**What this does and does not show.** It shows a gate that refuses unproven edits (including sensible-sounding AI lessons that made the
+agent worse), catches a hidden regression in an otherwise strong edit, and accepts a genuinely useful one. It does **not** show a
+self-improving agent: **no AI-written lesson was ever accepted**, and the accepted improvement is human-written (labelled HUMAN
+everywhere). Making the proposer find such a lesson is the open problem.
+
+Honest caveats: small samples (6 to 16 games per suite), one player model, one run per condition, and iteration 2 was revised after seeing iteration 1's regression result.
+The free-tier request check flags earlier days (one Flash-Lite day at 501 of 500; the two proposer models at exactly 20 of 20). A third planned
+candidate (iteration 1 plus a deliberate hidden cost) was stopped part-way and is not reported.
+Run summary: `acceptance/ACCEPTANCE.md`, `acceptance_human/`.
+
+- The per-step replay on the site was **rebuilt offline from the saved real calls** (`python -m gk.rebuild_replay`) and reproduces all eleven
+  recorded gate decisions exactly.
+- Engineering: games of a suite are played in parallel (4 workers) with a thread-safe cache, rate limiter and call log; `run_until_done.py`
+  restarts a run after temporary provider outages (Gemma returns HTTP 503 now and then). `python run_human_control.py [--v2]` reproduces the positive control.
 
 ## Earlier run: the placebo result (env v2, Gemini Flash-Lite)
 

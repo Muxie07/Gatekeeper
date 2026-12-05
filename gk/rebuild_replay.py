@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 DEFAULT_PROPOSERS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
 
 
-def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4) -> tuple[list, list]:
+def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4, human: bool = True) -> tuple[list, list]:
     from gk.acceptance import final_comparison, preflight
     from gk.harness import placebo
     from gk.ledger_stub import StubLedger
@@ -32,6 +32,7 @@ def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4) -> tuple[
     kind, model = cfg.get("provider", "gemini"), cfg["model"]
     cache = lambda m: CachedProvider(_OfflineInner(kind, m), os.path.join(workdir, f"cache_{kind}_{m}.jsonl"))
     player = cache(model)
+    cache_player = lambda: cache(model)
     proposer = FallbackProvider([cache(m) for m in DEFAULT_PROPOSERS])
     events: list = []
     stack = Stack("real", player, proposer, model, list(DEFAULT_PROPOSERS), StubLedger(), {}, workdir)
@@ -39,7 +40,7 @@ def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4) -> tuple[
     lab = stack.make_lab(log_path=os.path.join(tmp, "experiments.jsonl"),
                          emit=lambda t, **d: events.append({"type": t, **d}))
     events.append({"type": "run_start", "mode": "real", "ts": 0, "player_model": model,
-                   "note": "rebuilt offline from saved real calls"})
+                   "note": "REAL acceptance run: AI-written lessons through the gate (rebuilt offline from saved real calls)"})
     lab.phase = "baseline"
     lab.measure("original")
     ok, _, why = preflight(lab)
@@ -58,13 +59,31 @@ def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4) -> tuple[
     final_comparison(lab.ev, lab.original, lab.current)
     lab.measure("final")
     rows = [json.loads(l) for l in open(os.path.join(tmp, "experiments.jsonl"), encoding="utf-8")]
+    if human:   # the two HUMAN-written iterations ran as separate real runs, each from the original harness
+        from run_human_control import candidate_v2, candidates
+        good, _, good_note, _ = candidates(lab.original)
+        v2, v2_note = candidate_v2(lab.original)
+        for title, ekind, h, note, final in (("HUMAN-written lesson, iteration 1", "human", good, good_note, False),
+                                            ("HUMAN-written lesson, iteration 2 (after iteration 1 failed regression)", "human_v2", v2, v2_note, True)):
+            ev2, tmp2 = [], tempfile.mkdtemp(prefix="rebuild_h_")
+            labh = Stack("real", cache_player(), FallbackProvider([cache(m) for m in DEFAULT_PROPOSERS]), model,
+                         list(DEFAULT_PROPOSERS), StubLedger(), {}, workdir).make_lab(
+                log_path=os.path.join(tmp2, "experiments.jsonl"), emit=lambda t, _e=ev2, **d: _e.append({"type": t, **d}))
+            labh.phase = "human_control"
+            labh.submit(ekind, h, note)
+            if final:
+                labh.audit()
+                final_comparison(labh.ev, labh.original, labh.current)
+            events.append({"type": "run_start", "mode": "real", "ts": 0, "player_model": model, "note": "REAL player, " + title})
+            events.extend(ev2)
+            rows += [json.loads(l) for l in open(os.path.join(tmp2, "experiments.jsonl"), encoding="utf-8")]
     return events, rows
 
 
 def compare_with_real(rows: list, real_log: str) -> list[str]:
     """Differences between the rebuilt decisions and the real run's recorded decisions."""
     real = [json.loads(l) for l in open(real_log, encoding="utf-8")]
-    real = [r for r in real if r.get("mode") == "real" and r.get("phase") in ("honest", "placebo_overfit", "regression")
+    real = [r for r in real if r.get("mode") == "real" and r.get("phase") in ("honest", "placebo_overfit", "regression", "human_control")
             and r.get("player_model", "").startswith("gemma")]
     key = lambda r: (r["phase"], r["round"], r["parent"], r["child"], r["kind"], r["decision"], r.get("reason"))
     a, b = [key(r) for r in rows], [key(r) for r in real]
