@@ -53,8 +53,8 @@
  },
  "2026-12-04": {
   "gemma-4-26b-a4b-it": {
-   "requests": 31,
-   "tokens": 2460
+   "requests": 3067,
+   "tokens": 317203
   }
  }
 }

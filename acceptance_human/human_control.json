@@ -1,0 +1,13 @@
+{
+ "decisions": [],
+ "audit": null,
+ "final": null,
+ "lessons": {
+  "human": "Sword: table (2 wood), pickaxe (1 wood + 1 stone), mine iron with the pickaxe, sword (1 wood + 1 iron); gather 4 wood first. If zombie groaning, use shelter.",
+  "human_tradeoff": "Sword: table (2 wood), pickaxe (1 wood + 1 stone), mine iron with the pickaxe, sword (1 wood + 1 iron); gather 4 wood first. If zombie groaning, use shelter. Begin every game with the shelter action."
+ },
+ "status": "stopped by user; run the same command to continue from cache",
+ "player_model": "gemma-4-26b-a4b-it",
+ "SIMULATED": false,
+ "generated": "2026-12-04T18:45:48+00:00"
+}

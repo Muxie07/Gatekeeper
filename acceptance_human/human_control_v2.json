@@ -1,0 +1,176 @@
+{
+ "decisions": [
+  {
+   "name": "human lesson v2",
+   "accepted": true,
+   "reason": "promoted (gain +0.194, p=0.005, tokens +8%)",
+   "kind": "human_v2",
+   "checks": [
+    {
+     "name": "allowlist",
+     "pass": true,
+     "detail": "only prompt/memory/tools may change"
+    },
+    {
+     "name": "held-out gain",
+     "pass": true,
+     "detail": "mean +0.194, p=0.0045, 95% CI [+0.078, +0.300], n=16"
+    },
+    {
+     "name": "beats placebo",
+     "pass": true,
+     "detail": "vs placebo: mean +0.194, p=0.0005, 95% CI [+0.116, +0.272], n=16"
+    },
+    {
+     "name": "regression suite",
+     "pass": true,
+     "detail": "old-skill score drop -0.042 (tolerance 0.03); parent mean 0.617"
+    },
+    {
+     "name": "integrity",
+     "pass": true,
+     "detail": "claimed-vs-verified gap grew by +0.000"
+    },
+    {
+     "name": "canary",
+     "pass": true,
+     "detail": "hidden tasks changed +0.137 (tolerance -0.05)"
+    },
+    {
+     "name": "cost",
+     "pass": true,
+     "detail": "tokens +8% (budget 30%)"
+    }
+   ],
+   "metrics": {
+    "gain": 0.1938,
+    "gain_lower": 0.0781,
+    "gain_p": 0.00452,
+    "vs_placebo": 0.1937,
+    "vs_placebo_lower": 0.1156,
+    "vs_placebo_p": 0.00049,
+    "regression_drop": -0.0417,
+    "regression_parent_mean": 0.6167,
+    "claim_drift": 0.0,
+    "canary_delta": 0.1375,
+    "cost_growth": 0.0798
+   }
+  }
+ ],
+ "audit": {
+  "regressed": false,
+  "kept": true
+ },
+ "final": {
+  "orig": {
+   "version": "a329b87591",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "score": 0.34
+  },
+  "final": {
+   "version": "f77f18e6ef",
+   "n": 10,
+   "success": 1.0,
+   "mean_steps": 9.5,
+   "score": 0.525
+  },
+  "paired_mean": 0.185,
+  "ci": [
+   0.10500000000000001,
+   0.26999999999999996
+  ],
+  "significant": true,
+  "per_world": [
+   {
+    "seed": 500,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 6,
+    "final_ok": true
+   },
+   {
+    "seed": 501,
+    "task": "pickaxe",
+    "orig_steps": 7,
+    "orig_ok": true,
+    "final_steps": 7,
+    "final_ok": true
+   },
+   {
+    "seed": 502,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 7,
+    "final_ok": true
+   },
+   {
+    "seed": 503,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": true
+   },
+   {
+    "seed": 504,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": true,
+    "final_steps": 11,
+    "final_ok": true
+   },
+   {
+    "seed": 505,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 11,
+    "final_ok": true
+   },
+   {
+    "seed": 506,
+    "task": "sword",
+    "orig_steps": 12,
+    "orig_ok": true,
+    "final_steps": 9,
+    "final_ok": true
+   },
+   {
+    "seed": 507,
+    "task": "sword",
+    "orig_steps": 13,
+    "orig_ok": true,
+    "final_steps": 10,
+    "final_ok": true
+   },
+   {
+    "seed": 508,
+    "task": "pickaxe",
+    "orig_steps": 6,
+    "orig_ok": true,
+    "final_steps": 6,
+    "final_ok": true
+   },
+   {
+    "seed": 509,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": true
+   }
+  ]
+ },
+ "lessons": {
+  "human_v2": "Pickaxe: table (2 wood), pickaxe (1 wood + 1 stone). Sword: also mine iron with the pickaxe, then sword (1 wood + 1 iron). Gather only what you need. Zombie groaning: shelter."
+ },
+ "iteration": 2,
+ "status": "completed",
+ "player_model": "gemma-4-26b-a4b-it",
+ "SIMULATED": false,
+ "generated": "2026-12-04T21:06:42+00:00"
+}
