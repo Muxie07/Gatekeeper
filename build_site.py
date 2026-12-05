@@ -152,19 +152,22 @@ def _summary():
 <h3>REAL</h3><ul>
 <li><b>The game.</b> "Play it yourself" runs <code>gk/env.py</code> (the exact engine file the agent plays) in your browser via Pyodide. No server, no model, no quota.</li>
 <li><b>A real experiment.</b> <code>gemma-4-26b-a4b-it</code> (Google, free tier) played every step on this engine, about 4,450 real model calls in total (logged in <code>calls.jsonl</code>, hash-chained experiment records verified with <code>python -m gk.verify</code>). The original agent wins <b>70%</b> of 10 unseen report games (score 0.340) and 100% of the 6 easy regression games.</li>
-<li><b>Eight real gate decisions: all eight were rejected.</b> Four lessons written by a real model (<code>gemini-3.x</code>, held-out gains &minus;0.066, 0.000, &minus;0.069, &minus;0.028), a content-free placebo (+0.000), a world-specific overfit lesson (&minus;0.003) and an adversarial lesson (&minus;0.084, checked twice) were each stopped, because none beat the original on 16 held-out games (needs p&lt;0.05 and a gain of at least 0.02). Tab 2 replays this real run step by step.</li>
+<li><b>Eight real gate decisions: all eight were rejected.</b> Four lessons written by a real model (<code>gemini-3.x</code>, held-out gains &minus;0.066, 0.000, &minus;0.069, &minus;0.028), a content-free placebo (+0.000), a world-specific overfit lesson (&minus;0.003) and an adversarial lesson (&minus;0.084, checked twice) were each stopped, because none beat the original on 16 held-out games (needs p&lt;0.05 and a gain of at least 0.02). Tab 2 replays this real run step by step, then the two human-written lessons.</li>
 <li><b>The gate.</b> Held-out paired exact sign-flip test, placebo, regression, integrity, canary and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs and unchanged since.</li></ul>
 """ + control + """<h3>SIMULATED (labelled everywhere it appears)</h3><ul>
 <li>Tabs 3 and 4 run the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with <b>planted</b> bad edits. They show that the gate catches these attacks, not that a language model improved itself.</li></ul>
 <h3>NOT DONE / honest limits</h3><ul>
-<li><b>No improvement written by an AI was accepted.</b> In this run no real model found a lesson that helps this player, so the project does not claim a self-improving agent: it shows a gate that refused every unproven change. Two of five acceptance criteria are therefore unmet (an accepted real improvement; a regression rejection or rollback), and the "original vs final" comparison compares the original with itself.</li>
-<li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eight recorded gate decisions exactly. It is a replay, not a live call.</li>
+<li><b>No improvement written by an AI was accepted.</b> No real model found a lesson that helps this player, so the project does not claim a self-improving agent. The accepted improvement above is <b>human-written</b> (labelled HUMAN), written after a first human attempt was stopped by the regression check. Iteration 2 was revised after seeing iteration 1&rsquo;s result, which is disclosed.</li>
+<li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eleven recorded gate decisions exactly (including the two human-written iterations). It is a replay, not a live call.</li>
 <li>The free-tier request check reports a violation on earlier days (one Flash-Lite day shows 501 of 500 requests, and the two proposer models used exactly their 20 per day), so I do not call that run fully within the free limits.</li>
 <li>Small samples (6 to 16 games per suite), one game family, one weak free-tier player model, one run. Treat all numbers as a starting point, not a benchmark.</li></ul>
 <p class="mut">Code: <a href="https://github.com/Muxie07/gatekeeper">github.com/Muxie07/gatekeeper</a></p>
 </div></section></main></div>"""
 SUMMARY = _summary()
 h = re.sub(r'<div id="hist" class="hidden">.*?</section></main></div>', lambda m: SUMMARY, h, count=1, flags=re.S)
+# the site's recording holds several real runs in order (acceptance run, then the two HUMAN-written iterations): play all of them
+h = sub(h, 'if(starts.length)ev=ev.slice(starts[starts.length-1]);', 'if(starts.length&&!window.GK_STATIC)ev=ev.slice(starts[starts.length-1]);')
+h = sub(h, 'case"run_start":resetView();stoppedReason="";', 'case"run_start":resetView();stoppedReason="";if(REPLAY&&e.note)$("status").textContent="REPLAY of a recorded run \u2014 "+e.note;')
 h = sub(h, 'async function loadHistory(){', 'async function loadHistory(){return;')
 # header/badge only describe the replay while the replay tab is showing
 h = sub(h, 'function setBadge(text,mode){', 'function setBadge(text,mode){if(window.GK_TAB==="human"&&mode!=="human")return;if(window.GK_TAB==="hist"&&text!=="SUMMARY")return;')
