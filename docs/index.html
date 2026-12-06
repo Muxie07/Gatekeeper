@@ -292,7 +292,13 @@ async function loadModels(){if($("pModel").options.length)return;try{const m=awa
 $("mode").onchange=async()=>{$("confirmWrap").classList.toggle("hidden",$("mode").value!=="real");$("modelPick").classList.toggle("hidden",$("mode").value!=="real");if($("mode").value==="real")loadModels();
   if($("mode").value==="real"){const b=await (await fetch("/budget")).json();
     banner(`Real mode calls the model in config.json (Gemini: free daily quota; Claude Haiku: paid, capped by max_spend_inr). One round ≈ ${b.first_round_typical} requests typical (${b.first_round_worst} worst case) for the first round, ≈${b.later_round_typical} later; “Start a new game” uses about 10 live requests. Confirm the box, then Start.`,"warn")}else banner("")};
+let curTab="",replayStarted=false,rWasPaused=false;
 function tab(which){const w=which===true?"hist":which===false?"live":which;window.GK_TAB=w;document.body.dataset.tab=w;
+  if(REPLAY){   // the recorded run starts only when tab 2 is opened, and stops while you are on another tab
+    if(curTab==="live"&&w!=="live"&&replayStarted){rWasPaused=rPaused;setRPause(true)}
+    if(w==="live"){if(!replayStarted){replayStarted=true;startReplay()}else if(curTab!=="live")setRPause(rWasPaused)}
+  }
+  curTab=w;
   ["live","human","fool","hist"].forEach(k=>$(k).classList.toggle("hidden",k!==w));$("tFool").classList.toggle("on",w==="fool");if(w==="fool"&&window.foolOpen)window.foolOpen();
   $("tLive").classList.toggle("on",w==="live");$("tHuman").classList.toggle("on",w==="human");$("tHist").classList.toggle("on",w==="hist");
   if(w==="hist"){setBadge("SUMMARY","idle")}
@@ -344,7 +350,7 @@ function playFrom(i){clearTimeout(replayTimer);replayPos=i;if(i===0){lastId=0;re
 function setRPause(on){rPaused=on;if(on)gv.pause();else gv.play();
   $("rpause").textContent=on?"▶ Resume":"⏸ Pause";$("cvPause").textContent=on?"▶ Resume":"⏸ Pause";$("gPause").textContent=on?"Play view":"Pause view"}
 $("rpause").onclick=()=>setRPause(!rPaused);$("cvPause").onclick=()=>setRPause(!rPaused);
-document.addEventListener("keydown",e=>{if(e.code==="Space"&&REPLAY&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();setRPause(!rPaused)}});
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&REPLAY&&curTab==="live"&&replayStarted&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();setRPause(!rPaused)}});
 $("restart").onclick=()=>{setRPause(false);playFrom(0)};
 
 // ---- the game world ---------------------------------------------------------------------
@@ -398,5 +404,5 @@ $("hNew").onclick=humanNew;
 document.addEventListener("keydown",k=>{if($("human").classList.contains("hidden"))return;const n=+k.key;if(n>=1&&n<=7)humanAct(ACTS[n-1])});
 
 if(new URLSearchParams(location.search).get("speed")==="instant")$("speed").value="0";
-if(REPLAY){applyReplaySpeed();startReplay();setTimeout(()=>tab("human"),0)}else{connect();refreshState();setInterval(refreshState,2500)}
+if(REPLAY){applyReplaySpeed();fetch(REPLAY).catch(()=>0);setTimeout(()=>tab("human"),0)}else{connect();refreshState();setInterval(refreshState,2500)}
 </script></body></html>
