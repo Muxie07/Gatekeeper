@@ -56,7 +56,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
   <button id="start" class="go">Start</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="stop">Stop</button>
   <button id="play" title="Play ONE new game with the current harness on a fresh world; every step is a live call in real mode">Start a new game</button>
   </span>
-  <span id="replayCtl" class="hidden"><label>speed <select id="speed"><option value="150">1×</option><option value="40">4×</option><option value="0">instant</option></select></label> <button id="restart">Restart replay</button></span>
+  <span id="replayCtl" class="hidden"><label>speed <select id="speed"><option value="150">1×</option><option value="40">4×</option><option value="0">instant</option></select></label> <button id="rpause">Pause</button> <button id="restart">Restart replay</button></span>
 </header>
 <div id="banner"></div>
 <div id="live">
@@ -302,13 +302,14 @@ async function startReplay(){
   let text;try{const r=await fetch("/replay?file="+encodeURIComponent(REPLAY));if(!r.ok)throw 0;text=await r.text()}catch(_){text=await (await fetch(REPLAY)).text()}
   let ev=parseEvents(text);const starts=ev.map((e,i)=>e.type==="run_start"?i:-1).filter(i=>i>=0);if(starts.length)ev=ev.slice(starts[starts.length-1]);
   replayEvents=ev;REPLAY_SIM=ev.some(x=>x.mode==="mock");setBadge("REPLAY (recorded"+(REPLAY_SIM?", simulated":"")+")","replay");playFrom(0)}
-let skipReq=false;
+let skipReq=false,rPaused=false;
 const GAME_EV=new Set(["episode_start","step","episode_end","proposal","decision","rollback"]);
 function playFrom(i){clearTimeout(replayTimer);replayPos=i;if(i===0){lastId=0;resetView();gv.reset()}
   const delay=+$("speed").value;
   const fin=()=>banner("REPLAY finished ("+replayEvents.length+" recorded events). Nothing was called.","warn");
   const one=()=>{const e=replayEvents[replayPos++];handle(e);if(e.type==="run_start")setBadge("REPLAY (recorded"+(e.mode==="mock"||REPLAY_SIM?", simulated":"")+")","replay");return e};
-  const tick=()=>{if(replayPos>=replayEvents.length){if(!gv.busy())return fin();replayTimer=setTimeout(tick,100);return}
+  const tick=()=>{if(rPaused){replayTimer=setTimeout(tick,100);return}
+    if(replayPos>=replayEvents.length){if(!gv.busy())return fin();replayTimer=setTimeout(tick,100);return}
     if(delay===0){while(replayPos<replayEvents.length)one();gv.fastForward();return fin()}
     if(skipReq){const toM=skipReq==="moment";skipReq=false;gv.skipGame(toM);   // skip: run events up to the next game / learning moment
       const stop=toM?["proposal","decision","rollback"]:["episode_start","proposal","decision","rollback"];
@@ -317,7 +318,9 @@ function playFrom(i){clearTimeout(replayTimer);replayPos=i;if(i===0){lastId=0;re
     if(gv.busy()){replayTimer=setTimeout(tick,60);return}       // wait for the picture to catch up
     while(replayPos<replayEvents.length&&!GAME_EV.has(one().type)){}
     replayTimer=setTimeout(tick,delay)};tick()}
-$("restart").onclick=()=>playFrom(0);
+function setRPause(on){rPaused=on;$("rpause").textContent=on?"Resume":"Pause";if(on)gv.pause();else gv.play()}
+$("rpause").onclick=()=>setRPause(!rPaused);
+$("restart").onclick=()=>{setRPause(false);playFrom(0)};
 
 // ---- the game world ---------------------------------------------------------------------
 function tagFor(S){if(!S)return el("span","mut","–");if(S.mode==="human")return el("span","badge b-human","HUMAN");
