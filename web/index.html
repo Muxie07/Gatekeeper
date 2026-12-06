@@ -61,7 +61,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
 <div id="banner"></div>
 <div id="live">
 <main style="padding-bottom:0"><section class="card wide" id="worldCard"><h2>MiniCraft world — what the agent is doing right now</h2>
-<div class="world"><div><canvas id="world" width="960" height="540" aria-label="MiniCraft game world"></canvas>
+<div class="world"><div style="position:relative"><canvas id="world" width="960" height="540" aria-label="MiniCraft game world"></canvas><button id="cvPause" class="hidden" style="position:absolute;top:10px;right:10px;font-size:16px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 8px #0008">⏸ Pause</button>
 <div class="gctl"><button id="gPause">Pause view</button><button id="gStep">Step ▸</button><button id="gSkip" title="Jump to the next game">Next game ⏭</button><button id="gMoment" title="Jump to the next lesson, gate decision or rollback">Next lesson / decision ⏭⏭</button>
 <label>speed <select id="gSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
 <label id="gFollowWrap"><input id="gFollow" type="checkbox" checked> follow live</label><span id="gInfo" class="mut mono"></span></div></div>
@@ -297,7 +297,7 @@ async function loadHistory(){
 let replayEvents=[],replayTimer=null,replayPos=0;
 function parseEvents(text){text=text.trim();try{const j=JSON.parse(text);return Array.isArray(j)?j:(j.events||[])}catch(_){return text.split("\n").filter(Boolean).map(l=>JSON.parse(l))}}
 async function startReplay(){
-  $("controls").classList.add("hidden");$("replayCtl").classList.remove("hidden");$("status").textContent="REPLAY of a recorded run — nothing here is live";
+  $("controls").classList.add("hidden");$("replayCtl").classList.remove("hidden");$("cvPause").classList.remove("hidden");$("status").textContent="REPLAY of a recorded run — nothing here is live";
   setBadge("REPLAY (recorded)","replay");banner("REPLAY: this page is playing back a recorded run. No model is being called.","warn");renderQuota(null);
   let text;try{const r=await fetch("/replay?file="+encodeURIComponent(REPLAY));if(!r.ok)throw 0;text=await r.text()}catch(_){text=await (await fetch(REPLAY)).text()}
   let ev=parseEvents(text);const starts=ev.map((e,i)=>e.type==="run_start"?i:-1).filter(i=>i>=0);if(starts.length)ev=ev.slice(starts[starts.length-1]);
@@ -318,8 +318,10 @@ function playFrom(i){clearTimeout(replayTimer);replayPos=i;if(i===0){lastId=0;re
     if(gv.busy()){replayTimer=setTimeout(tick,60);return}       // wait for the picture to catch up
     while(replayPos<replayEvents.length&&!GAME_EV.has(one().type)){}
     replayTimer=setTimeout(tick,delay)};tick()}
-function setRPause(on){rPaused=on;$("rpause").textContent=on?"Resume":"Pause";if(on)gv.pause();else gv.play()}
-$("rpause").onclick=()=>setRPause(!rPaused);
+function setRPause(on){rPaused=on;if(on)gv.pause();else gv.play();
+  $("rpause").textContent=on?"▶ Resume":"⏸ Pause";$("cvPause").textContent=on?"▶ Resume":"⏸ Pause";$("gPause").textContent=on?"Play view":"Pause view"}
+$("rpause").onclick=()=>setRPause(!rPaused);$("cvPause").onclick=()=>setRPause(!rPaused);
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&REPLAY&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();setRPause(!rPaused)}});
 $("restart").onclick=()=>{setRPause(false);playFrom(0)};
 
 // ---- the game world ---------------------------------------------------------------------
@@ -341,7 +343,7 @@ function showSide(S,ev,phase){
   const D=window.gv&&window.gv.D;row("Engine",`decision ${S.step||0}/${S.max_steps||14} · tick ${D?D.tick:0}`+(D&&D.player?` · at (${D.player.join(", ")})`:"")+(ev&&ev.call_id?" · call "+ev.call_id:""),"mono mut");
 }
 const gv=new GameView($("world"),{context:REPLAY?"replay":"live",onShow:showSide});window.gv=gv;
-$("gPause").onclick=()=>{if(gv.paused){gv.play();$("gPause").textContent="Pause view"}else{gv.pause();$("gPause").textContent="Play view"}};
+$("gPause").onclick=()=>{if(REPLAY){setRPause(!rPaused);return}if(gv.paused){gv.play();$("gPause").textContent="Pause view"}else{gv.pause();$("gPause").textContent="Play view"}};
 $("gStep").onclick=()=>{gv.stepOnce();$("gPause").textContent="Play view"};
 $("gSkip").onclick=()=>{if(REPLAY)skipReq="game";else gv.skipGame(false)};
 $("gMoment").onclick=()=>{if(REPLAY)skipReq="moment";else gv.skipGame(true)};
