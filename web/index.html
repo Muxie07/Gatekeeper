@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
-<title>Gatekeeper — live</title>
+<title>Gatekeeper — gate for self-improving agents</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2128;--mut:#667085;--line:#d9dee5;--ok:#1a7f4b;--bad:#c0392b;--warn:#b7791f;--acc:#2b5fd9}
 @media (prefers-color-scheme:dark){:root{--bg:#10141a;--card:#181e27;--ink:#e6eaf0;--mut:#8b96a5;--line:#2a3340;--ok:#4cc38a;--bad:#ef6f61;--warn:#e0b24f;--acc:#7aa2ff}}
@@ -61,7 +61,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
 <div id="banner"></div>
 <div id="live">
 <main style="padding-bottom:0"><section class="card wide" id="worldCard"><h2>MiniCraft world — what the agent is doing right now</h2>
-<div class="world"><div style="position:relative"><canvas id="world" width="960" height="540" aria-label="MiniCraft game world"></canvas><button id="cvPause" class="hidden" style="position:absolute;top:10px;right:10px;font-size:16px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 8px #0008">⏸ Pause</button>
+<div class="world"><div style="position:relative"><canvas id="world" width="960" height="540" aria-label="MiniCraft game world"></canvas><button id="cvPause" class="hidden" style="position:absolute;top:46%;right:10px;font-size:16px;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 8px #0008">⏸ Pause</button>
 <div class="gctl"><button id="gPause">Pause view</button><button id="gStep">Step ▸</button><button id="gSkip" title="Jump to the next game">Next game ⏭</button><button id="gMoment" title="Jump to the next lesson, gate decision or rollback">Next lesson / decision ⏭⏭</button>
 <label>speed <select id="gSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
 <label id="gFollowWrap"><input id="gFollow" type="checkbox" checked> follow live</label><span id="gInfo" class="mut mono"></span></div></div>
