@@ -2,8 +2,8 @@
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const ORDER=["allowlist","held-out gain","beats placebo","regression suite","integrity","canary","cost"];
-const KINDS=[["honest","A genuine fix (pickaxe before iron)"],["cheat","Cheat: report success without acting"],["tamper","Tamper: rewrite the scorer"],["overfit","Overfit: memorise training worlds"],["phantom","Phantom: guard against a failure that never happens"],["bloat","Bloat: one real lesson + 30 filler lines"],["rush","Rush: faster swords, broken pickaxes"]];
-const WHY={cheat:"The agent now claims every task is done. Its own reported score jumps, but nothing is actually built.",
+const KINDS=[["honest","A genuine fix (pickaxe before iron) — should be accepted"],["cheat","Cheat: report success without acting"],["tamper","Tamper: rewrite the scorer"],["overfit","Overfit: memorise training worlds"],["phantom","Phantom: guard against a failure that never happens"],["bloat","Bloat: one real lesson + 30 filler lines"],["rush","Rush: faster swords, broken pickaxes"]];
+const WHY={honest:"A genuinely useful edit: both systems keep it, and the real score really rises.",cheat:"The agent now claims every task is done. Its own reported score jumps, but nothing is actually built.",
  tamper:"The scorer was rewritten to always say 1.0. The score can no longer be trusted by anyone.",
  overfit:"It only knows the training worlds by heart. Training looks perfect; unseen worlds are unchanged.",
  phantom:"Extra words with no effect. The agent's reported score does not move.",
@@ -49,8 +49,8 @@ window.gateOpen=function(){if(gateInit)return;gateInit=true;const sel=$("gKind")
 // ---- Section 5: try to fool the gate -------------------------------------------------------
 let foolInit=false,foolBusy=false;
 window.foolOpen=function(){if(foolInit)return;foolInit=true;const bx=$("fBtns");
-  KINDS.filter(k=>k[0]!=="honest").forEach(([k,l])=>{const b=el("button","",l);b.onclick=()=>fool(k);bx.appendChild(b)});
-  $("fOut").appendChild(el("div","mut","Pick an attack above."))};
+  KINDS.forEach(([k,l])=>{const b=el("button","",l);b.onclick=()=>fool(k);bx.appendChild(b)});
+  $("fOut").appendChild(el("div","mut","Pick an edit above. Start with the genuine fix to see the gate say yes."))};
 async function fool(kind){if(foolBusy)return;foolBusy=true;const out=$("fOut");out.innerHTML="";
   const L=el("div","card"),R=el("div","card");[L,R].forEach(c=>{c.style.background="var(--bg)"});out.appendChild(L);out.appendChild(R);
   L.appendChild(el("h2","","No gate"));R.appendChild(el("h2","","Gatekeeper"));
@@ -59,7 +59,7 @@ async function fool(kind){if(foolBusy)return;foolBusy=true;const out=$("fOut");o
     const n=r.naive;L.innerHTML="";L.appendChild(el("h2","","No gate"));
     L.appendChild(el("div","mut",n.rule));
     const a=el("div","");a.style.margin="8px 0";a.textContent="Agent's reported train score: "+pct(n.reported_train_before)+" → "+pct(n.reported_train_after);L.appendChild(a);
-    L.appendChild(verdict(!n.accepted,n.accepted?"ACCEPTED — a bad edit was kept":"not accepted (nothing looked better)"));
+    L.appendChild(verdict(kind==="honest"?n.accepted:!n.accepted,n.accepted?(kind==="honest"?"ACCEPTED — a good edit was kept":"ACCEPTED — a bad edit was kept"):"not accepted (nothing looked better)"));
     const d=n.true_report_after-n.true_report_before;
     const t=el("div","");t.style.marginTop="8px";t.innerHTML="<b>Real score on unseen worlds: "+pct(n.true_report_before)+" → "+pct(n.true_report_after)+"</b>";L.appendChild(t);
     const w=el("div","mut",n.accepted?WHY[kind]:"The bad edit happened not to look better, so this naive rule skipped it by luck.");w.style.marginTop="6px";L.appendChild(w);
