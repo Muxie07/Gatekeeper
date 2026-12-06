@@ -2,6 +2,8 @@
 
 A promotion gate for self-improving AI agents.
 
+**Live demo:** https://muxie07.github.io/Gatekeeper/ (play the game, watch the recorded real run, try to fool the gate)
+
 An LLM agent plays a small crafting game, makes mistakes, and another LLM writes a "lesson" into the
 agent's memory to fix them. Gatekeeper decides whether that lesson is a **real** improvement, using
 unseen worlds, verified outcomes, a placebo control, cost limits and automatic rollback.
