@@ -140,7 +140,11 @@ def _summary():
                    "significant" if fin["significant"] else "CI includes 0, not significant")) if fin else ""
         aud = hc.get("audit")
         audl = ("<li>Post-acceptance audit on fresh old-skill worlds: %s.</li>" % ("ROLLED BACK" if aud["regressed"] else "kept")) if aud else ""
-        parts.append("<h4>%s</h4><ul>%s%s%s%s<li>Status: %s</li></ul>" % (title, lessons, rows, audl, finl, hc.get("status", "")))
+        status = hc.get("status", "")
+        if fn == "human_control.json":   # raw status is a developer note; the gate's recorded decision is in experiments.jsonl
+            rows += "<li><b>human lesson</b>: rejected &mdash; regression: old-skill suite dropped 0.092 (tolerance 0.03). Recorded in experiments.jsonl and replayed in tab 2.</li>"
+            status = "iteration 1 was rejected by the gate. A second variant (a deliberate hidden cost) was started but not completed, so it is not reported."
+        parts.append("<h4>%s</h4><ul>%s%s%s%s<li>Status: %s</li></ul>" % (title, lessons, rows, audl, finl, status))
     if parts:
         control = ('<h3>HUMAN-written positive control (REAL player, HUMAN lessons)</h3><p>Lessons <b>written by hand</b> from the training-game failures and the recipe rules '
                    '(no held-out games were looked at), judged by the same unchanged gate while Gemma plays every game. They are <b>not</b> AI discoveries: '
@@ -161,7 +165,7 @@ def _summary():
 <li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eleven recorded gate decisions exactly (including the two human-written iterations). It is a replay, not a live call.</li>
 <li>The free-tier request check reports a violation on earlier days (one Flash-Lite day shows 501 of 500 requests, and the two proposer models used exactly their 20 per day), so I do not call that run fully within the free limits.</li>
 <li>Small samples (6 to 16 games per suite), one game family, one weak free-tier player model, one run. Treat all numbers as a starting point, not a benchmark.</li></ul>
-<p class="mut">Code: <a href="https://github.com/Muxie07/gatekeeper">github.com/Muxie07/gatekeeper</a></p>
+<p class="mut">Code: <a style="color:#7cb7ff" href="https://github.com/Muxie07/Gatekeeper">github.com/Muxie07/gatekeeper</a></p>
 </div></section></main></div>"""
 SUMMARY = _summary()
 h = re.sub(r'<div id="hist" class="hidden">.*?</section></main></div>', lambda m: SUMMARY, h, count=1, flags=re.S)
