@@ -182,7 +182,7 @@ h = sub(h, 'else if(w==="human"){setBadge("HUMAN', 'else if(w==="fool"){setBadge
 h = sub(h, 'if(window.GK_TAB==="hist"&&text!=="SUMMARY")return;', 'if(window.GK_TAB==="hist"&&text!=="SUMMARY")return;if((window.GK_TAB==="fool")&&mode!=="mock")return;')
 h = sub(h, '<head>', '<head><link rel="icon" href="data:,">')
 # play yourself is the default tab
-h = sub(h, 'if(REPLAY){startReplay()}else', 'if(REPLAY){startReplay();setTimeout(()=>tab("human"),0)}else')
+h = sub(h, 'if(REPLAY){applyReplaySpeed();startReplay()}else', 'if(REPLAY){applyReplaySpeed();startReplay();setTimeout(()=>tab("human"),0)}else')
 h = sub(h, '<title>', '<title>') if '<title>' in h else h
 wr("index.html", h)
 
