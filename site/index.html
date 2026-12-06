@@ -320,7 +320,7 @@ async function loadHistory(){return;
 let replayEvents=[],replayTimer=null,replayPos=0;
 function parseEvents(text){text=text.trim();try{const j=JSON.parse(text);return Array.isArray(j)?j:(j.events||[])}catch(_){return text.split("\n").filter(Boolean).map(l=>JSON.parse(l))}}
 async function startReplay(){
-  $("controls").classList.add("hidden");$("replayCtl").classList.remove("hidden");$("cvPause").classList.remove("hidden");$("status").textContent="REPLAY of a recorded run — nothing here is live";
+  $("controls").classList.add("hidden");$("replayCtl").classList.remove("hidden");$("gSpeed").parentElement.style.display="none";$("cvPause").classList.remove("hidden");$("status").textContent="REPLAY of a recorded run — nothing here is live";
   setBadge("REPLAY (recorded)","replay");banner("REPLAY: this page is playing back a recorded run. No model is being called.","warn");renderQuota(null);
   let text;try{const r=await fetch("/replay?file="+encodeURIComponent(REPLAY));if(!r.ok)throw 0;text=await r.text()}catch(_){text=await (await fetch(REPLAY)).text()}
   let ev=parseEvents(text);const starts=ev.map((e,i)=>e.type==="run_start"?i:-1).filter(i=>i>=0);if(starts.length&&!window.GK_STATIC)ev=ev.slice(starts[starts.length-1]);
@@ -328,19 +328,19 @@ async function startReplay(){
 let skipReq=false,rPaused=false;
 const GAME_EV=new Set(["episode_start","step","episode_end","proposal","decision","rollback"]);
 function playFrom(i){clearTimeout(replayTimer);replayPos=i;if(i===0){lastId=0;resetView();gv.reset()}
-  const delay=+$("speed").value;
+  const D=()=>+$("speed").value;
   const fin=()=>banner("REPLAY finished ("+replayEvents.length+" recorded events). Nothing was called.","warn");
   const one=()=>{const e=replayEvents[replayPos++];handle(e);if(e.type==="run_start")setBadge("REPLAY (recorded"+(e.mode==="mock"||REPLAY_SIM?", simulated":"")+")","replay");return e};
   const tick=()=>{if(rPaused){replayTimer=setTimeout(tick,100);return}
     if(replayPos>=replayEvents.length){if(!gv.busy())return fin();replayTimer=setTimeout(tick,100);return}
-    if(delay===0){while(replayPos<replayEvents.length)one();gv.fastForward();return fin()}
+    if(D()===0){while(replayPos<replayEvents.length)one();gv.fastForward();return fin()}
     if(skipReq){const toM=skipReq==="moment";skipReq=false;gv.skipGame(toM);   // skip: run events up to the next game / learning moment
       const stop=toM?["proposal","decision","rollback"]:["episode_start","proposal","decision","rollback"];
       while(replayPos<replayEvents.length){const nx=replayEvents[replayPos];if(stop.includes(nx.type))break;one()}
       gv.skipGame(toM);replayTimer=setTimeout(tick,0);return}
     if(gv.busy()){replayTimer=setTimeout(tick,60);return}       // wait for the picture to catch up
     while(replayPos<replayEvents.length&&!GAME_EV.has(one().type)){}
-    replayTimer=setTimeout(tick,delay)};tick()}
+    replayTimer=setTimeout(tick,D())};tick()}
 function setRPause(on){rPaused=on;if(on)gv.pause();else gv.play();
   $("rpause").textContent=on?"▶ Resume":"⏸ Pause";$("cvPause").textContent=on?"▶ Resume":"⏸ Pause";$("gPause").textContent=on?"Play view":"Pause view"}
 $("rpause").onclick=()=>setRPause(!rPaused);$("cvPause").onclick=()=>setRPause(!rPaused);
@@ -371,6 +371,9 @@ $("gStep").onclick=()=>{gv.stepOnce();$("gPause").textContent="Play view"};
 $("gSkip").onclick=()=>{if(REPLAY)skipReq="game";else gv.skipGame(false)};
 $("gMoment").onclick=()=>{if(REPLAY)skipReq="moment";else gv.skipGame(true)};
 $("gSpeed").onchange=()=>gv.setSpeed(+$("gSpeed").value);
+// in the replay the one speed control is the header one: it drives both the event pace and the game picture
+function applyReplaySpeed(){const v=+$("speed").value,m=v===0?8:v===40?4:1;gv.setSpeed(m);$("gSpeed").value=String(m)}
+$("speed").onchange=applyReplaySpeed;
 $("gFollow").onchange=()=>{gv.follow=$("gFollow").checked};
 if(REPLAY)$("gFollowWrap").classList.add("hidden");
 setInterval(()=>{const S=gv.S;$("gInfo").textContent=S?`showing step ${S.step} of ${S.suite} world ${S.seed} · ${gv.queue.length} queued`:""},400);
@@ -395,5 +398,5 @@ $("hNew").onclick=humanNew;
 document.addEventListener("keydown",k=>{if($("human").classList.contains("hidden"))return;const n=+k.key;if(n>=1&&n<=7)humanAct(ACTS[n-1])});
 
 if(new URLSearchParams(location.search).get("speed")==="instant")$("speed").value="0";
-if(REPLAY){startReplay();setTimeout(()=>tab("human"),0)}else{connect();refreshState();setInterval(refreshState,2500)}
+if(REPLAY){applyReplaySpeed();startReplay();setTimeout(()=>tab("human"),0)}else{connect();refreshState();setInterval(refreshState,2500)}
 </script></body></html>
