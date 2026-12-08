@@ -58,6 +58,31 @@ Run summary: `acceptance/ACCEPTANCE.md`, `acceptance_human/`.
 - Engineering: games of a suite are played in parallel (4 workers) with a thread-safe cache, rate limiter and call log; `run_until_done.py`
   restarts a run after temporary provider outages (Gemma returns HTTP 503 now and then). `python run_human_control.py [--v2]` reproduces the positive control.
 
+## How much noise is in these numbers (no API calls)
+
+`python analyze_power.py` reads the recorded decisions and reports, for each one, the paired
+difference on the 16 held-out worlds and its minimum detectable effect (80% power, 5% level).
+
+| | value |
+|---|---|
+| Spread of paired per-world differences (sd) | 0.13 to 0.25 |
+| Smallest true gain 16 worlds reliably detect (median MDE) | about **0.12** |
+| Same with 32 worlds | about 0.08 |
+| Gains actually seen: AI lessons / human v1 / human v2 | -0.08 to 0.00 / +0.32 / +0.19 |
+
+So the AI lessons were not narrowly missed: all four were at or below zero, well under what the
+test can resolve. The two accepted-scale gains (human) are above it. Smaller real effects (under
+about 0.1) could exist and go undetected; more held-out worlds is the free fix, at the cost of quota.
+
+**What one check alone prevented (real data).** Human iteration 1 passed held-out (+0.319,
+p = 0.0001) and the placebo. A gate without the regression suite would have promoted it and
+quietly lost 0.092 on the old pickaxe task. The simulated red team below shows the same for
+each planted attack.
+
+**Reproduce.** No API key needed: `python -m unittest discover -s tests` (154 tests, standard
+library only) and `python -m gk.verify` (re-hashes the experiment chain and recomputes every
+statistic from the logged calls: 11 records, 73 checks).
+
 ## Earlier run: the placebo result (env v2, Gemini Flash-Lite)
 
 A self-improvement loop that accepts any lesson that raises the score would have kept two

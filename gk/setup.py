@@ -109,7 +109,7 @@ GEMINI_LIMITS["gemma-4-31b-it"] = GEMINI_LIMITS["gemma-4-26b-a4b-it"] = (28, 140
 
 def model_choices(config_path: str = "config.json") -> dict:
     """What the page may offer in its model pickers: only models the config's allowlist permits."""
-    with open(config_path, encoding="utf-8") as f:
+    with open(config_path, encoding="utf-8-sig") as f:   # tolerate a Windows BOM
         cfg = json.load(f)
     allowed = list(allowlist_for(cfg))
     default_prop = ((cfg.get("proposer", {}).get("models") or [{}])[0].get("model") if cfg.get("proposer", {}).get("models")
@@ -122,7 +122,7 @@ def model_choices(config_path: str = "config.json") -> dict:
 
 def make_real(config_path: str = "config.json", workdir: str = ".", calllog: CallLog | None = None,
               player_model: str | None = None, proposer_model: str | None = None) -> Stack:
-    cfg = json.load(open(config_path))
+    cfg = json.load(open(config_path, encoding="utf-8-sig"))
     if player_model and player_model != cfg["model"]:       # the person picked a different player in the page
         ch = model_choices(config_path)
         if player_model not in ch["player"]:
