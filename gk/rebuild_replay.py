@@ -70,10 +70,12 @@ def rebuild(cfg_path: str, workdir: str = ".", honest_rounds: int = 4, human: bo
                          list(DEFAULT_PROPOSERS), StubLedger(), {}, workdir).make_lab(
                 log_path=os.path.join(tmp2, "experiments.jsonl"), emit=lambda t, _e=ev2, **d: _e.append({"type": t, **d}))
             labh.phase = "human_control"
+            labh.measure("original", labh.original)
             labh.submit(ekind, h, note)
             if final:
                 labh.audit()
                 final_comparison(labh.ev, labh.original, labh.current)
+                labh.measure("final")
             events.append({"type": "run_start", "mode": "real", "ts": 0, "player_model": model, "note": "REAL player, " + title})
             events.extend(ev2)
             rows += [json.loads(l) for l in open(os.path.join(tmp2, "experiments.jsonl"), encoding="utf-8")]
