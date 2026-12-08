@@ -2,7 +2,7 @@
 import os, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from gk.setup import make_real, model_choices  # noqa: E402
-CFG = os.path.join(os.path.dirname(__file__), "..", "config.json")
+CFG = os.path.join(os.path.dirname(__file__), "..", "config.example.json")   # tracked; config.json is git-ignored
 
 class PickTests(unittest.TestCase):
     def test_choices_and_override(self):
