@@ -362,7 +362,7 @@
       const m = modeInfo(S && S.mode, this.context, dec && dec.cached, dec && dec.latency, S && S.model);
       g.font = "800 13px system-ui,Segoe UI,sans-serif"; const mw = g.measureText(m.t).width + 22;
       g.fillStyle = "rgba(14,17,22,.78)"; rr(g, 10, 10, mw + 6, 30, 15); g.fill(); g.fillStyle = m.c; rr(g, 13, 13, mw, 24, 12); g.fill(); g.fillStyle = "#10141a"; g.fillText(m.t, 24, 30);
-      if (!S || !D) { txt(g, "Press “Start a new game” to watch the AI, or open “Play yourself”.", VW / 2, VH / 2, 18, "#e6eaf0", "center"); return; }
+      if (!S || !D) { txt(g, window.GK_STATIC ? "Loading the game engine…" : "Press “Start a new game” to watch the AI, or open “Play yourself”.", VW / 2, VH / 2, 18, "#e6eaf0", "center"); return; }
       // objective panel (top right)
       const need = S.needed || [], py = 10, ph = 46 + Math.max(1, need.length) * 18;
       g.font = "600 12px system-ui,Segoe UI,sans-serif";

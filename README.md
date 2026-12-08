@@ -2,7 +2,7 @@
 
 A promotion gate for self-improving AI agents.
 
-**Live demo:** https://muxie07.github.io/Gatekeeper/ (play the game, watch the recorded real run, try to fool the gate)
+**Live demo:** https://muxie07.github.io/Gatekeeper/ (play the game, watch the recorded real run, see the gate accept a good edit and catch bad ones)
 
 An LLM agent plays a small crafting game, makes mistakes, and another LLM writes a "lesson" into the
 agent's memory to fix them. Gatekeeper decides whether that lesson is a **real** improvement, using
@@ -11,11 +11,9 @@ The game is only a testbed; the gate is the project.
 
 Built and run entirely on the **free Google AI Studio tier** (Gemini and Gemma models, $0 spent).
 
-**Live dashboard:** https://muxie07.github.io/Gatekeeper/ (no API key needed; play the real game in your browser, replay the real run, and try to fool the gate)
-
 ## Latest real experiment (env v4, Gemma 4 26B player)
 
-`gemma-4-26b-a4b-it` played every step of the spatial game (about 6,300 real calls, free tier, $0). Two kinds of candidate went through
+`gemma-4-26b-a4b-it` played every step of the spatial game (about 4,800 real calls, free tier, $0). Two kinds of candidate went through
 the **same unchanged gate** (thresholds frozen in `prereg/PREREG.md`), all records hash-chained and verified
 (`python -m gk.verify`: 11 records, 73 checks, 0 failed).
 
@@ -150,7 +148,7 @@ gk/loop.py        naive / held-out-only / gated simulated loops
 run_demo.py       simulated experiment -> results.json + dashboard
 run_real_loop.py  real loop: Gemini plays + proposes, gate decides
 analyze_real.py   cache-only replay -> real_analysis.json
-tests/            29 tests (gate, placebo, rollback, cache, quota, retries, fallback, fake transport)
+tests/            154 tests (gate, placebo, rollback, cache, quota, retries, parallel runs, replay rebuild)
 ```
 
 ## Run
@@ -170,8 +168,8 @@ rate-limit page and set `rpm` / `rpd` in the config. Daily quotas reset at midni
 
 ## Limitations
 
-- 10 held-out worlds per comparison (free-tier quota), so real-model effects under ~0.05 are not detectable.
-- One player model, one small game. Results may not transfer to other models or tasks.
+- 16 held-out worlds per comparison (free-tier quota), so small real-model effects are not detectable.
+- One player model, one small game, one run. The only accepted lesson is human-written. Results may not transfer to other models or tasks.
 - The placebo explains most, not provably all, of the lesson's gain.
 - The simulation shows the gate catches *these planted* exploits, not every exploit.
 
