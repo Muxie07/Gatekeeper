@@ -322,6 +322,57 @@ class GroqProvider(Provider):
                           model_version=str(data.get("model", "")), response_id=str(data.get("id", "")))
 
 
+class OllamaProvider(Provider):
+    """A model running locally in Ollama (http://127.0.0.1:11434). Free: nothing leaves the computer.
+    temperature 0 and a fixed seed so a replay of the same prompt gives the same answer."""
+    name = "ollama"
+
+    def __init__(self, model: str, host: str | None = None, timeout: int = 600, opener=urllib.request.urlopen):
+        self.model, self.timeout, self.opener = model, timeout, opener
+        self.host = (host or os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
+        if not self.host.startswith("http"):
+            self.host = "http://" + self.host
+
+    def available(self) -> tuple[bool, str]:
+        """(running, message): is Ollama up and is this model pulled?"""
+        try:
+            with self.opener(urllib.request.Request(self.host + "/api/tags"), timeout=5) as r:
+                names = [m.get("name", "") for m in json.load(r).get("models", [])]
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            return False, f"Ollama is not reachable at {self.host} ({e}). Start the Ollama app, then run again."
+        want = self.model if ":" in self.model else self.model + ":latest"
+        if want not in names and self.model not in names:
+            return False, f"Ollama model {self.model!r} is not pulled. Run:  ollama pull {self.model}"
+        return True, "ok"
+
+    def complete(self, prompt, system="", max_tokens=256):
+        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        body = {"model": self.model, "messages": msgs, "stream": False,
+                "options": {"temperature": 0, "seed": 0, "num_predict": max(32, max_tokens)}}
+        req = urllib.request.Request(self.host + "/api/chat", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        t0 = time.time()
+        try:
+            with self.opener(req, timeout=self.timeout) as r:
+                data = json.load(r)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
+            if e.code >= 500:
+                raise TransientError(f"HTTP {e.code} from Ollama (temporary): {detail}") from e
+            raise RuntimeError(f"Ollama HTTP {e.code}: {detail}") from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            raise TransientError(f"network problem: Ollama not answering ({e})") from e
+        text = (data.get("message") or {}).get("content") or ""
+        return Completion(text, data.get("prompt_eval_count", 0), data.get("eval_count", 0),
+                          latency_ms=int((time.time() - t0) * 1000), http_status=200,
+                          model_version=str(data.get("model", self.model)), response_id="")
+
+
+def safe_model_name(model: str) -> str:
+    """Model name usable in a Windows file name (Ollama tags contain ':')."""
+    return "".join(c if c.isalnum() or c in "-._" else "-" for c in str(model))
+
+
 class _FileLock:
     """Tiny cross-process lock (works on Windows and Linux): exclusive create of <path>.lock.
     A lock left behind by a crashed process is treated as stale after 10 seconds."""
@@ -703,6 +754,8 @@ def allowlist_for(cfg: dict) -> tuple:
         if extra:
             raise ValueError(f"allowed_models {extra} are not approved for {kind} {list(base)}; refusing.")
         return tuple(req) if req else base
+    if kind == "ollama":   # runs on this computer: free, any locally pulled model
+        return tuple(dict.fromkeys([cfg["model"]] + list(cfg.get("allowed_models") or [])))
     if kind == "groq":
         req = cfg.get("allowed_models")
         extra = [m for m in (req or []) if m not in GROQ_FREE]
@@ -748,6 +801,13 @@ def build_provider(cfg: dict, workdir: str = ".", ledger: "Ledger | None" = None
             raise ValueError(f"model {cfg['model']!r} is not approved for paid use {list(allowed)}; refusing.")
         inner = (AnthropicProvider(cfg["model"]) if kind == "anthropic"
                  else OpenAIProvider(cfg["model"], reasoning=cfg.get("reasoning", "none")))
+    elif kind == "ollama":
+        check_spend_cap(cfg)
+        inner = OllamaProvider(cfg["model"], cfg.get("host"))
+        if cfg.get("preflight", True):
+            ok, msg = inner.available()
+            if not ok:
+                raise RuntimeError("STOP: " + msg)
     elif kind == "mock":
         inner = MockProvider(lambda p: "collect wood", cfg.get("model", "mock"))
     else:
@@ -758,7 +818,7 @@ def build_provider(cfg: dict, workdir: str = ".", ledger: "Ledger | None" = None
         inner = SpendProvider(inner, SpendMeter(os.path.join(workdir, "spend_ledger.json"),
                                                 cfg["max_spend_inr"], cfg.get("usd_inr", DEFAULT_USD_INR)))
     limiter = RateLimiter(cfg.get("rpm", 15), cfg.get("rpd", 500),
-                          os.path.join(workdir, f"quota_{kind}_{cfg['model']}.json"))
+                          os.path.join(workdir, f"quota_{kind}_{safe_model_name(cfg['model'])}.json"))
     retries = cfg.get("retries", 20 if str(cfg["model"]).startswith("gemma") else 3)  # Gemma: single requests 503 for minutes; others keep going
     return CachedProvider(LimitedProvider(inner, limiter, retries=retries),
-                          os.path.join(workdir, f"cache_{kind}_{cfg['model']}.jsonl"))
+                          os.path.join(workdir, f"cache_{kind}_{safe_model_name(cfg['model'])}.jsonl"))

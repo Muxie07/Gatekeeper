@@ -378,6 +378,11 @@ def key_name(config_path: str = "config.json") -> str:
 def _has_key(config_path: str = "config.json") -> bool:
     from gk.dotenv import load_dotenv
     load_dotenv()
+    try:
+        if json.load(open(config_path, encoding="utf-8-sig")).get("provider") == "ollama":
+            return True    # a local model needs no key
+    except (FileNotFoundError, ValueError):
+        pass
     return bool(os.environ.get(key_name(config_path)))
 
 

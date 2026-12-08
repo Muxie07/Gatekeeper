@@ -148,9 +148,10 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--v2", action="store_true", help="iteration 2: the revised hand-written lesson only")
     ap.add_argument("--yes", action="store_true", help="REAL run (free tier, Rs 0 unless the config is a paid model)")
+    ap.add_argument("--tag", default="", help="suffix for the report files, e.g. _ollama for a second player model")
     a = ap.parse_args()
     from gk.providers import QuotaExhausted, RateLimitError, TransientError, allowlist_for, check_spend_cap
-    cfg = json.load(open(a.config, encoding="utf-8"))
+    cfg = json.load(open(a.config, encoding="utf-8-sig"))
     check_spend_cap(cfg)
     if cfg["model"] not in allowlist_for(cfg):
         sys.exit(f"model {cfg['model']} is not on the allowlist")
@@ -185,7 +186,7 @@ def main() -> None:
         sys.exit(f"STOP: free quota used up ({used_up}). {resume_hint()}")
     lab = stack.make_lab(log_path="experiments.jsonl", emit=printer)
     print(f"Playing {enable_parallel(lab.ev, a.workers)} game(s) at a time; the shared limiter keeps requests within the limit.")
-    tag = "_v2" if a.v2 else ""
+    tag = ("_v2" if a.v2 else "") + a.tag
     res, status = ({"decisions": [], "audit": None, "final": None, "lessons": {"human_v2": GOOD_V2}, "iteration": 2} if a.v2 else
                    {"decisions": [], "audit": None, "final": None, "lessons": dict(zip(("human", "human_tradeoff"), candidates(Harness.initial())[2:]))}), "completed"
     try:
