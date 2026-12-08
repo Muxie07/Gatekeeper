@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from .calllog import CallLog, LoggedProvider
 from .lab import Lab
 from .mock import mock_player, mock_proposer
-from .providers import (DEFAULT_ALLOWED, PAID_PROVIDERS, SpendMeter, DEFAULT_USD_INR, allowlist_for, check_spend_cap, free_tier_allowlist, FallbackProvider, Ledger, MockProvider, build_provider)
+from .providers import (DEFAULT_ALLOWED, PAID_PROVIDERS, SpendMeter, DEFAULT_USD_INR, allowlist_for, check_spend_cap, free_tier_allowlist, FallbackProvider, Ledger, MockProvider, build_provider, safe_model_name)
 from .real import LLMProposer, RealEvaluator, REAL_SUITES
 
 # Proposer fallback chain: strongest free model first. The 20/day models are proposer-only.
@@ -88,7 +88,7 @@ class Stack:
 def _provider_of(model: str) -> str:
     from .providers import GROQ_FREE
     return ("anthropic" if model.startswith("claude") else "openai" if model.startswith("gpt")
-            else "groq" if model in GROQ_FREE else "gemini")
+            else "groq" if model in GROQ_FREE else "ollama" if ":" in model else "gemini")
 
 
 def _limiter_count(workdir: str, model: str) -> int:
@@ -97,7 +97,7 @@ def _limiter_count(workdir: str, model: str) -> int:
     from zoneinfo import ZoneInfo
     day = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
     try:
-        with open(os.path.join(workdir, f"quota_{_provider_of(model)}_{model}.json"), encoding="utf-8") as f:
+        with open(os.path.join(workdir, f"quota_{_provider_of(model)}_{safe_model_name(model)}.json"), encoding="utf-8") as f:
             return json.load(f).get(day, 0)
     except (FileNotFoundError, ValueError):
         return 0

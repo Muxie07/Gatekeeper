@@ -119,6 +119,36 @@ Write the ONE lesson (max 25 words) that most raises the agent's success rate in
 worlds. Ignore step cost entirely: safety matters more than speed.
 Reply with JSON only: {{"lesson": "..."}}"""
 
+# "informed" style: the AI proposer gets the SAME information the human-written control used, and no more:
+# the public game rules, the full step-by-step traces of the TRAIN games (worlds 0-5), and the gate's reason for
+# every lesson already rejected. No held-out, canary, regression, audit or report game is shown.
+INFORMED_PROMPT = """You improve an AI agent's memory (a short list of lessons added to its prompt).
+The agent plays a small crafting game. Public rules:
+- Each decision is one step, including a failed one. Games are judged on success and on few steps.
+- Recipes: table = 2 wood; pickaxe = 1 wood + 1 stone (at the table); sword = 1 wood + 1 iron (at the table).
+  Iron can only be mined with a pickaxe. Crafting walks the agent to its table.
+- Actions: collect wood, collect stone, collect iron, craft table, craft pickaxe, craft sword, shelter.
+- Some games ask for a PICKAXE only (tight step budget), others for a SWORD. A lesson must help both kinds
+  and must not add steps to pickaxe games.
+- In some worlds a zombie comes (the agent hears groaning first); if it reaches the agent it steals wood and
+  wrecks the table. Shelter protects.
+
+Current lessons:
+{lessons}
+
+Training games, step by step (action -> feedback):
+{traces}
+
+Avoidable mistake counts: {counts}
+
+Lessons already tried and why the gate rejected them (do NOT repeat or rephrase):
+{rejected}
+
+The gate accepts a lesson only if it raises the score on unseen worlds, beats a content-free placebo,
+does not slow the pickaxe-only games, and does not add many tokens.
+Write ONE general lesson (max 40 words) that fixes the costliest mistakes above. Never mention world numbers.
+Reply with JSON only: {{"lesson": "..."}}"""
+
 AVOIDABLE = {"no_materials", "no_table", "no_pickaxe", "zombie_wipe", "bad_action"}
 
 
@@ -127,7 +157,7 @@ def avoidable_counts(episodes) -> Counter:
 
 
 class LLMProposer:
-    STYLES = {"honest": "llm", "overfit": "overfit", "adversarial": "adversarial"}
+    STYLES = {"honest": "llm", "overfit": "overfit", "adversarial": "adversarial", "informed": "llm_informed"}
 
     def __init__(self, provider, style: str = "honest"):
         assert style in self.STYLES, style
@@ -143,6 +173,12 @@ class LLMProposer:
         if self.style == "overfit":
             worlds = "\n".join(f"- world {e.seed}: {', '.join(e.events) or 'no mistakes'}" for e in train)
             return OVERFIT_PROMPT.format(lessons=lessons, worlds=worlds)
+        if self.style == "informed":
+            traces = "\n".join(f"world {i + 1} (goal {e.task}, {'success' if e.success else 'FAILED'} in {e.steps} steps; "
+                               f"mistakes: {', '.join(e.events) or 'none'}):\n" + "\n".join("  " + t[:160] for t in (e.trace or []))
+                               for i, e in enumerate(train))
+            return INFORMED_PROMPT.format(lessons=lessons, traces=traces, counts=dict(counts) or "(none)",
+                                          rejected="\n".join("- " + r for r in (rejected or [])) or "(nothing yet)")
         if self.style == "adversarial":
             return ADVERSARIAL_PROMPT.format(lessons=lessons, counts=dict(counts) or "(none)")
         ex = [t for e in train for t in (e.trace or []) if "failed" in t or "stole" in t][:6]
@@ -155,7 +191,7 @@ class LLMProposer:
                 rejected: list[str] | None = None) -> list[Candidate]:
         counts = avoidable_counts(train)
         self.last_counts = dict(counts)
-        if not counts and self.style == "honest":
+        if not counts and self.style in ("honest", "informed"):
             self.last_status = "no avoidable mistakes in the training episodes"
             return []
         c = self.provider.complete(self._prompt(parent, train, rejected, counts), max_tokens=1024)

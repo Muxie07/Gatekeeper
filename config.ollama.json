@@ -1,0 +1,9 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "rpm": 600,
+  "rpd": 200000,
+  "max_spend_inr": 0,
+  "retries": 5,
+  "proposer": {"provider": "gemini"}
+}
