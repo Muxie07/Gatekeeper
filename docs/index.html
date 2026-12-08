@@ -259,7 +259,7 @@ function handle(e){
   case"rollback":{if(nodes[e.version])nodes[e.version].status="rolled_back";if(nodes[e.restored])nodes[e.restored].status="current";curVersion=e.restored;lessons=(verLessons[e.restored]||[]).slice();
     if(cur.child===e.version){cur.rolled=true;cur.final=cur.final||{accepted:true,reason:""};cur.final.reason="audit dropped "+e.drop.toFixed(3);renderGate()}
     renderHarness();banner(`ROLLED BACK: restored ${e.restored}, dropped ${e.version}`,"warn");break}
-  case"report":reports[e.stage]=e;renderBA();break;
+  case"report":reports[e.stage==="final"?"current":e.stage]=e;renderBA();break;
   case"stopped":stoppedReason=e.reason;banner(e.reason,e.reason.startsWith("STOP")?"bad":"warn");if(!REPLAY)refreshState();break;
   case"error":banner("ERROR: "+e.message,"bad");break}
 }
