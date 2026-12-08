@@ -123,7 +123,7 @@ def _summary():
         if not os.path.exists(hp):
             continue
         hc = _j.load(open(hp, encoding="utf-8"))
-        lessons = "".join("<li><code>%s</code>: %s</li>" % (k, v) for k, v in hc.get("lessons", {}).items())
+        lessons = "".join("<li><code>%s</code>: %s</li>" % (k, v) for k, v in hc.get("lessons", {}).items() if k != "human_tradeoff")
         rows = "".join("<li><b>%s</b>: %s &mdash; %s</li>" % (d["name"], "ACCEPTED" if d["accepted"] else "rejected", d["reason"]) for d in hc.get("decisions", []))
         for d in hc.get("decisions", []):
             fails = [c for c in d.get("checks", []) if not c["pass"]]
@@ -155,7 +155,7 @@ def _summary():
 <li><b>Eight real gate decisions: all eight were rejected.</b> Four lessons written by a real model (<code>gemini-3.x</code>, held-out gains &minus;0.066, 0.000, &minus;0.069, &minus;0.028), a content-free placebo (+0.000), a world-specific overfit lesson (&minus;0.003) and an adversarial lesson (&minus;0.084, checked twice) were each stopped, because none beat the original on 16 held-out games (needs p&lt;0.05 and a gain of at least 0.02). Tab 2 replays this real run step by step, then the two human-written lessons.</li>
 <li><b>The gate.</b> Held-out paired exact sign-flip test, placebo, regression, integrity, canary and cost checks, thresholds frozen in <code>prereg/PREREG.md</code> before the real runs and unchanged since.</li></ul>
 """ + control + """<h3>SIMULATED (labelled everywhere it appears)</h3><ul>
-<li>Tab 3 runs the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with <b>planted</b> bad edits. They show that the gate catches these attacks, not that a language model improved itself.</li></ul>
+<li>Tab 3 runs the <b>real gate code</b> (<code>gk/gate.py</code> and its exact statistics) in your browser, but on a <b>scripted stand-in agent</b> playing the older v3 rules, with one genuine fix and several <b>planted</b> bad edits. They show that the gate accepts the fix and catches the attacks, not that a language model improved itself.</li></ul>
 <h3>NOT DONE / honest limits</h3><ul>
 <li><b>No improvement written by an AI was accepted.</b> No real model found a lesson that helps this player, so the project does not claim a self-improving agent. The accepted improvement above is <b>human-written</b> (labelled HUMAN), written after a first human attempt was stopped by the regression check. Iteration 2 was revised after seeing iteration 1&rsquo;s result, which is disclosed.</li>
 <li>The replay in tab 2 was <b>rebuilt offline from the saved real calls</b> (<code>python -m gk.rebuild_replay</code>); it reproduces all eleven recorded gate decisions exactly (including the two human-written iterations). It is a replay, not a live call.</li>

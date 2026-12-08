@@ -96,7 +96,7 @@
     let m;
     if (mode === "human") m = { t: "HUMAN PLAYER · no AI, no API calls", c: "#c9a7ff" };
     else if (mode === "mock") m = { t: "MOCK · simulated agent, no model called", c: "#ffcf66" };
-    else if (mode === "real") m = { t: "REAL " + modelName(model).toUpperCase() + " · " + (cached ? "cached reply" : "LIVE call" + (latency ? " " + latency + " ms" : "")), c: "#6fe3a1" };
+    else if (mode === "real") m = { t: "REAL " + modelName(model).toUpperCase() + " · " + ((cached || (typeof REPLAY !== "undefined" && REPLAY)) ? "recorded reply" : "LIVE call" + (latency ? " " + latency + " ms" : "")), c: "#6fe3a1" };
     else m = { t: ctx === "human" ? "HUMAN PLAYER" : ctx === "replay" ? "REPLAY" : "IDLE", c: "#aab4c2" };
     if (ctx === "replay" && mode) m = { t: "REPLAY · " + m.t, c: "#9fc2ff" };
     return m;

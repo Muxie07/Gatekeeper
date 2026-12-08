@@ -100,6 +100,7 @@ function pushRow(box,node,max){box.insertBefore(node,box.firstChild);while(box.c
 function callTag(e){ // LIVE (fresh call, latency) / CACHED / SIMULATED, straight from the call log fields
   if(e.mode==="mock")return el("span","tag t-sim","SIMULATED");
   if(e.cached)return el("span","tag t-cached","CACHED");
+  if(typeof REPLAY!=="undefined"&&REPLAY)return el("span","tag t-cached","RECORDED");
   return el("span","tag t-live","LIVE · "+(e.latency_ms||0)+" ms")}
 
 function renderGame(g){
@@ -305,7 +306,7 @@ function parseEvents(text){text=text.trim();try{const j=JSON.parse(text);return 
 async function startReplay(){
   $("controls").classList.add("hidden");$("replayCtl").classList.remove("hidden");$("gSpeed").parentElement.style.display="none";$("cvPause").classList.remove("hidden");$("status").textContent="REPLAY of a recorded run — nothing here is live";
   setBadge("REPLAY (recorded)","replay");banner("REPLAY: this page is playing back a recorded run. No model is being called.","warn");renderQuota(null);
-  let text;try{const r=await fetch("/replay?file="+encodeURIComponent(REPLAY));if(!r.ok)throw 0;text=await r.text()}catch(_){text=await (await fetch(REPLAY)).text()}
+  let text;try{if(window.GK_STATIC)throw 0;const r=await fetch("/replay?file="+encodeURIComponent(REPLAY));if(!r.ok)throw 0;text=await r.text()}catch(_){text=await (await fetch(REPLAY)).text()}
   let ev=parseEvents(text);const starts=ev.map((e,i)=>e.type==="run_start"?i:-1).filter(i=>i>=0);if(starts.length)ev=ev.slice(starts[starts.length-1]);
   replayEvents=ev;REPLAY_SIM=ev.some(x=>x.mode==="mock");setBadge("REPLAY (recorded"+(REPLAY_SIM?", simulated":"")+")","replay");playFrom(0)}
 let skipReq=false,rPaused=false;
