@@ -56,7 +56,7 @@ pre{white-space:pre-wrap;margin:2px 0;word-break:break-word}
   <button id="start" class="go">Start</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="stop">Stop</button>
   <button id="play" title="Play ONE new game with the current harness on a fresh world; every step is a live call in real mode">Start a new game</button>
   </span>
-  <span id="replayCtl" class="hidden"><label>speed <select id="speed"><option value="150">1×</option><option value="40">4×</option><option value="0">instant</option></select></label> <button id="rpause">Pause</button> <button id="restart">Restart replay</button></span>
+  <span id="replayCtl" class="hidden"><label>speed <select id="speed"><option value="150">1×</option><option value="40">4×</option><option value="10">16×</option><option value="0">skip to end</option></select></label> <button id="rpause">Pause</button> <button id="restart">Restart replay</button></span>
 </header>
 <div id="banner"></div>
 <div id="live">
@@ -139,7 +139,7 @@ function renderBA(){
   if(!o){b.textContent="Measured at the start (original) and the end (current).";return}
   const t=el("table");t.innerHTML="<tr><th></th><th>version</th><th>success</th><th>mean steps</th><th>score</th></tr>";
   [["original",o],["current",c]].forEach(([n,r])=>{const tr=el("tr");
-    if(!r){tr.appendChild(el("td","",n));const td=el("td","mut","measuring at the end of the run…");td.colSpan=4;tr.appendChild(td)}
+    if(!r){tr.appendChild(el("td","",n));const td=el("td","mut","filled in after this run's gate decisions. To get there fast: click “Next lesson / decision ⏭⏭” or set speed to “skip to end”.");td.colSpan=4;tr.appendChild(td)}
     else[n,r.version,(100*r.success).toFixed(0)+"% ("+Math.round(r.success*r.n)+"/"+r.n+")",r.mean_steps.toFixed(1),r.score.toFixed(3)].forEach(x=>tr.appendChild(el("td","",x)));
     t.appendChild(tr)});b.appendChild(t)}
 
@@ -356,7 +356,7 @@ $("gSkip").onclick=()=>{if(REPLAY)skipReq="game";else gv.skipGame(false)};
 $("gMoment").onclick=()=>{if(REPLAY)skipReq="moment";else gv.skipGame(true)};
 $("gSpeed").onchange=()=>gv.setSpeed(+$("gSpeed").value);
 // in the replay the one speed control is the header one: it drives both the event pace and the game picture
-function applyReplaySpeed(){const v=+$("speed").value,m=v===0?8:v===40?4:1;gv.setSpeed(m);$("gSpeed").value=String(m)}
+function applyReplaySpeed(){const v=+$("speed").value,m=v===0?8:v===10?8:v===40?4:1;gv.setSpeed(m);$("gSpeed").value=String(m)}
 $("speed").onchange=applyReplaySpeed;
 $("gFollow").onchange=()=>{gv.follow=$("gFollow").checked};
 if(REPLAY)$("gFollowWrap").classList.add("hidden");
