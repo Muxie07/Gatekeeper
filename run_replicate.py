@@ -23,7 +23,7 @@ OUT = "acceptance_replicate"
 # (experiment id in experiments.jsonl, label); order = most informative first
 TARGETS = [("e0010", "human lesson v2 (accepted originally)"), ("e0009", "human lesson v1 (rejected: regression)"),
            ("e0001", "AI lesson 1"), ("e0002", "AI lesson 2"), ("e0003", "AI lesson 3"), ("e0004", "AI lesson 4"),
-           ("e0006", "AI overfit lesson"), ("e0007", "AI adversarial lesson")]
+           ("e0005", "placebo note"), ("e0006", "AI overfit lesson"), ("e0007", "AI adversarial lesson (e0008 judged the same harness again)")]
 
 
 def fresh_suites(start: int):
@@ -41,16 +41,20 @@ def load_targets(path: str = "experiments.jsonl") -> list[dict]:
     out = []
     for eid, label in TARGETS:
         r = rows[eid]
-        tag = "human" if r["kind"].startswith("human") else "llm"
-        child = o.with_patch(add_lessons(o, [{"tag": tag, "text": r["lesson"]}]))
+        if r["kind"] == "placebo":
+            from gk.harness import placebo
+            child = placebo(o)
+        else:
+            tag = "human" if r["kind"].startswith("human") else "llm"
+            child = o.with_patch(add_lessons(o, [{"tag": tag, "text": r["lesson"]}]))
         assert child.version == r["child"], f"{eid}: could not rebuild the same harness"
         out.append({"exp_id": eid, "label": label, "kind": r["kind"], "lesson": r["lesson"],
                     "original_decision": r["decision"], "original_reason": r["reason"], "child": child})
     return out
 
 
-def run(lab, targets: list[dict]) -> dict:
-    lab.phase = "replicate"
+def run(lab, targets: list[dict], phase: str = "replicate") -> dict:
+    lab.phase = phase   # one phase per seed set, so a second seed set is never taken for a resumed first one
     res = {"decisions": []}
     for t in targets:
         print(f"\n== {t['label']}: judged again on fresh held-out worlds", flush=True)
@@ -88,7 +92,7 @@ def main() -> None:
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     global OUT
-    OUT += a.tag
+    OUT += a.tag or ("" if a.start_seed == 600 else f"_{a.start_seed}")
     suites = fresh_suites(a.start_seed)
     seeds = list(suites["held"][0])
     targets = load_targets()
@@ -120,7 +124,7 @@ def main() -> None:
     print(f"Playing {enable_parallel(lab.ev, a.workers)} game(s) at a time.")
     res, status = {"decisions": []}, "completed"
     try:
-        res = run(lab, targets)
+        res = run(lab, targets, "replicate" if a.start_seed == 600 else f"replicate_{a.start_seed}")
     except QuotaExhausted as e:
         status = f"STOP: quota exhausted ({e}). {resume_hint()}"
     except RateLimitError as e:

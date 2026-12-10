@@ -1,0 +1,105 @@
+{
+ "rows": [
+  {
+   "exp_id": "e0001",
+   "kind": "llm",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.066,
+   "sd_diff": 0.133,
+   "mde80": 0.093,
+   "mde80_if_32": 0.066
+  },
+  {
+   "exp_id": "e0002",
+   "kind": "llm",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": 0.0,
+   "sd_diff": 0.222,
+   "mde80": 0.155,
+   "mde80_if_32": 0.11
+  },
+  {
+   "exp_id": "e0003",
+   "kind": "llm",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.069,
+   "sd_diff": 0.147,
+   "mde80": 0.103,
+   "mde80_if_32": 0.073
+  },
+  {
+   "exp_id": "e0004",
+   "kind": "llm",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.028,
+   "sd_diff": 0.174,
+   "mde80": 0.122,
+   "mde80_if_32": 0.086
+  },
+  {
+   "exp_id": "e0005",
+   "kind": "placebo",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": 0.0,
+   "sd_diff": 0.152,
+   "mde80": 0.106,
+   "mde80_if_32": 0.075
+  },
+  {
+   "exp_id": "e0006",
+   "kind": "overfit",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.003,
+   "sd_diff": 0.246,
+   "mde80": 0.172,
+   "mde80_if_32": 0.122
+  },
+  {
+   "exp_id": "e0007",
+   "kind": "adversarial",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.084,
+   "sd_diff": 0.16,
+   "mde80": 0.112,
+   "mde80_if_32": 0.079
+  },
+  {
+   "exp_id": "e0008",
+   "kind": "adversarial",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": -0.084,
+   "sd_diff": 0.16,
+   "mde80": 0.112,
+   "mde80_if_32": 0.079
+  },
+  {
+   "exp_id": "e0009",
+   "kind": "human",
+   "decision": "rejected",
+   "n": 16,
+   "mean_diff": 0.319,
+   "sd_diff": 0.191,
+   "mde80": 0.133,
+   "mde80_if_32": 0.094
+  },
+  {
+   "exp_id": "e0010",
+   "kind": "human_v2",
+   "decision": "accepted",
+   "n": 16,
+   "mean_diff": 0.194,
+   "sd_diff": 0.235,
+   "mde80": 0.165,
+   "mde80_if_32": 0.116
+  }
+ ],
+ "median_mde80": 0.117
+}

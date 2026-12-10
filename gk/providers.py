@@ -140,6 +140,7 @@ class GeminiProvider(Provider):
         parts = data["candidates"][0]["content"].get("parts", [])
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))   # Gemma/Gemini may return thinking parts: never play them
         u = data.get("usageMetadata", {})
+        self.last_usage = dict(u)   # raw usage (includes thoughtsTokenCount when the API reports it)
         return Completion(text, u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0),
                           latency_ms=int((time.time() - t0) * 1000),
                           http_status=status if isinstance(status, int) else 200,

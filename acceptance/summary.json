@@ -54,7 +54,8 @@
    "id": 5,
    "name": "live model decisions (a full episode, every step a fresh call)",
    "status": "PASS",
-   "evidence": "episode canary:a329b87591:200: 14 steps, all cache=miss, model(s) gemini-3.5-flash-lite; calls c6b06a865-000527, c6b06a865-000528, c6b06a865-000529 (calls.jsonl)"
+   "evidence": "episode held:289eb67aad:102: 14 steps, all cache=miss, model(s) gemma-4-26b-a4b-it; calls c6b0d7ce2-001867, c6b0d7ce2-001879, c6b0d7ce2-001881 (calls.jsonl)",
+   "corrected": "2026-12-10: the original example (episode canary:a329b87591:200: 14 steps, all cache=miss, model(s) gemini-3.5-flash-lite) was an episode of an earlier run's player; replaced by the first all-fresh episode of this run's player, gemma-4-26b-a4b-it"
   }
  ],
  "all_pass": false,

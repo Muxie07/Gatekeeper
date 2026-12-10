@@ -8,7 +8,7 @@ Generated from data: 2026-11-30T21:44:48+00:00. Player `gemma-4-26b-a4b-it`, pro
 | 2 | >=1 placebo or overfit candidate rejected | **PASS** | placebo rejected: no significant held-out gain (mean +0.000, p=0.531; need p<0.05 and mean>=0.02) [e0005; calls c6b0d7ce2-001537, c6b0d7ce2-001538, c6b0d7ce2-001539]; overfit rejected: no significant held-out gain (mean -0.003, p=0.543; need p<0.05 and mean>=0.02) [e0006; calls c6b0d7ce2-001537, c6b0d7ce2-001538, c6b0d7ce2-001539] |
 | 3 | >=1 regression rejection or rollback | **FAIL** | adversarial candidates were stopped by other checks or accepted: rejected (no significant held-out gain (mean -0.084, p=1.000; need p<0.05 and mean>=0.02)); rejected (no significant held-out gain (mean -0.084, p=1.000; need p<0.05 and mean>=0.02)) |
 | 4 | original vs improved on unseen scenarios (numbers) | **PASS** | original a329b87591: success 70%, steps 11.4, score 0.340; final a329b87591: success 70%, steps 11.4, score 0.340; paired mean +0.000, 95% CI [+0.000, +0.000] -> CI includes 0 (not significant) |
-| 5 | live model decisions (a full episode, every step a fresh call) | **PASS** | episode canary:a329b87591:200: 14 steps, all cache=miss, model(s) gemini-3.5-flash-lite; calls c6b06a865-000527, c6b06a865-000528, c6b06a865-000529 (calls.jsonl) |
+| 5 | live model decisions (a full episode, every step a fresh call) | **PASS** | episode held:289eb67aad:102: 14 steps, all cache=miss, model(s) gemma-4-26b-a4b-it; calls c6b0d7ce2-001867, c6b0d7ce2-001879, c6b0d7ce2-001881 (calls.jsonl). Corrected 2026-12-10: the example first shown here was an episode of an earlier run's player (gemini-3.5-flash-lite) |
 
 Overall: **NOT ALL PASS**
 
