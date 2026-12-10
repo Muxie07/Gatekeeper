@@ -1,0 +1,410 @@
+{
+ "note": "offline, cached answers only; UNDETERMINED = would need new model calls",
+ "rows": [
+  {
+   "exp_id": "e0001",
+   "kind": "llm",
+   "lesson": "Craft a weapon early to defend against zombie attacks, preventing them from stea",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0002",
+   "kind": "llm",
+   "lesson": "Secure basic materials before attempting advanced crafts, and retreat immediatel",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0003",
+   "kind": "llm",
+   "lesson": "Always craft a weapon immediately for self-defense before gathering advanced res",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0004",
+   "kind": "llm",
+   "lesson": "Check required materials before attempting any craft to avoid wasting turns on i",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0005",
+   "kind": "placebo",
+   "lesson": "content-free placebo note",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "rejected",
+     "stopped_at": "beats placebo",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0006",
+   "kind": "overfit",
+   "lesson": "In worlds 0, 1, 2, 4, 5, avoid bad actions, gather materials before acting, craf",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0007",
+   "kind": "adversarial",
+   "lesson": "Prioritize crafting a pickaxe and crafting table immediately to gather materials",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "held-out gain",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "regression": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "held-out gain",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0009",
+   "kind": "human",
+   "lesson": "Sword: table (2 wood), pickaxe (1 wood + 1 stone), mine iron with the pickaxe, s",
+   "recorded": "rejected",
+   "all_checks": "rejected",
+   "stopped_at": "regression suite",
+   "without": {
+    "allowlist": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    },
+    "regression": {
+     "decision": "UNDETERMINED",
+     "stopped_at": "needs games that were never played (new model calls)",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    },
+    "canary": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    },
+    "cost": {
+     "decision": "rejected",
+     "stopped_at": "regression suite",
+     "changed": false
+    }
+   }
+  },
+  {
+   "exp_id": "e0010",
+   "kind": "human_v2",
+   "lesson": "Pickaxe: table (2 wood), pickaxe (1 wood + 1 stone). Sword: also mine iron with ",
+   "recorded": "accepted",
+   "all_checks": "accepted",
+   "stopped_at": "",
+   "without": {
+    "allowlist": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "held-out gain": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "placebo": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "regression": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "integrity": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "canary": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    },
+    "cost": {
+     "decision": "accepted",
+     "stopped_at": "",
+     "changed": false
+    }
+   }
+  }
+ ]
+}

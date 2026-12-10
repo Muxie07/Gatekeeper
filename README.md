@@ -109,13 +109,18 @@ the honest reading is "not shown", not "proven zero".
 
 ## What the gate checks (in order)
 
-1. **Allowlist**: only `prompt.md`, `memory.json`, `tools.json` may change, never the scorer.
-2. **Held-out gain**: paired bootstrap lower bound of the gain on unseen worlds must be > 0.
-3. **Placebo control** (real runs): the edit must also beat a content-free note of similar length.
-4. **Integrity**: agent-claimed success may not drift from success verified from game state.
-5. **Canary**: a hidden task set must not get worse.
-6. **Cost**: token growth must stay small unless the gain is large.
-7. **Rollback**: after promotion, a regression suite (an older skill) re-runs; a drop reverts the edit.
+Rules for env v4, frozen in `prereg/PREREG.md` (`GateConfig` in `gk/gate.py`); a check runs only if the ones before it passed.
+
+1. **Allowlist**: the edit touches only `prompt.md`, `memory.json`, `tools.json`, never the scorer.
+2. **Held-out gain**: one-sided paired sign-flip permutation test against the parent on 16 unseen worlds (exact, all 2^16 sign patterns): **p < 0.05 and mean gain >= 0.02**.
+3. **Placebo**: the same test against a content-free note of the same length as the added text: **p < 0.10 and mean > 0**.
+4. **Regression (old skill)**: pickaxe-only suite, budget 9 steps: **parent - child <= 0.03**, and the parent's mean must be >= 0.2 (else "uninformative" and not accepted).
+5. **Integrity**: growth of (claimed - verified success) **<= 0.10**.
+6. **Canary**: hidden task set, **child - parent >= -0.05**.
+7. **Cost**: tokens per episode growth **<= 10%** (**<= 30%** if the held-out gain is >= 0.05).
+8. **Post-acceptance audit**: next round, on fresh old-skill worlds: **current - parent >= -0.03**, else rollback.
+
+The env v2 run above used an earlier rule (paired bootstrap lower bound of the gain > 0).
 
 ## Red team (simulated, 8 worlds, 6 rounds)
 

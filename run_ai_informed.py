@@ -58,8 +58,12 @@ def run(lab, rounds: int) -> dict:
         o = res[0]
         lesson = lab.nodes[o.child.version]["lesson"]
         out["decisions"].append(_row(o, lesson))
-        if not o.accepted and lab.rejected and lab.rejected[-1] == lesson:   # tell the next round WHY it failed
-            lab.rejected[-1] = f"{lesson}  [rejected: {o.reason}]"
+        if not o.accepted:   # tell the next round what failed and WHY (Lab only records kind "llm" itself)
+            item = f"{lesson}  [rejected: {o.reason}]"
+            if lab.rejected and lab.rejected[-1] == lesson:
+                lab.rejected[-1] = item
+            elif item not in lab.rejected:
+                lab.rejected.append(item)
         if o.accepted:
             print("\n== post-acceptance audit on fresh old-skill worlds", flush=True)
             regressed = lab.audit()

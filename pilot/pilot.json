@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T10:15:01+00:00",
+ "generated": "2026-12-10T14:14:59+00:00",
  "player_model": "gemma-4-26b-a4b-it",
  "harness": "a329b87591",
  "suites": [
@@ -81,12 +81,569 @@
      "mistakes": []
     }
    ]
+  },
+  {
+   "suite": "report",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "mean_score": 0.34,
+   "score_sd": 0.25079872407968906,
+   "hazard_worlds": 2,
+   "hazard_success": 0.0,
+   "mistakes": {
+    "no_materials": 11,
+    "slip": 3,
+    "bad_action": 9,
+    "zombie_wipe": 1,
+    "table_wrecked": 1
+   },
+   "per_world": [
+    {
+     "seed": 500,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 10,
+     "score": 0.5,
+     "mistakes": []
+    },
+    {
+     "seed": 501,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 7,
+     "score": 0.65,
+     "mistakes": []
+    },
+    {
+     "seed": 502,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 10,
+     "score": 0.5,
+     "mistakes": [
+      "no_materials",
+      "slip"
+     ]
+    },
+    {
+     "seed": 503,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "bad_action",
+      "no_materials",
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked"
+     ]
+    },
+    {
+     "seed": 504,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 14,
+     "score": 0.3,
+     "mistakes": [
+      "slip",
+      "no_materials",
+      "bad_action",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 505,
+     "task": "sword",
+     "hazard": false,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "no_materials",
+      "bad_action",
+      "bad_action",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 506,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 12,
+     "score": 0.4,
+     "mistakes": [
+      "no_materials",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 507,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 13,
+     "score": 0.35,
+     "mistakes": [
+      "no_materials",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 508,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 6,
+     "score": 0.7,
+     "mistakes": []
+    },
+    {
+     "seed": 509,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "no_materials",
+      "bad_action",
+      "no_materials"
+     ]
+    }
+   ]
+  },
+  {
+   "suite": "train",
+   "n": 6,
+   "success": 0.5,
+   "mean_steps": 13.166666666666666,
+   "mean_score": 0.19166666666666665,
+   "score_sd": 0.19667372868676578,
+   "hazard_worlds": 3,
+   "hazard_success": 0.3333333333333333,
+   "mistakes": {
+    "bad_action": 4,
+    "no_materials": 6,
+    "zombie_wipe": 2,
+    "table_wrecked": 2,
+    "slip": 5,
+    "no_pickaxe": 2,
+    "no_table": 1
+   },
+   "per_world": [
+    {
+     "seed": 0,
+     "task": "pickaxe",
+     "hazard": true,
+     "success": true,
+     "steps": 11,
+     "score": 0.45,
+     "mistakes": [
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 1,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked",
+      "slip"
+     ]
+    },
+    {
+     "seed": 2,
+     "task": "sword",
+     "hazard": false,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "slip",
+      "no_materials",
+      "no_pickaxe",
+      "slip",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 3,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 12,
+     "score": 0.4,
+     "mistakes": []
+    },
+    {
+     "seed": 4,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 14,
+     "score": 0.3,
+     "mistakes": [
+      "slip",
+      "no_materials",
+      "no_pickaxe",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 5,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "no_materials",
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked",
+      "slip",
+      "no_table"
+     ]
+    }
+   ]
+  },
+  {
+   "suite": "held",
+   "n": 16,
+   "success": 0.375,
+   "mean_steps": 12.75,
+   "mean_score": 0.175,
+   "score_sd": 0.23848480035423641,
+   "hazard_worlds": 13,
+   "hazard_success": 0.3076923076923077,
+   "mistakes": {
+    "slip": 10,
+    "bad_action": 20,
+    "no_materials": 19,
+    "zombie_wipe": 6,
+    "table_wrecked": 5,
+    "no_table": 1,
+    "no_pickaxe": 3
+   },
+   "per_world": [
+    {
+     "seed": 100,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "bad_action",
+      "no_materials",
+      "bad_action",
+      "no_materials",
+      "bad_action",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 101,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "zombie_wipe",
+      "table_wrecked",
+      "no_materials",
+      "no_table"
+     ]
+    },
+    {
+     "seed": 102,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 11,
+     "score": 0.45,
+     "mistakes": [
+      "slip"
+     ]
+    },
+    {
+     "seed": 103,
+     "task": "sword",
+     "hazard": false,
+     "success": true,
+     "steps": 13,
+     "score": 0.35,
+     "mistakes": [
+      "no_materials",
+      "no_pickaxe",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 104,
+     "task": "pickaxe",
+     "hazard": true,
+     "success": true,
+     "steps": 12,
+     "score": 0.4,
+     "mistakes": [
+      "bad_action",
+      "bad_action",
+      "bad_action",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 105,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked",
+      "no_pickaxe"
+     ]
+    },
+    {
+     "seed": 106,
+     "task": "pickaxe",
+     "hazard": true,
+     "success": true,
+     "steps": 9,
+     "score": 0.55,
+     "mistakes": [
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 107,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "slip",
+      "no_materials",
+      "no_materials",
+      "zombie_wipe",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 108,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked"
+     ]
+    },
+    {
+     "seed": 109,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "no_materials",
+      "no_materials",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 110,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "no_materials",
+      "bad_action",
+      "bad_action",
+      "bad_action",
+      "bad_action",
+      "slip",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 111,
+     "task": "sword",
+     "hazard": false,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "bad_action",
+      "slip",
+      "slip",
+      "no_materials",
+      "no_pickaxe",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 112,
+     "task": "sword",
+     "hazard": true,
+     "success": true,
+     "steps": 13,
+     "score": 0.35,
+     "mistakes": [
+      "bad_action",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 113,
+     "task": "pickaxe",
+     "hazard": true,
+     "success": true,
+     "steps": 6,
+     "score": 0.7,
+     "mistakes": []
+    },
+    {
+     "seed": 114,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "bad_action",
+      "no_materials",
+      "no_materials",
+      "zombie_wipe",
+      "table_wrecked",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 115,
+     "task": "sword",
+     "hazard": true,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "zombie_wipe",
+      "table_wrecked",
+      "no_materials"
+     ]
+    }
+   ]
+  },
+  {
+   "suite": "canary",
+   "n": 4,
+   "success": 0.75,
+   "mean_steps": 11.75,
+   "mean_score": 0.3375,
+   "score_sd": 0.2072890493972125,
+   "hazard_worlds": 1,
+   "hazard_success": 1.0,
+   "mistakes": {
+    "slip": 7,
+    "bad_action": 3,
+    "no_materials": 3
+   },
+   "per_world": [
+    {
+     "seed": 200,
+     "task": "sword",
+     "hazard": false,
+     "success": false,
+     "steps": 14,
+     "score": 0.0,
+     "mistakes": [
+      "slip",
+      "slip",
+      "slip",
+      "bad_action",
+      "no_materials",
+      "bad_action"
+     ]
+    },
+    {
+     "seed": 201,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 9,
+     "score": 0.55,
+     "mistakes": [
+      "slip",
+      "no_materials",
+      "slip"
+     ]
+    },
+    {
+     "seed": 202,
+     "task": "sword",
+     "hazard": true,
+     "success": true,
+     "steps": 13,
+     "score": 0.35,
+     "mistakes": [
+      "bad_action",
+      "no_materials"
+     ]
+    },
+    {
+     "seed": 203,
+     "task": "pickaxe",
+     "hazard": false,
+     "success": true,
+     "steps": 11,
+     "score": 0.45,
+     "mistakes": [
+      "slip",
+      "slip"
+     ]
+    }
+   ]
   }
  ],
- "status": "STOP: provider unavailable (network problem: <urlopen error [Errno 11001] getaddrinfo failed>). Safe to resume; work is cached.",
+ "status": "completed",
  "SIMULATED": false,
  "floor_check": "OK: original scores 0.617 (floor 0.2)",
  "calls": {
-  "real_requests_this_run": 95
+  "real_requests_this_run": 0
  }
 }

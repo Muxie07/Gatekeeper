@@ -80,11 +80,12 @@ def cite(r: dict, n: int = 3) -> str:
     return f"[{r.get('exp_id', '?')}{'; calls ' + ', '.join(ids) if ids else ''}]"
 
 
-def live_episode(calls: list[dict] | None) -> dict | None:
-    """First complete player episode in which EVERY step was a fresh model call (cache miss)."""
+def live_episode(calls: list[dict] | None, model: str | None = None) -> dict | None:
+    """First complete player episode in which EVERY step was a fresh model call (cache miss).
+    model: only episodes played by this player model (the run's own player, not an earlier run's)."""
     eps: dict = {}
     for c in calls or []:
-        if c.get("role") == "player" and c.get("episode") and not c.get("simulated"):
+        if c.get("role") == "player" and c.get("episode") and not c.get("simulated") and (model is None or c.get("model") == model):
             eps.setdefault(c["episode"], []).append(c)
     for name, cs in eps.items():
         steps = sorted(c.get("step", 0) for c in cs)
@@ -95,7 +96,8 @@ def live_episode(calls: list[dict] | None) -> dict | None:
     return None
 
 
-def criteria(rows: list[dict], final: dict | None, phases_run: dict, calls: list[dict] | None = None) -> list[dict]:
+def criteria(rows: list[dict], final: dict | None, phases_run: dict, calls: list[dict] | None = None,
+             player_model: str | None = None) -> list[dict]:
     main = [r for r in rows if not r.get("side_branch")]
     out = []
 
@@ -152,7 +154,7 @@ def criteria(rows: list[dict], final: dict | None, phases_run: dict, calls: list
     else:
         out.append({"id": 4, "name": "original vs improved on unseen scenarios (numbers)", "status": "NOT YET",
                     "evidence": "final measurement not completed"})
-    live = live_episode(calls)
+    live = live_episode(calls, player_model)
     if live:
         out.append({"id": 5, "name": "live model decisions (a full episode, every step a fresh call)",
                     "status": "PASS",
@@ -203,7 +205,7 @@ def write_all(outdir: str, rows: list[dict], final: dict | None, stack, status: 
     """rows must already be VERIFIED records (gk.verify.verified_rows); `verification` says how many
     records were found and how many failed verification and were therefore left out."""
     os.makedirs(outdir, exist_ok=True)
-    crit = criteria(rows, final, phases_run, calls)
+    crit = criteria(rows, final, phases_run, calls, (models or {}).get("player"))
     summary = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "verification": verification or {}, "calls_logged": len(calls or []),

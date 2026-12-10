@@ -16,3 +16,4 @@ real_run.lock
 *.json.lock
 spend_ledger.json.lock
 upgrades_log.txt
+paper_runs_log.txt
