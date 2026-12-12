@@ -11,6 +11,8 @@ Set-Location -Path $PSScriptRoot
 $env:PYTHONIOENCODING = "utf-8"
 $log = "paper_runs_log.txt"
 "=== started $(Get-Date -Format o)" | Tee-Object -FilePath $log -Append
+& powercfg /change standby-timeout-ac 0 2>&1 | Tee-Object -FilePath $log -Append   # keep the PC awake while plugged in
+& powercfg /change hibernate-timeout-ac 0 2>&1 | Tee-Object -FilePath $log -Append
 
 function Step($title, [string[]]$cmd) {
     "`n=== $title  START $(Get-Date -Format o)" | Tee-Object -FilePath $log -Append
