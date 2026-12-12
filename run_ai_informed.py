@@ -43,9 +43,9 @@ def _row(o, lesson: str) -> dict:
             "checks": [{"name": c["name"], "pass": c["pass"], "detail": c["detail"]} for c in o.checks]}
 
 
-def run(lab, rounds: int) -> dict:
+def run(lab, rounds: int, phase: str = "ai_informed") -> dict:
     from gk.acceptance import final_comparison
-    lab.phase = "ai_informed"
+    lab.phase = phase
     lab.rejected = prior_ai_rejections(lab.log_path)
     out = {"decisions": [], "audit": None, "final": None, "rounds_run": 0}
     for i in range(rounds):
@@ -105,7 +105,11 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--rounds", type=int, default=4)
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--out", default="acceptance_ai", help="report folder (a re-run uses a new one, e.g. acceptance_ai_v2)")
+    ap.add_argument("--phase", default="ai_informed", help="record phase; a re-run uses a new one so earlier records stay as they are")
     a = ap.parse_args()
+    global OUT
+    OUT = a.out
     from gk.providers import QuotaExhausted, RateLimitError, TransientError, allowlist_for, check_spend_cap
     cfg = json.load(open(a.config, encoding="utf-8-sig"))
     check_spend_cap(cfg)
@@ -137,7 +141,7 @@ def main() -> None:
     print(f"Playing {enable_parallel(lab.ev, a.workers)} game(s) at a time.")
     res, status = {"decisions": [], "audit": None, "final": None}, "completed"
     try:
-        res = run(lab, a.rounds)
+        res = run(lab, a.rounds, a.phase)
     except QuotaExhausted as e:
         status = f"STOP: quota exhausted ({e}). {resume_hint()}"
     except RateLimitError as e:
