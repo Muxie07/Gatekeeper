@@ -56,5 +56,23 @@
    "requests": 3067,
    "tokens": 317203
   }
+ },
+ "2026-12-10": {
+  "gemini-3.8-flash": {
+   "requests": 16,
+   "tokens": 0
+  },
+  "gemini-3.6-flash": {
+   "requests": 16,
+   "tokens": 0
+  },
+  "gemini-3.5-flash-lite": {
+   "requests": 4,
+   "tokens": 13809
+  },
+  "gemma-4-26b-a4b-it": {
+   "requests": 2923,
+   "tokens": 427747
+  }
  }
 }

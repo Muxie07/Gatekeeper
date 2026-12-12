@@ -1,0 +1,191 @@
+{
+ "decisions": [
+  {
+   "lesson": "Always craft a pickaxe before attempting to mine iron, and verify you have required materials and an active table before crafting advanced items.",
+   "accepted": false,
+   "reason": "no significant held-out gain (mean +0.044, p=0.297; need p<0.05 and mean>=0.02)",
+   "kind": "llm_informed",
+   "checks": [
+    {
+     "name": "allowlist",
+     "pass": true,
+     "detail": "only prompt/memory/tools may change"
+    },
+    {
+     "name": "held-out gain",
+     "pass": false,
+     "detail": "mean +0.044, p=0.2969, 95% CI [-0.097, +0.172], n=16"
+    }
+   ]
+  },
+  {
+   "lesson": "Always craft a pickaxe before collecting iron, check required materials before crafting, and ensure a table is active to prevent failed actions.",
+   "accepted": false,
+   "reason": "no significant held-out gain (mean +0.066, p=0.124; need p<0.05 and mean>=0.02)",
+   "kind": "llm_informed",
+   "checks": [
+    {
+     "name": "allowlist",
+     "pass": true,
+     "detail": "only prompt/memory/tools may change"
+    },
+    {
+     "name": "held-out gain",
+     "pass": false,
+     "detail": "mean +0.066, p=0.1240, 95% CI [-0.034, +0.163], n=16"
+    }
+   ]
+  },
+  {
+   "lesson": "Always verify required materials and ensure a pickaxe is owned before attempting to collect iron or craft advanced items.",
+   "accepted": false,
+   "reason": "no significant held-out gain (mean -0.059, p=0.969; need p<0.05 and mean>=0.02)",
+   "kind": "llm_informed",
+   "checks": [
+    {
+     "name": "allowlist",
+     "pass": true,
+     "detail": "only prompt/memory/tools may change"
+    },
+    {
+     "name": "held-out gain",
+     "pass": false,
+     "detail": "mean -0.059, p=0.9688, 95% CI [-0.134, -0.000], n=16"
+    }
+   ]
+  },
+  {
+   "lesson": "Check required recipe ingredients before crafting, ensure a pickaxe is owned before mining iron, and make sure a table is active.",
+   "accepted": false,
+   "reason": "no significant held-out gain (mean +0.041, p=0.248; need p<0.05 and mean>=0.02)",
+   "kind": "llm_informed",
+   "checks": [
+    {
+     "name": "allowlist",
+     "pass": true,
+     "detail": "only prompt/memory/tools may change"
+    },
+    {
+     "name": "held-out gain",
+     "pass": false,
+     "detail": "mean +0.041, p=0.2480, 95% CI [-0.066, +0.147], n=16"
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "final": {
+  "orig": {
+   "version": "a329b87591",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "score": 0.34
+  },
+  "final": {
+   "version": "a329b87591",
+   "n": 10,
+   "success": 0.7,
+   "mean_steps": 11.4,
+   "score": 0.34
+  },
+  "paired_mean": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "significant": false,
+  "per_world": [
+   {
+    "seed": 500,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 10,
+    "final_ok": true
+   },
+   {
+    "seed": 501,
+    "task": "pickaxe",
+    "orig_steps": 7,
+    "orig_ok": true,
+    "final_steps": 7,
+    "final_ok": true
+   },
+   {
+    "seed": 502,
+    "task": "pickaxe",
+    "orig_steps": 10,
+    "orig_ok": true,
+    "final_steps": 10,
+    "final_ok": true
+   },
+   {
+    "seed": 503,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   },
+   {
+    "seed": 504,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": true,
+    "final_steps": 14,
+    "final_ok": true
+   },
+   {
+    "seed": 505,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   },
+   {
+    "seed": 506,
+    "task": "sword",
+    "orig_steps": 12,
+    "orig_ok": true,
+    "final_steps": 12,
+    "final_ok": true
+   },
+   {
+    "seed": 507,
+    "task": "sword",
+    "orig_steps": 13,
+    "orig_ok": true,
+    "final_steps": 13,
+    "final_ok": true
+   },
+   {
+    "seed": 508,
+    "task": "pickaxe",
+    "orig_steps": 6,
+    "orig_ok": true,
+    "final_steps": 6,
+    "final_ok": true
+   },
+   {
+    "seed": 509,
+    "task": "sword",
+    "orig_steps": 14,
+    "orig_ok": false,
+    "final_steps": 14,
+    "final_ok": false
+   }
+  ]
+ },
+ "rounds_run": 4,
+ "status": "completed",
+ "player_model": "gemma-4-26b-a4b-it",
+ "proposer_models": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite"
+ ],
+ "SIMULATED": false,
+ "generated": "2026-12-10T19:28:51+00:00"
+}

@@ -1,0 +1,32 @@
+﻿Recorded 2026-12-10T20:02:08.6228627+05:30
+Python 3.11.7
+
+
+Caption        : Microsoft Windows 11 Home Single Language
+Version        : 10.0.26300
+OSArchitecture : 64-bit
+
+
+
+
+
+Name                      : AMD Ryzen 7 5800HS with Radeon Graphics        
+NumberOfCores             : 8
+NumberOfLogicalProcessors : 16
+MaxClockSpeed             : 3201
+
+
+
+
+
+RAM_GB : 15.4
+
+
+
+
+
+Name    : AMD Radeon(TM) Graphics
+VRAM_GB : 0.5
+
+
+
