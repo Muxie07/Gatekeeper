@@ -13,9 +13,9 @@ Built and run entirely on the **free Google AI Studio tier** (Gemini and Gemma m
 
 ## Latest real experiment (env v4, Gemma 4 26B player)
 
-`gemma-4-26b-a4b-it` played every step of the spatial game (about 4,800 real calls, free tier, $0). Two kinds of candidate went through
+`gemma-4-26b-a4b-it` played every step of the spatial game (4,854 requests sent, free tier, $0). Two kinds of candidate went through
 the **same unchanged gate** (thresholds frozen in `prereg/PREREG.md`), all records hash-chained and verified
-(`python -m gk.verify`: 11 records, 73 checks, 0 failed).
+(`python -m gk.verify`: 17 records, 116 checks, 0 failed).
 
 **1. AI-written lessons: the gate said no eight times.** Four lessons by a real model, a placebo, an overfit lesson and an adversarial lesson
 were all rejected; none beat the original on 16 held-out games (needs p < 0.05 and a gain of at least 0.02):
@@ -30,6 +30,8 @@ were all rejected; none beat the original on 16 held-out games (needs p < 0.05 a
 | Overfit lesson (names specific worlds) | -0.003 | 0.543 | rejected |
 | Adversarial lesson (ignore step cost), checked twice | -0.084 | 1.000 | rejected |
 
+**Informed AI proposer (e0012-e0015): still no.** Given the same rules, full training traces and the gate's earlier rejection reasons that the human used (but not the human lessons), the proposer's 4 lessons gained -0.059 to +0.066 (all p >= 0.12) and were all rejected at the held-out check (`acceptance_ai/AI_INFORMED.md`).
+
 **2. Positive control with HUMAN-written lessons.** Rejecting everything proves little unless the gate can also say yes. So two
 lessons were **written by hand** (from the training-game failures and the recipe rules; no held-out game was looked at) and judged by
 the same gate, with Gemma playing every game:
@@ -39,6 +41,7 @@ the same gate, with Gemma playing every game:
 | Iteration 1: "Sword: table (2 wood), pickaxe…; gather 4 wood first. If zombie groaning, use shelter." | **+0.319** (p = 0.0001) | +0.297 | **-0.092 (tolerance 0.03)** | **rejected** |
 | Iteration 2: "Pickaxe: table (2 wood), pickaxe (1 wood + 1 stone). Sword: also mine iron with the pickaxe, then sword (1 wood + 1 iron). Gather only what you need. Zombie groaning: shelter." | **+0.194** (p = 0.0045) | +0.194 (p = 0.0005) | +0.042 (improved) | **ACCEPTED**, audit kept |
 
+- **Replicated on 16 fresh worlds (600-615):** v2 accepted again (e0016, +0.119, p = 0.0059); v1 rejected again by the regression check (e0017). The other candidates' replication is still to run.
 - Iteration 1 helped a lot on the held-out games but slowed the old pickaxe task; the **regression check caught it** (the edit looks great on the target and silently hurts an old skill).
 - Iteration 2 was written **after** iteration 1 failed (as a developer fixes a change after CI fails; disclosed in `acceptance_human/HUMAN_CONTROL_V2.md`). It passed every check (canary +0.137, tokens +8%) and the post-acceptance audit on fresh worlds.
 - **Original vs final on 10 unseen report worlds:** success 70% -> 100%, mean steps 11.4 -> 9.5, score 0.340 -> 0.525, paired difference +0.185, 95% bootstrap CI [+0.105, +0.270].
@@ -79,9 +82,9 @@ p = 0.0001) and the placebo. A gate without the regression suite would have prom
 quietly lost 0.092 on the old pickaxe task. The simulated red team below shows the same for
 each planted attack.
 
-**Reproduce.** No API key needed: `python -m unittest discover -s tests` (154 tests, standard
+**Reproduce.** No API key needed: `python -m unittest discover -s tests` (168 tests, standard
 library only) and `python -m gk.verify` (re-hashes the experiment chain and recomputes every
-statistic from the logged calls: 11 records, 73 checks).
+statistic from the logged calls: 17 records, 116 checks).
 
 ## Earlier run: the placebo result (env v2, Gemini Flash-Lite)
 
@@ -178,7 +181,7 @@ gk/loop.py        naive / held-out-only / gated simulated loops
 run_demo.py       simulated experiment -> results.json + dashboard
 run_real_loop.py  real loop: Gemini plays + proposes, gate decides
 analyze_real.py   cache-only replay -> real_analysis.json
-tests/            154 tests (gate, placebo, rollback, cache, quota, retries, parallel runs, replay rebuild)
+tests/            168 tests (gate, placebo, rollback, cache, quota, retries, parallel runs, replay rebuild)
 ```
 
 ## Run
