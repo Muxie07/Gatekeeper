@@ -2,6 +2,10 @@
 
 A promotion gate for self-improving AI agents.
 
+[![3-minute demo video](https://img.youtube.com/vi/YemSmqyHH5o/hqdefault.jpg)](https://www.youtube.com/watch?v=YemSmqyHH5o)
+
+**Demo video (3 min):** https://www.youtube.com/watch?v=YemSmqyHH5o
+
 **Live demo:** https://muxie07.github.io/Gatekeeper/ (play the game, watch the recorded real run, see the gate accept a good edit and catch bad ones)
 
 An LLM agent plays a small crafting game, makes mistakes, and another LLM writes a "lesson" into the
