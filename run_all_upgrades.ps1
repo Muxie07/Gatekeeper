@@ -32,4 +32,4 @@ if ($null -eq $ollama) {
     Step "3/3 second player model (qwen2.5:7b, local)" @("run_until_done.py", "--config", "config.ollama.json", "--script", "run_human_control.py", "--v2", "--workers", "2", "--script-args=--tag=_ollama")
 }
 
-"`n=== all done $(Get-Date). Tell Claude: 'upgrades finished' (the log is upgrades_log.txt)" | Tee-Object -FilePath $log -Append
+"`n=== all done $(Get-Date). log: upgrades_log.txt" | Tee-Object -FilePath $log -Append

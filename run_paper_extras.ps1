@@ -50,4 +50,4 @@ foreach ($p in $paths) { if (Test-Path $p) { & git add -- $p 2>&1 | Tee-Object -
 & git commit -m "Paper extras: ablation games, third human candidate, proposer check, informed proposer v2" 2>&1 | Tee-Object -FilePath $log -Append
 & git push 2>&1 | Tee-Object -FilePath $log -Append
 & git rev-parse --short HEAD 2>&1 | Tee-Object -FilePath $log -Append
-"`n=== all done $(Get-Date -Format o). Tell Claude: 'extras finished'" | Tee-Object -FilePath $log -Append
+"`n=== all done $(Get-Date -Format o). log: $log" | Tee-Object -FilePath $log -Append

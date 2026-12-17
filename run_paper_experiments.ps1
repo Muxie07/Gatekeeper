@@ -61,4 +61,4 @@ $paths = @("acceptance_ai", "acceptance_replicate", "acceptance_replicate_620", 
 foreach ($p in $paths) { if (Test-Path $p) { & git add -- $p 2>&1 | Tee-Object -FilePath $log -Append } }
 & git commit -m "Paper experiments: informed proposer, replications, naive loop, second model, thinking tokens" 2>&1 | Tee-Object -FilePath $log -Append
 & git rev-parse --short HEAD 2>&1 | Tee-Object -FilePath $log -Append
-"`n=== all done $(Get-Date -Format o). Tell Claude: 'paper runs finished' (log: $log)" | Tee-Object -FilePath $log -Append
+"`n=== all done $(Get-Date -Format o). log: $log" | Tee-Object -FilePath $log -Append
